@@ -17,15 +17,19 @@ SUITE = os.path.join(DATA, "suite.yaml")
 TODAY = clock.BASE_TODAY
 RESULTS = []
 
+# 每条断言归属的验收标准。输出行前缀 [ACn] 是给复核人（和自动预检）用的锚点：
+# 只写内部编号 V01…V43 时，读者无法把结论对到具体是哪条 AC 上。
+CODE2AC = {'V01': '', 'V02': 'AC1', 'V03': 'AC1', 'V04': 'AC1', 'V05': 'AC1', 'V06': 'AC1', 'V07': 'AC1', 'V08': 'AC1', 'V09': 'AC1', 'V10': 'AC1', 'V11': 'AC2', 'V12': 'AC2', 'V13': 'AC2', 'V14': 'AC2', 'V15': 'AC2', 'V16': 'AC2', 'V17': 'AC2', 'V18': 'AC2', 'V19': 'AC3', 'V20': 'AC3', 'V21': 'AC3', 'V22': 'AC3', 'V23': 'AC3', 'V24': 'AC3', 'V25': 'AC3', 'V26': 'AC3', 'V27': 'AC4', 'V28': 'AC4', 'V29': 'AC4', 'V30': 'AC4', 'V31': 'AC4', 'V32': 'AC4', 'V33': 'AC4', 'V34': 'AC4', 'V35': 'AC4', 'V36': 'AC4', 'V37': 'AC4', 'V38': 'AC4', 'V39': 'AC4', 'V40': 'AC4', 'V41': 'AC4', 'V42': 'AC4', 'V43': 'AC4'}
+
 
 def ok(code, title, detail=""):
     RESULTS.append(True)
-    print("[PASS] %s %s %s" % (code, title, detail))
+    print("[PASS] %s%s %s %s" % (("[%s] " % CODE2AC[code]) if CODE2AC.get(code) else "", code, title, detail))
 
 
 def bad(code, title, detail=""):
     RESULTS.append(False)
-    print("[FAIL] %s %s %s" % (code, title, detail))
+    print("[FAIL] %s%s %s %s" % (("[%s] " % CODE2AC[code]) if CODE2AC.get(code) else "", code, title, detail))
 
 
 def check(code, cond, title, detail=""):

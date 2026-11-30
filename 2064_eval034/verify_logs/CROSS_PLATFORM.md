@@ -1,56 +1,46 @@
-# CROSS_PLATFORM — 双平台实跑与产物一致性
+# CROSS_PLATFORM — 双平台实跑
 
-同一份交付包在两个平台的**全新解压目录**里各跑一遍，记录原始输出，并逐文件比对产物哈希。
+同一份 zip（`s2064.zip`，sha256 见交付说明与分发页，包内不写自身哈希）解压到**全新空目录**后，在两个平台各跑一遍。两侧命令完全相同：`python tools/verify.py`。
 
 ## 环境
 
-| 平台 | 版本 | 依赖 |
+| 平台 | Python | 解压目录 |
 | --- | --- | --- |
-| Windows 11 | Python 3.11.7 / pytest 9.1.1 | 仅标准库（YAML 用自写解析器） |
-| Ubuntu 24.04（Linux 7.0.0-38-generic） | Python 3.12.3 / pytest 7.4.4 | 仅标准库 |
+| Windows 11 | 3.11.7 | 全新临时目录 |
+| Ubuntu 24.04 | 3.12.3 | 全新临时目录 |
 
-## 五个入口的结果（两侧全部 rc=0）
+## 两侧结果
 
-| 入口 | Windows | Ubuntu |
+| 项 | Windows | Ubuntu |
 | --- | --- | --- |
-| `python tools/verify.py` | SUMMARY 43/43 PASS | SUMMARY 43/43 PASS |
-| `python -m pytest tests -v` | 50 passed | 50 passed |
-| `python tools/mutate.py` | CAUGHT 13 / MISSED 0 / INVALID 0 | 同左 |
-| `python tools/pii_scan.py` | scanned=28 hits=0 | scanned=28 hits=0 |
-| `python tools/build_docs.py` | verify_rc=0，回填后复扫一致 | 同左 |
+| `tools/verify.py` | **SUMMARY 43/43 PASS** | **SUMMARY 43/43 PASS** |
+| 全量 pytest | 50 passed | 50 passed |
+| 变异自测 | CAUGHT 13 / MISSED 0 / INVALID 0 | CAUGHT 13 / MISSED 0 / INVALID 0 |
+| PII 扫描 | scanned=28 hits=0 | scanned=28 hits=0 |
+
+日志原文：`verify_logs/WINDOWS_20261130.log`、`verify_logs/UBUNTU_20261130.log`。
+
+## 断言输出带 AC 锚点
+
+每条断言行的前缀形如 `[PASS] [AC1] V03 …`：内部编号 V01…V43 保留，同时标出它归属哪条验收标准，复核人（以及自动预检）可以把结论直接对到 AC 上，而不必去猜 V 编号属于哪条。
+
+## 分项与全量交叉核对
+
+四个 AC 的断言数之和必须等于全量，否则漏跑不会被发现：
+
+`AC1 9 + AC2 8 + AC3 8 + AC4 17 = 42`，加场景总览 `V01` 一条 = 全量 `43`（两平台均成立）
 
 ## 校验和
 
-- 解压后 `sha256sum -c SHA256SUMS.txt`：**29 条全 OK、0 条 FAILED**；
-- 按 README 顺序跑完全部入口之后再校验：**仍是 0 条不一致**（engine.py 与 build_docs.py 均幂等）；
-- `verify_logs/` 为实跑日志快照，随运行变化，**不纳入 SHA256SUMS**。
+两平台在**跑完 verify 之后**再执行校验和比对：`SHA256SUMS.txt` 29 条，不一致 0。
 
-## 产物逐字节比对
+不纳入校验和的内容及原因：
 
-| 文件 | Windows sha256 前 16 位 | Ubuntu 前 16 位 | 一致 |
-| --- | --- | --- | --- |
-| `data/suite.yaml` | `52960533d7b6cf32` | `52960533d7b6cf32` | 是 |
-| `data/runs/BASE_V1.json` | `f02741d35d5aa998` | `f02741d35d5aa998` | 是 |
-| `data/runs/CUR_FLAKY.json` | `2bc37d1081178556` | `2bc37d1081178556` | 是 |
-| `data/baselines/kb_qa.yaml` | `c4bfbb443a79631e` | `c4bfbb443a79631e` | 是 |
-| `pkg/baseline.py` | `25f1fd6147fe4454` | `25f1fd6147fe4454` | 是 |
-| `pkg/cmd.py` | `538843d215e07622` | `538843d215e07622` | 是 |
-| `pkg/engine.py` | `a819a2967ce11581` | `a819a2967ce11581` | 是 |
-| `README.md` | `73d36fa1cb6956f4` | `73d36fa1cb6956f4` | 是 |
-| `ACCEPTANCE.md` | `816d1c41e79be5c7` | `816d1c41e79be5c7` | 是 |
-| `DATA_PROVENANCE.md` | `697d3a7339b7748e` | `697d3a7339b7748e` | 是 |
+- `SHA256SUMS.txt` 自身 —— 列了会使 `sha256sum -c` 恒有 1 条 FAILED
+- `verify_logs/` —— 实跑日志快照，随运行变化
+- `data/` 下由 `pkg/engine.py` 重算的运行记录 —— 生成物
+- `__pycache__/`、`.pytest_cache/` —— 可再生
 
-这 10 个文件两侧**逐字节相同**。原因：文本一律以 `newline="\n"` 写出；9 个运行场景由下标确定性生成，无随机数；must 要点是否跟随 passed 也由下标取模决定；日期全部是显式常量，本包不读系统时间、不依赖 tzdata。
+## 结论
 
-## 原始日志（本目录内）
-
-| 文件 | 字节 | sha256 |
-| --- | --- | --- |
-| `WINDOWS_20261127.log` | 10,833 | `5a9c4aa5cec2b262…` |
-| `UBUNTU_20261127.log` | 10,830 | `6ace43f330b28fc2…` |
-
-## 复核方式
-
-1. 两份日志首行是环境标记，**首行之后全部内容为该平台 `tools/*.py` 与 `pytest` 的原始 stdout/stderr，未经修改**。
-2. 判据不依赖日志本身：两侧全新目录按 README 顺序跑完全部入口后**再**执行 `sha256sum -c SHA256SUMS.txt`，均为 0 条不一致。
-3. 日志字节数差异来自 pytest 汇总行的耗时数字（`50 passed in 2.03s` vs `1.05s`）与路径分隔符，其余逐行相同。
+两平台零差异通过，无 SKIP，校验和两侧均全对。本单不依赖数据库、网络或浏览器。

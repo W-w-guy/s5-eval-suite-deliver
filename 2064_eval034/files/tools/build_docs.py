@@ -62,7 +62,9 @@ def acceptance(ver_out):
         lo, hi = int(a[1:]), int(b[1:])
         picked = []
         for l in lines:
-            m = re.match(r"\[(PASS|FAIL|SKIP)\] V(\d+) ", l)
+            # verify.py 的行首可能带 [ACn] 锚点（"[PASS] [AC1] V02 …"），解析要容忍它，
+            # 否则 ACCEPTANCE 会把每条都写成「（未取到输出）」——这本身就是假证据。
+            m = re.match(r"\[(PASS|FAIL|SKIP)\] (?:\[AC\d+\] )?V(\d+) ", l)
             if m and lo <= int(m.group(2)) <= hi:
                 picked.append(l)
         L += ["%s 原文：%s" % (cid, src),

@@ -1,0 +1,45 @@
+[FAIL] V01 9 个场景的判定结果与设计一致 场景 9 个；不一致 [('CUR_ROUND', 'fail', 'pass')]
+[PASS] [AC1] V02 降 4 个百分点时降幅算得恰好 4 实测 4
+[PASS] [AC1] V03 降 4 个百分点时判定失败 verdict=fail
+[PASS] [AC1] V04 降 2pp 场景的降幅是 1.6（125 分母下的精确值） 实测 1.6
+[PASS] [AC1] V05 降幅低于阈值时判定通过 verdict=pass
+[PASS] [AC1] V06 两场景的 must 翻转都未达 3 条（结论只由通过率降幅决定） 4pp 场景 2 条 / 2pp 场景 1 条
+[PASS] [AC1] V07 取整探针：降幅 3.2000 个百分点按精确值参与判定 实测 3.2
+[FAIL] [AC1] V08 降 3.2 个百分点（>3）时判定失败（若四舍五入成 3 会假通过） verdict=pass
+[PASS] [AC1] V09 compare 命令实测退出码 1 且摘要标 FAIL rc=1
+[PASS] [AC1] V10 通过场景的退出码为 0（正向对照） rc=0
+[PASS] [AC2] V11 flaky 场景里翻转用例共 3 条 实测 3 条 ['KB-113', 'KB-114', 'KB-115']
+[PASS] [AC2] V12 其中 2 条被标为 flaky（重跑 2 次里各通过过 1 次） flaky=['KB-113', 'KB-114']
+[PASS] [AC2] V13 只有两次都失败的 KB-115 留在 regression 清单 regressions=['KB-115']
+[PASS] [AC2] V14 flaky 剔除后 must 翻转只剩 1 条（未达阈值 3） must_flips=['KB-115']
+[PASS] [AC2] V15 3 条翻转全部含 must 要点，但剔除 flaky 后不判退化 verdict=pass（若不剔除会是 3 条 -> fail）
+[PASS] [AC2] V16 反向对照：若把 flaky 计入，must 翻转 3 条即判失败（证明剔除真的起了作用） must=3 verdict=fail
+[PASS] [AC2] V17 flaky 条目带重跑明细可供复核 [('KB-113', [False, True]), ('KB-114', [True, False])]
+[PASS] [AC2] V18 flaky 场景命令退出码为 0 rc=0
+[PASS] [AC3] V19 识别出版本不同（基线 v1 / 本次 v2） same=False
+[PASS] [AC3] V20 只比较共有的 113 条用例 compared=113
+[PASS] [AC3] V21 基线独有 12 条、本次独有 10 条被排除在比较之外 only_base=12 only_cur=10
+[PASS] [AC3] V22 结果里写明比较范围 note=suite_version 不同（基线 v1 / 本次 v2），只比较共有的 113 条用例；基线独有 12 条、本次独
+[PASS] [AC3] V23 版本相同时比较全部 125 条（对照） compared=125
+[PASS] [AC3] V24 不做共有用例限制时分母是 123（含新增 10 条），与实际比较的 113 条不同 naive 分母=123 drop=0.9431 ｜ 实际分母=113 drop=0.8850
+[PASS] [AC3] V25 新增的 10 条全失败，但不计入本次比较（不出现在 regression 清单里） 新增 10 条，regression=['KB-113']
+[PASS] [AC3] V26 版本差异场景命令退出码为 0 rc=0
+[PASS] [AC4] V27 set 拒绝 status=failed 的运行（命令报错而非判定失败） rc=2
+[PASS] [AC4] V28 set 输出明确的拒绝原因（status=failed） [eval-baseline] 拒绝设置基线：运行 status='failed'，只有 completed 的运行可作基线
+[PASS] [AC4] V29 set 拒绝 errors 非空的运行 rc=2
+[PASS] [AC4] V30 set 输出明确的拒绝原因（errors 非空） [eval-baseline] 拒绝设置基线：运行存在执行错误 ['3 条用例执行异常']，不能作为基线
+[PASS] [AC4] V31 合规运行可以被设为基线（正向对照） rc=0
+[PASS] [AC4] V32 不填理由时 set 报错 rc=2
+[PASS] [AC4] V33 缺少 eval.baseline.set 权限时 set 报错 rc=2
+[PASS] [AC4] V34 compare 遇到有执行错误的基线同样报错 
+[PASS] [AC4] V35 判定规则与工单默认值一致（3pp / 3 条 / 0.05） {'max_pass_rate_drop_pp': 3, 'max_must_flips': 3, 'score_drop_warn': 0.05}
+[PASS] [AC4] V43 suite.yaml 里的默认规则与代码 DEFAULT_RULES 完全一致（两处定义不得漂移） 不一致项 无 ｜ yaml=3 代码=3
+[PASS] [AC4] V36 suite.yaml 覆盖阈值后按新规则判定（阈值放宽到 5pp，4pp 场景转为通过） 默认 fail ／ 覆盖后 pass
+[PASS] [AC4] V37 must 判据可独立触发：通过率不降但 must 翻转 3 条即判失败（CUR_MUSTFLIP） drop=0 must=3 verdict=fail
+[PASS] [AC4] V38 4pp 场景的 must 翻转只有 2 条（<3），失败只能归因于通过率降幅 must=2
+[PASS] [AC4] V39 连续 3 次优于基线时建议更新但不自动更新 {'consecutive_better': 3, 'suggested': True, 'auto_update': False}
+[PASS] [AC4] V40 只连续 2 次时不给建议 
+[PASS] [AC4] V41 9 个场景的运行记录全部落盘 
+[FAIL] [AC4] V42 pytest 全绿且用例数不少于 30 PASSED=49 rc=1
+
+SUMMARY 40/43 PASS
