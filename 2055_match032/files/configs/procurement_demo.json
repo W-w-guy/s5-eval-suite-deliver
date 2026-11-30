@@ -1,0 +1,56 @@
+{
+  "name": "procurement_demo",
+  "stages": [
+    "intake",
+    "scoping",
+    "quoting",
+    "review",
+    "awarded",
+    "parked"
+  ],
+  "entry": "intake",
+  "terminal": [
+    "awarded"
+  ],
+  "hold_stage": "parked",
+  "reopen_to": "intake",
+  "reopen_days": 30,
+  "revert_max_steps": 1,
+  "any_stage_exits": [
+    "parked"
+  ],
+  "transitions": {
+    "intake": [
+      {
+        "to": "scoping",
+        "requires": [
+          "spec_complete"
+        ]
+      }
+    ],
+    "scoping": [
+      {
+        "to": "quoting",
+        "requires": [
+          "budget_approved"
+        ]
+      }
+    ],
+    "quoting": [
+      {
+        "to": "review",
+        "requires": [
+          "quotes_received"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "to": "awarded",
+        "requires": [
+          "award_signed"
+        ]
+      }
+    ]
+  }
+}

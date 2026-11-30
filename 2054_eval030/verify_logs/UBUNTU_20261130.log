@@ -1,0 +1,13 @@
+[PASS] AC0.1 夹具由种子生成  已生成 data/fixtures/cases.json（seed=20261126）
+[PASS] AC0.2 夹具覆盖 9 类正反例  positives=9 negatives=9
+[PASS] AC1 四类检测各有命中/不命中夹具  9 passed
+[PASS] AC2 插入零宽字符仍检出  10 passed
+[PASS] AC3 2000 字 P95 ≤ 20ms  1 passed
+[PASS] AC4 redact 后无残留命中片段  5 passed
+[PASS] AC3.1 性能报告落盘  p95=2.32ms (budget 20ms, 2000 字 × 200 轮)
+[PASS] AC5 在线拦截与复核队列标红  5 passed
+[PASS] AC6 接口契约 detect_leak/redact  5 passed
+[PASS] AC7 全量测试  35 passed（期望 ≥35）
+[PASS] AC8 变异自测  CAUGHT 10 / MISSED 0 / INVALID 0
+
+SUMMARY 11/11 PASS | SKIP 0（未真跑，不计入通过）

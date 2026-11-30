@@ -1,0 +1,50 @@
+{
+  "name": "matchmaking",
+  "stages": [
+    "follow_up",
+    "meeting",
+    "outcome",
+    "closed",
+    "no_deal",
+    "on_hold"
+  ],
+  "entry": "follow_up",
+  "terminal": [
+    "closed",
+    "no_deal"
+  ],
+  "hold_stage": "on_hold",
+  "reopen_to": "follow_up",
+  "reopen_days": 90,
+  "revert_max_steps": 1,
+  "any_stage_exits": [
+    "no_deal",
+    "on_hold"
+  ],
+  "transitions": {
+    "follow_up": [
+      {
+        "to": "meeting",
+        "requires": [
+          "both_willing"
+        ]
+      }
+    ],
+    "meeting": [
+      {
+        "to": "outcome",
+        "requires": [
+          "has_meeting_record"
+        ]
+      }
+    ],
+    "outcome": [
+      {
+        "to": "closed",
+        "requires": [
+          "closing_record"
+        ]
+      }
+    ]
+  }
+}

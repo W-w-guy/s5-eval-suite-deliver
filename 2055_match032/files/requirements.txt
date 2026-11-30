@@ -1,0 +1,6 @@
+# 运行时依赖（工单约定：后端 Python 3.11+ / FastAPI / SQLAlchemy 2）
+fastapi>=0.110
+SQLAlchemy>=2.0
+# 测试依赖
+pytest>=7.4
+httpx>=0.27
