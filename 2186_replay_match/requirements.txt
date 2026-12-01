@@ -1,0 +1,6 @@
+# 运行时依赖：pyarrow 用于写 parquet，PyYAML 读权重配置
+pyarrow>=14.0
+PyYAML>=6.0
+
+# 测试
+pytest>=7.4

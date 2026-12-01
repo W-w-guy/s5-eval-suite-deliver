@@ -1,0 +1,19 @@
+# match_weights.yaml 样例
+#
+# 三条硬约束（任一不满足，`cal replay-match` 会非零退出）：
+#   1. 每个特征分项权重在 0–0.5 之间
+#   2. 步长 0.05（即必须是 0.05 的整数倍）
+#   3. 合计为 1
+#
+# 下面这套就是生产当前权重，用它重放应当与 production_rank 完全一致（Kendall tau = 1）。
+
+weights:
+  complement: 0.35     # 供需互补
+  industry: 0.20       # 行业与产业链
+  semantic: 0.20       # 语义相似
+  market: 0.10         # 市场与地域
+  activity: 0.10       # 活跃与响应
+  history: 0.05        # 历史成效
+
+filters:
+  min_display_score: 0.30    # 最低展示分，低于它的候选 above_threshold=false

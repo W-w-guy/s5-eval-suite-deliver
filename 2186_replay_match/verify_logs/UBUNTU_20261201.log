@@ -1,0 +1,16 @@
+[PASS] PII 检测器自测  命中 5/5 误报 0
+[PASS] 包内无真实个人信息/企业名  scanned=22 hits=0
+[PASS] 评估集可重新生成（100 卡 / 4000 对）  WROTE data/eval_pairs_4000.jsonl（4000 对）
+[PASS] AC1 生产权重重放 Kendall tau = 1  min_tau=1.000000
+[PASS] 输出规模（100 卡 / 4000 对）  100 卡 / 4000 对
+[PASS] AC2 单项超 0.5 时非零退出且不写文件  退出码 2，输出文件未存在
+[PASS] 变异自测  CAUGHT 20 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] 全量测试  35 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC1 100 卡 tau 均为 1  7 passed
+[PASS] AC2 权重校验与报错退出  15 passed
+[PASS] AC3 tie-break 与性能  13 passed
+[PASS] 分项之和 == 全量  7 + 15 + 13 = 35 / 全量 35
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 14/14 PASS | SKIP 0（未真跑，不计入通过）
