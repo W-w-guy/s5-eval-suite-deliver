@@ -1,0 +1,7 @@
+# 运行时依赖：核心路径零依赖（JSON Schema 校验有内置实现）
+pytest>=7.4
+
+# 可选：装了就用官方 jsonschema，没装自动回退内置校验器。
+# 两条路径的错误文案已归一为同一套中文（见 gateway/schema_check.py::normalize_errors），
+# 同一份数据在两台机器上得到完全相同的修复提示，有测试守着。
+jsonschema>=4.18

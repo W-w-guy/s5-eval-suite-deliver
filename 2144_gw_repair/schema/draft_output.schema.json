@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schema/draft_output.schema.json",
+  "title": "资源发布草稿（网关结构化输出）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "category",
+    "title",
+    "description",
+    "industry_tags",
+    "expire_days",
+    "confidence"
+  ],
+  "properties": {
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supply",
+        "demand",
+        null
+      ]
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supply_chain",
+        "digital_system",
+        "channel_dist",
+        "manufacturing",
+        "professional_service",
+        "venue_property",
+        "finance_capital",
+        "talent_training",
+        null
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "description": {
+      "type": "string",
+      "minLength": 150,
+      "maxLength": 400
+    },
+    "industry_tags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expire_days": {
+      "type": "integer",
+      "enum": [
+        30,
+        60,
+        90
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

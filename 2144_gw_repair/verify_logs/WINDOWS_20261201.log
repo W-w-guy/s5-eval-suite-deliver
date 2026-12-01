@@ -1,0 +1,18 @@
+[PASS] PII 检测器自测  命中 5/5 误报 0
+[PASS] 包内无真实个人信息/企业名  scanned=26 hits=0
+[PASS] 样例可重新生成（30 条）  期望一次修复可修好：20/30 = 66.7%
+[PASS] AC4 一次修复成功率（非 0 非 100%）  20/30 = 66.7%
+[PASS] 手写期望与实测一致（不一致必须显式列出）  不一致 0 条
+[PASS] 变异自测  CAUGHT 20 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] 全量测试  51 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC0 schema 双轨一致  8 passed
+[PASS] AC1 首次修复调用次数为2  9 passed
+[PASS] AC2 两步失败返回422  9 passed
+[PASS] AC3 修复用量计入  7 passed
+[PASS] AC4 评测报告  8 passed
+[PASS] AC5 交付物完整性  10 passed
+[PASS] 分项之和 == 全量  8 + 9 + 9 + 7 + 8 + 10 = 51 / 全量 51
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 16/16 PASS | SKIP 0（未真跑，不计入通过）

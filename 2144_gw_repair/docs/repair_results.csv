@@ -1,0 +1,31 @@
+id,bucket,defect,expect_fixable,ok,repaired_at_step,attempts,calls_observed,usage_total,error
+A01,A,缺 confidence,true,true,1,2,2,240,
+A02,A,缺 industry_tags,true,true,1,2,2,240,
+A03,A,缺 title,true,true,1,2,2,240,
+A04,A,缺 description,true,true,1,2,2,240,
+A05,A,缺 expire_days,true,true,1,2,2,240,
+A06,A,多出未声明字段 budget,true,true,1,2,2,240,
+A07,A,多出未声明字段 contact,true,true,1,2,2,240,
+A08,A,多出未声明字段 note,true,true,1,2,2,240,
+B01,B,type 用了中文,true,true,1,2,2,240,
+B02,B,category 拼错,true,true,1,2,2,240,
+B03,B,expire_days 不在枚举,true,true,1,2,2,240,
+B04,B,confidence 超过 1,true,true,1,2,2,240,
+B05,B,confidence 为负,true,true,1,2,2,240,
+B06,B,industry_tags 不是数组,true,true,1,2,2,240,
+B07,B,industry_tags 超过 5 个,true,true,1,2,2,240,
+B08,B,industry_tags 有重复,true,true,1,2,2,240,
+C01,C,title 超过 30 字,true,true,1,2,2,240,
+C02,C,description 太短,true,true,1,2,2,240,
+C03,C,description 为空,true,true,1,2,2,240,
+C04,C,title 为空,true,true,1,2,2,240,
+D01,D,输出不是 JSON（纯文本）,false,false,None,3,3,360,$
+D02,D,输出是 Markdown 代码块,false,false,None,3,3,360,$
+D03,D,输出的 JSON 被截断,false,false,None,3,3,360,$
+D04,D,输出为空字符串,false,false,None,3,3,360,$
+D05,D,输出是数组不是对象,false,false,None,3,3,360,$
+D06,D,输出只有 null,false,false,None,3,3,360,$
+D07,D,输出混入解释文字,false,false,None,3,3,360,$
+D08,D,输出是字符串化的 JSON,false,false,None,3,3,360,$
+D09,D,输出含未转义换行,false,false,None,3,3,360,$
+D10,D,输出是 CSV 风格,false,false,None,3,3,360,$
