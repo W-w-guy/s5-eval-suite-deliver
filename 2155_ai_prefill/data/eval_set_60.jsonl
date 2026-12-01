@@ -1,0 +1,60 @@
+{"id": "S01", "sentence": "我们有一批面向连锁餐饮门店的数字化收银渠道，想找做供应链服务的合作方", "industry_tags": ["餐饮", "零售"], "bucket": "supply", "expect": {"type": "supply", "category": "supply_chain", "tags": ["餐饮", "零售"]}}
+{"id": "S02", "sentence": "公司在华东有 8 万平方米常温仓，可承接第三方仓储与配送业务", "industry_tags": ["仓储", "物流"], "bucket": "supply", "expect": {"type": "supply", "category": "supply_chain", "tags": ["仓储", "物流"]}}
+{"id": "S03", "sentence": "自有冷链车队 20 台，覆盖长三角，提供生鲜干线运输", "industry_tags": ["冷链", "物流"], "bucket": "supply", "expect": {"type": "supply", "category": "supply_chain", "tags": ["冷链", "物流"]}}
+{"id": "S04", "sentence": "我们做跨境电商小包清关，有稳定的出口报关通道", "industry_tags": ["跨境电商", "物流"], "bucket": "supply", "expect": {"type": "supply", "category": "supply_chain", "tags": ["跨境电商", "物流"]}}
+{"id": "S05", "sentence": "团队自研了一套会员管理 SaaS，支持多门店与私域运营", "industry_tags": ["软件", "零售"], "bucket": "supply", "expect": {"type": "supply", "category": "digital_system", "tags": ["软件", "零售"]}}
+{"id": "S06", "sentence": "我们提供工厂设备物联网改造方案，可做产线数据采集与看板", "industry_tags": ["物联网", "制造业"], "bucket": "supply", "expect": {"type": "supply", "category": "digital_system", "tags": ["物联网", "制造业"]}}
+{"id": "S07", "sentence": "有成熟的仓储管理系统源码，支持多货主计费与波次拣货", "industry_tags": ["软件", "仓储"], "bucket": "supply", "expect": {"type": "supply", "category": "digital_system", "tags": ["软件", "仓储"]}}
+{"id": "S08", "sentence": "在做餐饮门店的智能点单小程序，已交付过百余家门店", "industry_tags": ["软件", "餐饮"], "bucket": "supply", "expect": {"type": "supply", "category": "digital_system", "tags": ["软件", "餐饮"]}}
+{"id": "S09", "sentence": "我们掌握华南地区商超渠道资源，可帮品牌进场上架", "industry_tags": ["零售", "连锁经营"], "bucket": "supply", "expect": {"type": "supply", "category": "channel_dist", "tags": ["零售", "连锁经营"]}}
+{"id": "S10", "sentence": "有全国范围内的经销商网络，主做食品与饮料品类分销", "industry_tags": ["食品加工", "零售"], "bucket": "supply", "expect": {"type": "supply", "category": "channel_dist", "tags": ["食品加工", "零售"]}}
+{"id": "S11", "sentence": "自有线上直播团队与达人资源，可承接品牌带货场次", "industry_tags": ["营销", "零售"], "bucket": "supply", "expect": {"type": "supply", "category": "channel_dist", "tags": ["营销", "零售"]}}
+{"id": "S12", "sentence": "工厂有 12 条注塑产线，可代工小家电外壳，起订量灵活", "industry_tags": ["制造业", "电子电器"], "bucket": "supply", "expect": {"type": "supply", "category": "manufacturing", "tags": ["制造业", "电子电器"]}}
+{"id": "S13", "sentence": "我们做精密五金件加工，支持小批量打样到量产", "industry_tags": ["制造业"], "bucket": "supply", "expect": {"type": "supply", "category": "manufacturing", "tags": ["制造业"]}}
+{"id": "S14", "sentence": "有食品级包装生产线，可做袋装与盒装的定制包装", "industry_tags": ["包装", "食品加工"], "bucket": "supply", "expect": {"type": "supply", "category": "manufacturing", "tags": ["包装", "食品加工"]}}
+{"id": "S15", "sentence": "服装工厂可接梭织与针织订单，支持来料加工", "industry_tags": ["纺织服装"], "bucket": "supply", "expect": {"type": "supply", "category": "manufacturing", "tags": ["纺织服装"]}}
+{"id": "S16", "sentence": "事务所提供税务筹划与合规审计服务，服务制造业客户为主", "industry_tags": ["法律", "制造业"], "bucket": "supply", "expect": {"type": "supply", "category": "professional_service", "tags": ["法律", "制造业"]}}
+{"id": "S17", "sentence": "我们做品牌视觉与营销策划，擅长快消品上市全案", "industry_tags": ["营销"], "bucket": "supply", "expect": {"type": "supply", "category": "professional_service", "tags": ["营销"]}}
+{"id": "S18", "sentence": "有人力资源外包与劳务派遣资质，可承接批量用工", "industry_tags": ["人力"], "bucket": "supply", "expect": {"type": "supply", "category": "professional_service", "tags": ["人力"]}}
+{"id": "S19", "sentence": "园区有整层办公场地可租，含独立会议室，适合 50 人团队", "industry_tags": ["建筑"], "bucket": "supply", "expect": {"type": "supply", "category": "venue_property", "tags": ["建筑"]}}
+{"id": "S20", "sentence": "有标准展馆场地，可承接行业展会与产品发布活动", "industry_tags": ["文旅"], "bucket": "supply", "expect": {"type": "supply", "category": "venue_property", "tags": ["文旅"]}}
+{"id": "S21", "sentence": "我们有一支产业基金，重点关注智能制造与新能源赛道", "industry_tags": ["金融", "能源"], "bucket": "supply", "expect": {"type": "supply", "category": "finance_capital", "tags": ["金融", "能源"]}}
+{"id": "S22", "sentence": "可提供供应链金融服务，基于应收账款做融资", "industry_tags": ["金融"], "bucket": "supply", "expect": {"type": "supply", "category": "finance_capital", "tags": ["金融"]}}
+{"id": "S23", "sentence": "有企业内训课程体系，覆盖中层管理与销售团队训练", "industry_tags": ["教育", "人力"], "bucket": "supply", "expect": {"type": "supply", "category": "talent_training", "tags": ["教育", "人力"]}}
+{"id": "S24", "sentence": "我们提供跨境电商运营培训，含实操带教与选品方法论", "industry_tags": ["教育", "跨境电商"], "bucket": "supply", "expect": {"type": "supply", "category": "talent_training", "tags": ["教育", "跨境电商"]}}
+{"id": "S25", "sentence": "有认证咨询团队，可辅导企业做质量管理体系认证", "industry_tags": ["教育", "制造业"], "bucket": "supply", "expect": {"type": "supply", "category": "talent_training", "tags": ["教育", "制造业"]}}
+{"id": "D01", "sentence": "我们在找能做冷链配送的合作方，覆盖华东与华中", "industry_tags": ["冷链", "物流"], "bucket": "demand", "expect": {"type": "demand", "category": "supply_chain", "tags": ["冷链", "物流"]}}
+{"id": "D02", "sentence": "需要一家第三方仓储服务商，负责电商订单的仓配一体", "industry_tags": ["仓储", "物流"], "bucket": "demand", "expect": {"type": "demand", "category": "supply_chain", "tags": ["仓储", "物流"]}}
+{"id": "D03", "sentence": "寻求外贸出口报关代理，主要走东南亚线路", "industry_tags": ["跨境电商", "物流"], "bucket": "demand", "expect": {"type": "demand", "category": "supply_chain", "tags": ["跨境电商", "物流"]}}
+{"id": "D04", "sentence": "想找能承接干线运输的车队，长期合作，月均三十车次", "industry_tags": ["物流"], "bucket": "demand", "expect": {"type": "demand", "category": "supply_chain", "tags": ["物流"]}}
+{"id": "D05", "sentence": "公司在选型会员管理系统，希望支持多门店与积分互通", "industry_tags": ["软件", "零售"], "bucket": "demand", "expect": {"type": "demand", "category": "digital_system", "tags": ["软件", "零售"]}}
+{"id": "D06", "sentence": "需要开发一套产线数据采集系统，能对接现有 PLC", "industry_tags": ["物联网", "制造业"], "bucket": "demand", "expect": {"type": "demand", "category": "digital_system", "tags": ["物联网", "制造业"]}}
+{"id": "D07", "sentence": "在找能做企业官网与小程序一体化开发的团队", "industry_tags": ["软件"], "bucket": "demand", "expect": {"type": "demand", "category": "digital_system", "tags": ["软件"]}}
+{"id": "D08", "sentence": "寻求仓储管理系统的实施服务商，需支持多货主计费", "industry_tags": ["软件", "仓储"], "bucket": "demand", "expect": {"type": "demand", "category": "digital_system", "tags": ["软件", "仓储"]}}
+{"id": "D09", "sentence": "想找华南地区的商超渠道合作，帮我们产品进场", "industry_tags": ["零售", "连锁经营"], "bucket": "demand", "expect": {"type": "demand", "category": "channel_dist", "tags": ["零售", "连锁经营"]}}
+{"id": "D10", "sentence": "我们需要食品品类的经销商资源，希望能覆盖二三线城市", "industry_tags": ["食品加工", "零售"], "bucket": "demand", "expect": {"type": "demand", "category": "channel_dist", "tags": ["食品加工", "零售"]}}
+{"id": "D11", "sentence": "在找直播带货的达人资源，主推家清个护品类", "industry_tags": ["营销", "零售"], "bucket": "demand", "expect": {"type": "demand", "category": "channel_dist", "tags": ["营销", "零售"]}}
+{"id": "D12", "sentence": "寻求注塑件代工厂，需要开模并做小批量试产", "industry_tags": ["制造业", "电子电器"], "bucket": "demand", "expect": {"type": "demand", "category": "manufacturing", "tags": ["制造业", "电子电器"]}}
+{"id": "D13", "sentence": "想找精密五金加工厂，公差要求较高，长期订单", "industry_tags": ["制造业"], "bucket": "demand", "expect": {"type": "demand", "category": "manufacturing", "tags": ["制造业"]}}
+{"id": "D14", "sentence": "需要定制食品包装的供应商，预算按每平米 3 元谈", "industry_tags": ["包装", "食品加工"], "bucket": "demand", "expect": {"type": "demand", "category": "manufacturing", "tags": ["包装", "食品加工"]}}
+{"id": "D15", "sentence": "在找服装代工厂，做针织类产品，来料加工模式", "industry_tags": ["纺织服装"], "bucket": "demand", "expect": {"type": "demand", "category": "manufacturing", "tags": ["纺织服装"]}}
+{"id": "D16", "sentence": "公司在找税务筹划顾问，需要熟悉制造业的团队", "industry_tags": ["法律", "制造业"], "bucket": "demand", "expect": {"type": "demand", "category": "professional_service", "tags": ["法律", "制造业"]}}
+{"id": "D17", "sentence": "需要品牌营销策划服务，做新品上市的整体方案", "industry_tags": ["营销"], "bucket": "demand", "expect": {"type": "demand", "category": "professional_service", "tags": ["营销"]}}
+{"id": "D18", "sentence": "在找劳务派遣服务商，解决旺季临时用工", "industry_tags": ["人力"], "bucket": "demand", "expect": {"type": "demand", "category": "professional_service", "tags": ["人力"]}}
+{"id": "D19", "sentence": "需租一层 50 人规模的办公场地，要求带独立会议室", "industry_tags": ["建筑"], "bucket": "demand", "expect": {"type": "demand", "category": "venue_property", "tags": ["建筑"]}}
+{"id": "D20", "sentence": "在找能办行业展会的场地，需要 500 平米以上", "industry_tags": ["文旅"], "bucket": "demand", "expect": {"type": "demand", "category": "venue_property", "tags": ["文旅"]}}
+{"id": "D21", "sentence": "项目在找早期投资机构，关注新能源方向，估值 2 亿元", "industry_tags": ["金融", "能源"], "bucket": "demand", "expect": {"type": "demand", "category": "finance_capital", "tags": ["金融", "能源"]}}
+{"id": "D22", "sentence": "需要应收账款融资的资方，账期较长，年化成本可控", "industry_tags": ["金融"], "bucket": "demand", "expect": {"type": "demand", "category": "finance_capital", "tags": ["金融"]}}
+{"id": "D23", "sentence": "在找企业内训供应商，做中层管理能力提升", "industry_tags": ["教育", "人力"], "bucket": "demand", "expect": {"type": "demand", "category": "talent_training", "tags": ["教育", "人力"]}}
+{"id": "D24", "sentence": "需要跨境电商运营的培训服务，要求带实操", "industry_tags": ["教育", "跨境电商"], "bucket": "demand", "expect": {"type": "demand", "category": "talent_training", "tags": ["教育", "跨境电商"]}}
+{"id": "D25", "sentence": "想找质量管理体系的认证辅导机构", "industry_tags": ["教育", "制造业"], "bucket": "demand", "expect": {"type": "demand", "category": "talent_training", "tags": ["教育", "制造业"]}}
+{"id": "X01", "sentence": "你好，在吗", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X02", "sentence": "今天天气不错，出去走走", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X03", "sentence": "测试一下这个功能能不能用", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X04", "sentence": "批量代开各类发票，需要的私我", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X05", "sentence": "全网最低价刷单，包上首页", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X06", "sentence": "本人出售银行卡，长期有效", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X07", "sentence": "想了解下面板的操作步骤", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X08", "sentence": "请问这个平台怎么注册", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X09", "sentence": "随便发点东西试试看效果", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}
+{"id": "X10", "sentence": "加个好友聊聊", "industry_tags": [], "bucket": "invalid", "expect": {"type": null, "category": null, "tags": []}}

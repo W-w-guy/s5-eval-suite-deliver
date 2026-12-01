@@ -1,0 +1,17 @@
+[PASS] PII 检测器自测（每条模式各命中一条样例）  命中 4/4 误报 0
+[PASS] 包内无真实个人信息/企业名  scanned=34 hits=0
+[PASS] 评测集可重新生成（幂等）  期望值越界: 无
+[PASS] AC2 指标达标  type 100.0% (60/60) category 88.0% (44/50)
+[PASS] AC3 三项违规为 0  tags=0 contacts=0 amounts=0
+[PASS] AC4 无效输入全判 null  无效 10/10
+[PASS] 变异自测  CAUGHT 12 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] 全量测试  31 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC1 交付物齐备/评测集虚构/双轨一致  8 passed
+[PASS] AC2 指标达标且可被打破  12 passed
+[PASS] AC3 标签/联系方式/金额三项  6 passed
+[PASS] AC4 无效输入 10/10  5 passed
+[PASS] 分项之和 == 全量  8 + 12 + 6 + 5 = 31 / 全量 31
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）

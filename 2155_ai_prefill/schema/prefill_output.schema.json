@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schema/prefill_output.schema.json",
+  "title": "一句话发布 AI 预填输出",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "category",
+    "title",
+    "description",
+    "industry_tags",
+    "expire_days",
+    "confidence",
+    "missing_fields"
+  ],
+  "properties": {
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supply",
+        "demand",
+        null
+      ],
+      "description": "supply=供给（我有资源）, demand=需求（我在找资源）, null=非资源发布诉求"
+    },
+    "reject_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120,
+      "description": "仅当 type=null 时给出，说明为何拒绝"
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supply_chain",
+        "digital_system",
+        "channel_dist",
+        "manufacturing",
+        "professional_service",
+        "venue_property",
+        "finance_capital",
+        "talent_training",
+        null
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "扩写草稿；type 为 supply/demand 时须 150–400 字，type=null 时为中性说明"
+    },
+    "industry_tags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expire_days": {
+      "type": "integer",
+      "enum": [
+        30,
+        60,
+        90
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": null
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "reject_reason"
+        ],
+        "properties": {
+          "reject_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "type": {
+            "enum": [
+              "supply",
+              "demand"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "reject_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 150,
+            "maxLength": 400
+          }
+        }
+      }
+    }
+  ]
+}

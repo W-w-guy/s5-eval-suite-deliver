@@ -1,0 +1,75 @@
+{
+  "version": "tag-dictionary-v1",
+  "categories": [
+    {
+      "code": "supply_chain",
+      "label": "供应链与物流"
+    },
+    {
+      "code": "digital_system",
+      "label": "数字化系统与软件"
+    },
+    {
+      "code": "channel_dist",
+      "label": "渠道与分销"
+    },
+    {
+      "code": "manufacturing",
+      "label": "生产制造与加工"
+    },
+    {
+      "code": "professional_service",
+      "label": "专业服务与咨询"
+    },
+    {
+      "code": "venue_property",
+      "label": "场地与物业"
+    },
+    {
+      "code": "finance_capital",
+      "label": "投融资与资金"
+    },
+    {
+      "code": "talent_training",
+      "label": "人力与培训"
+    }
+  ],
+  "industry_tags": [
+    "餐饮",
+    "零售",
+    "制造业",
+    "物流",
+    "医疗健康",
+    "教育",
+    "建筑",
+    "农业",
+    "能源",
+    "文旅",
+    "汽车",
+    "纺织服装",
+    "电子电器",
+    "食品加工",
+    "化工",
+    "环保",
+    "金融",
+    "法律",
+    "人力",
+    "营销",
+    "仓储",
+    "冷链",
+    "包装",
+    "印刷",
+    "软件",
+    "硬件",
+    "物联网",
+    "人工智能",
+    "跨境电商",
+    "连锁经营"
+  ],
+  "expire_days_allowed": [
+    30,
+    60,
+    90
+  ],
+  "max_tags": 5
+}
