@@ -1,0 +1,9 @@
+# 运行时依赖：只有 HTTP 客户端与 YAML 解析
+# 刻意不引入任何厂商官方 SDK —— 全部厂商差异由 config/gw_quirks.yaml 描述
+httpx>=0.27
+PyYAML>=6.0
+
+# 测试
+pytest>=7.4
+# 说明：不依赖 pytest-asyncio。异步用例统一用 asyncio.run() 包裹，
+# 这样买家环境只要装了 pytest 就能跑完整套测试。

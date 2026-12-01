@@ -1,0 +1,4 @@
+{
+  "error_code": "too_many_requests",
+  "error_msg": "超出并发上限（虚构示例）"
+}

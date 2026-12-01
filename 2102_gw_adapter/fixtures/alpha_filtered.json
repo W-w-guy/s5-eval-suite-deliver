@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "content_policy_violation",
+    "message": "该请求被内容安全策略拦截（虚构示例）"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "chat-fict-beta-003",
+  "model": "beta-chat-2",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "max_tokens",
+      "message": {
+        "role": "assistant",
+        "content": "这是一条虚构的回复：已按平台规则"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 140,
+    "output_tokens": 6,
+    "total": 146
+  }
+}

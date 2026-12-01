@@ -1,0 +1,9 @@
+{
+  "success": false,
+  "data": {
+    "err": {
+      "code": "unsafe_content",
+      "msg": "内容未通过平台安全检查（虚构示例）"
+    }
+  }
+}

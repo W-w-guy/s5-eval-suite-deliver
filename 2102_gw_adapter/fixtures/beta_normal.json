@@ -1,0 +1,19 @@
+{
+  "id": "chat-fict-beta-001",
+  "model": "beta-chat-2",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "这是一条虚构的回复：已按平台规则改写为资源发布草稿。"
+      }
+    }
+  ],
+  "usage": {
+    "input_tokens": 140,
+    "output_tokens": 30,
+    "total": 170
+  }
+}

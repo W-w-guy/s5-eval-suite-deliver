@@ -1,0 +1,15 @@
+{
+  "id": "chatcmpl-fict-alpha-002",
+  "object": "chat.completion",
+  "model": "alpha-large",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "这是一条虚构的回复：已按平台规则改写为资源发布草稿。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "请求过于频繁（虚构示例）"
+  }
+}

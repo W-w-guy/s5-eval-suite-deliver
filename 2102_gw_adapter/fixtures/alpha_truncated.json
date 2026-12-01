@@ -1,0 +1,20 @@
+{
+  "id": "chatcmpl-fict-alpha-003",
+  "object": "chat.completion",
+  "model": "alpha-large",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "length",
+      "message": {
+        "role": "assistant",
+        "content": "这是一条虚构的回复：已按平台规则改写为资"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 128,
+    "completion_tokens": 8,
+    "total_tokens": 136
+  }
+}

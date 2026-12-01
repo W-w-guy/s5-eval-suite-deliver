@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "result": {
+    "id": "msg-fict-gamma-003",
+    "model": "gamma-3",
+    "output": {
+      "content": "这是一条虚构的回复：已按平台规则改写",
+      "stop": "max_length"
+    },
+    "usage": {
+      "prompt": 132,
+      "completion": 7,
+      "total": 139
+    }
+  }
+}

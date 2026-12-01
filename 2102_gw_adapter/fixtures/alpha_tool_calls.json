@@ -1,0 +1,30 @@
+{
+  "id": "chatcmpl-fict-alpha-004",
+  "object": "chat.completion",
+  "model": "alpha-large",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "function_call",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call-fict-1",
+            "type": "function",
+            "function": {
+              "name": "lookup_roster",
+              "arguments": "{}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 24,
+    "total_tokens": 120
+  }
+}

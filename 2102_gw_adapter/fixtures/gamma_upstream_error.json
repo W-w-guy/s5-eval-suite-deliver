@@ -1,0 +1,9 @@
+{
+  "success": false,
+  "data": {
+    "err": {
+      "code": "quota_exceeded",
+      "msg": "本月配额已用尽（虚构示例）"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "result": {
+    "id": "msg-fict-gamma-004",
+    "model": "gamma-3",
+    "output": {
+      "content": "",
+      "stop": "tool_use",
+      "tool_calls": [
+        {
+          "id": "call-fict-3",
+          "type": "function",
+          "function": {
+            "name": "lookup_roster",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    "usage": {
+      "prompt": 92,
+      "completion": 18,
+      "total": 110
+    }
+  }
+}
