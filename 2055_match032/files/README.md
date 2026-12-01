@@ -4,14 +4,38 @@
 `opp_engine` 不硬编码任何阶段名。撮合商机用 `configs/matchmaking.json`，
 另一份完全不同的六阶段流程（`configs/procurement_demo.json`，采购演示）跑的是同一套引擎。
 
-## 1. 运行与测试
+## 1. 运行与测试（两档）
+
+本包按订单【统一技术约定】接 PostgreSQL 16 + SQLAlchemy 2 + Alembic，同时保留一档
+零外部依赖的离线自检，两档跑的是同一份业务代码。
+
+### 1.1 交付档：PostgreSQL 16（评审以此档为准）
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -v                 # 全量测试（默认内存 sqlite，零外部服务）
-python verify.py                    # 一键复跑：AC、变异、PII、打包幂等
-uvicorn app.api:app --port 8000     # 起服务
+createdb opp_demo                                     # 或用已有库
+export DATABASE_URL="postgresql+psycopg2://user:pass@127.0.0.1:5432/opp_demo"
+python -m alembic upgrade head                        # 建表权归迁移
+python -m pytest -v                                   # 35 passed
+python verify.py --require-pg                         # 一键复跑，缺 PG 直接判 FAIL
+python tools/pg_evidence.py                           # 单出持久层读数
+uvicorn app.api:app --port 8000
 ```
+
+`DATABASE_URL` 是唯一连接参数来源（也接受 `OPP_DATABASE_URL`）。PG 上 `id` 落成原生
+`uuid`、`created_at/updated_at/deleted_at/held_at` 落成 `timestamptz`；
+建表一律走 Alembic，`upgrade` 与 `downgrade` 都有实现与被测。
+
+### 1.2 离线档：内存 SQLite（仅供快速自检，不作为交付证据）
+
+```bash
+unset DATABASE_URL
+python -m pytest -v          # 需要 PostgreSQL 的用例在此档不参与
+python verify.py             # SUMMARY 会显示 SKIP n
+```
+
+两档差别只在存储层：DML 走同一份 ORM，字段语义逐列相同（`tests/test_ac0_persistence.py`
+用 `EXPECT_DB_DIALECT` 当场核对本次真的跑在哪个库上，声明与实际不符即失败）。
 
 ## 2. 接口清单
 
@@ -103,7 +127,24 @@ uvicorn app.api:app --port 8000     # 起服务
 | S2-AUDIT（审计日志） | `app/stubs.py::audit` 落 `audit_log` 表 | 换发到审计服务 |
 | 事件总线 | `app/stubs.py::emit` 落 `event_outbox`，事件名 `opportunity.stage_changed` | 换发到 MQ |
 
-## 7. 数据与保密
+## 7. 持久层约定
+
+| 约定项 | 实现 | 取证方式 |
+|---|---|---|
+| PostgreSQL 16 | `DATABASE_URL` 连接串，`show server_version` = 16.2 | `tools/pg_evidence.py` 打 `SERVER_VERSION=16.2` |
+| SQLAlchemy 2 | `DeclarativeBase` + `Mapped[]` + `mapped_column()` | `app/db.py` |
+| Alembic | `alembic.ini` + `migrations/versions/0001_initial.py`，`upgrade`/`downgrade` 成对 | 回读 `alembic_version` = `0001_initial`；降级后业务表残留数 = 0 |
+| id 为 UUID | `app/types.py::UUIDStr`（PG 上 `with_variant(PG_UUID)`），迁移里 `sa.Uuid()` | 查 `information_schema` 得 `id => uuid`；并做 `::uuid` 强转验证 |
+| 时间列为 timestamptz | `app/types.py::ISODateTime`（PG 上 `TIMESTAMP WITH TIME ZONE`） | 查 `information_schema` 得 `timestamp with time zone` |
+| 业务表统一字段 | `id/org_id/site_id/created_at/created_by/updated_at/deleted_at` | `opportunity` 表逐列核对 |
+
+`opportunity_stage_log`（每次流转写一行）与 `audit_log`、`event_outbox` 都在同一份迁移里建出，
+集成方拿迁移即可建表，不依赖 ORM 的 `create_all`。
+
+列类型用 `TypeDecorator` + `with_variant` 实现：业务代码仍按 ISO-8601 字符串收发时间、
+以字符串传 uuid，由类型层双向转换，所以迁移到原生列类型不需要改任何 service / api / engine 代码。
+
+## 8. 数据与保密
 
 全部为虚构数据：企业 id 形如 `ent-buyer-001`，站点 `site-east` / `site-west`。
 包内 PII 扫描（`python tools/pii_scan.py`）覆盖手机号、身份证、邮箱、银行卡与客户名称，期望 `hits=0`。

@@ -73,7 +73,7 @@ def create(session, principal, origin, buyer_id, seller_id):
     )
     session.add(row)
     session.flush()
-    session.add(db.StageLog(
+    session.add(db.StageLog(id=str(uuid.uuid4()), 
         opportunity_id=row.id, org_id=row.org_id, site_id=row.site_id, seq=1,
         from_stage="", to_stage=cfg.entry, action="create",
         actor_id=principal["actor_id"], actor_role=principal["role"],
@@ -106,7 +106,7 @@ def _apply(session, principal, row, to_stage, action, reason, cfg):
         row.held_at = stubs.now_iso()
     elif prev == cfg.hold_stage:
         row.held_at = None
-    session.add(db.StageLog(
+    session.add(db.StageLog(id=str(uuid.uuid4()), 
         opportunity_id=row.id, org_id=row.org_id, site_id=row.site_id,
         seq=_next_seq(session, row.id), from_stage=prev, to_stage=to_stage, action=action,
         actor_id=principal["actor_id"], actor_role=principal["role"],

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -65,15 +66,30 @@ MUTATIONS = [
     ("M15_配置不校验未知终态", S,
      "        for s in self.terminal:\n            if s not in self.stages:\n                raise SpecError(\"terminal 阶段不存在：%s\" % s)",
      "        for s in self.terminal:\n            if False:\n                raise SpecError(\"terminal 阶段不存在：%s\" % s)"),
+    ("M16_ORM主键退回文本", "app/types.py",
+     '_ID = String(36).with_variant(PG_UUID(as_uuid=False), "postgresql")',
+     '_ID = String(36)'),
+    ("M17_ORM时间退回文本", "app/types.py",
+     '_TS = SADateTime(timezone=True).with_variant(PG_TIMESTAMP(timezone=True), "postgresql")',
+     '_TS = String(40)'),
+    ("M18_迁移主键写成文本", "migrations/versions/0001_initial.py",
+     '        sa.Column("id", sa.Uuid(), nullable=False),\n        sa.Column("org_id", sa.String(length=36), nullable=False),',
+     '        sa.Column("id", sa.String(length=36), nullable=False),\n        sa.Column("org_id", sa.String(length=36), nullable=False),'),
+    ("M19_迁移去掉时区", "migrations/versions/0001_initial.py",
+     '        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),',
+     '        sa.Column("created_at", sa.DateTime(timezone=False), nullable=False),'),
+    ("M20_downgrade变空操作", "migrations/versions/0001_initial.py",
+     "def downgrade() -> None:\n    op.drop_index",
+     "def downgrade() -> None:\n    return  # 变异：降级什么都不做\n    op.drop_index"),
 ]
-
 
 def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
 def _copy(dst):
-    for item in ("app", "opp_engine", "configs", "tests", "pytest.ini", "requirements.txt"):
+    for item in ("app", "opp_engine", "configs", "tests", "migrations",
+                 "pytest.ini", "requirements.txt", "alembic.ini"):
         src = os.path.join(HERE, item)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(dst, item),
@@ -83,9 +99,13 @@ def _copy(dst):
 
 
 def run_tests(root):
-    p = subprocess.run([PY, "-m", "pytest", "-q", "--no-header",
+    env = dict(os.environ)
+    env.setdefault("EXPECT_DB_DIALECT",
+                   "postgresql" if env.get("DATABASE_URL") else "sqlite")
+    env["PYTHONIOENCODING"] = "utf-8"
+    p = subprocess.run([PY, "-m", "pytest", "-v", "--no-header",
                         "-p", "no:cacheprovider", "-o", "addopts="],
-                       cwd=root, capture_output=True, text=True,
+                       cwd=root, capture_output=True, text=True, env=env,
                        encoding="utf-8", errors="replace", timeout=600)
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
@@ -105,11 +125,27 @@ def main():
             tgt = os.path.join(tmp, rel)
             body = open(tgt, encoding="utf-8").read()
             open(tgt, "w", encoding="utf-8", newline="\n").write(body.replace(old, new, 1))
+            if tgt.endswith(".py"):
+                try:
+                    py_compile.compile(tgt, doraise=True)
+                except py_compile.PyCompileError as e:
+                    invalid += 1
+                    print("[INVALID] %s  变异体语法错误，不算抓到：%s"
+                          % (name, str(e).splitlines()[0][:100]))
+                    continue
             rc, out = run_tests(tmp)
-            if rc != 0:
+            hits = [l for l in out.splitlines()
+                    if l.startswith("FAILED") or l.startswith("ERROR tests/")]
+            if rc != 0 and hits:
                 caught += 1
-                hits = [l for l in out.splitlines() if l.startswith("FAILED") or " failed" in l]
-                print("[CAUGHT] %s  %s" % (name, hits[0][:90] if hits else ""))
+                print("[CAUGHT] %s  %s" % (name, hits[0][:90]))
+            elif rc != 0:
+                # 非零退出但没有用例级失败 = conftest 导入崩溃之类，
+                # 不能算「断言抓住了」，否则会把收集错误伪装成护栏有效。
+                invalid += 1
+                first = next((l for l in out.splitlines()
+                              if "Error" in l or "error" in l), "")[:100]
+                print("[WEAK] %s  rc=%d 无用例级失败（%s），不算抓到" % (name, rc, first))
             else:
                 missed += 1
                 print("[MISSED] %s  改坏后测试仍全绿" % name)

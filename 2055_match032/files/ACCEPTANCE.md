@@ -28,14 +28,24 @@ AC4 原文：用一份虚构的六阶段配置也能跑通同一引擎（测试�
 E1 原文（交付物：状态机引擎包、撮合商机配置、流转接口、测试、README（配置格式））
 判定方式：逐项清点文件，并让分项测试数之和等于全量（漏跑文件立刻红），同时断言全量 SKIPPED=0。
 复核命令：python verify.py
-实际输出原文：全量 27 passed、0 skipped；分项之和 4+5+10+8=27 等于全量 27；README 第 3 节给出配置格式逐键含义与校验规则；配置矩阵格数 CELLS=72=6×6×2；打包连打两次 sha256 一致。
+实际输出原文：全量 35 passed、0 skipped；分项之和 6+4+5+10+8+2=35 等于全量 35；README 第 3 节给出配置格式逐键含义与校验规则；配置矩阵格数 CELLS=72=6×6×2；打包连打两次 sha256 一致。
 
 E2 原文（质量要求：规则被改坏时测试必须变红，不许把坏代码留在交付件里）
-判定方式：15 处关键规则逐个改坏，每处都必须让测试变红；变异只在临时副本做、交付树只读，跑完断言源文件 sha256 未变；打包前另有闸门扫残留，命中即拒绝打包并报编号。
+判定方式：20 处关键规则逐个改坏，每处都必须让测试变红；变异只在临时副本做、交付树只读，跑完断言源文件 sha256 未变；打包前另有闸门扫残留，命中即拒绝打包并报编号。
 复核命令：python tools/mutate.py
-实际输出原文：CAUGHT 15 / MISSED 0 / INVALID 0，交付树未改动 PASS。改坏项举例：任意阶段出口全删、允许自环、前置条件失败改成 409、不检查前置条件、必填原因不校验、回退不限主管、回退不要求原因、回退一路退到入口、重开窗口不限制、重开不看当前阶段、非法跳转返回 400、前置条件恒真、不点名缺哪一方、配置允许自环、配置不校验未知终态。
+实际输出原文：CAUGHT 20 / MISSED 0 / INVALID 0，交付树未改动 PASS。改坏项举例：任意阶段出口全删、允许自环、前置条件失败改成 409、不检查前置条件、必填原因不校验、回退不限主管、回退不要求原因、回退一路退到入口、重开窗口不限制、重开不看当前阶段、非法跳转返回 400、前置条件恒真、不点名缺哪一方、配置允许自环、配置不校验未知终态。
 
 【数据与保密】
 全部虚构：企业 id 为 ent-buyer-001 / ent-seller-002，站点 site-east / site-west，无真实企业或个人。
 复核命令：python tools/pii_scan.py
-实际输出原文：PII SCAN scanned=26 hits=0（手机号、身份证、邮箱、银行卡、客户名称五类模式均 0 命中）。本单信息仅用于完成本单。
+实际输出原文：PII SCAN scanned=34 hits=0（手机号、身份证、邮箱、银行卡、客户名称五类模式均 0 命中）。本单信息仅用于完成本单。
+
+AC5 原文：【统一技术约定】后端 Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL 16（pgvector）/ Redis；业务表统一含 id(UUID)、org_id、site_id、created_at、created_by、updated_at、deleted_at（软删除）；金额一律以「分」存整数；配置与密钥只从环境变量读取
+判定方式：不 mock、直接查库，与 ORM 声明走两条独立路径。①连的是不是真 PostgreSQL 16：`show server_version` 与 `current_setting('server_version_num')`；②建表权是不是归 Alembic：回读 `alembic_version` 表；③id 与时间列是不是原生类型：查 `information_schema.columns` 逐列比对，另做 `::uuid` 强转与 timestamptz 偏移换算两条行为验证；④ORM 声明会不会与迁移漂移：把 ORM 列类型编译成 PostgreSQL DDL 与迁移建出的类型逐列比对（这条是补的，因为它能抓到「库里是 uuid、ORM 写成 String(36)」这种静默漂移）；⑤连接串来源：只读 `DATABASE_URL` 环境变量。
+复核命令：python tools/pg_evidence.py
+实际输出原文：DIALECT=postgresql；SERVER_VERSION=16.2；SERVER_VERSION_NUM=160002；ALEMBIC_VERSION=0001_initial；COLUMN opportunity.id => uuid；COLUMN opportunity.created_at => timestamp with time zone；COLUMN opportunity.updated_at => timestamp with time zone；COLUMN opportunity.deleted_at => timestamp with time zone；COLUMN opportunity.held_at => timestamp with time zone；COLUMN opportunity_stage_log.id => uuid；COLUMN opportunity_stage_log.opportunity_id => uuid；COLUMN opportunity_stage_log.at => timestamp with time zone；NATIVE_OK=8/8。
+
+AC6 原文：请补一个 Alembic 迁移（opportunity 与 opportunity_stage_log，用原生 uuid 与 timestamptz，upgrade / downgrade 都要有），把用例改成从环境变量取 DATABASE_URL、在真 PostgreSQL 16 上跑一遍并附原始输出
+判定方式：迁移文件 `migrations/versions/0001_initial.py` 成对实现 upgrade 与 downgrade；双向性做成测试而不是靠肉眼——降到底后查 `information_schema` 断言四张业务表残留数为 0，再升级回 head 断言全部重建且 `alembic_version` 回到 `0001_initial`。用例连接串统一从 `DATABASE_URL` 取；`verify.py --require-pg` 在缺少 PG 时直接判 FAIL 而不是跳过，`EXPECT_DB_DIALECT` 在测试内当场核对「本次真的跑在声明的那个库上」。变异清单含 `downgrade` 改成空操作这一条，用来证明上述断言确实咬住了降级。
+复核命令：python -m pytest tests/test_ac0_persistence.py tests/test_ac5_migration.py -v 与 python verify.py --require-pg
+实际输出原文：AC0 持久层/迁移双向 6 passed；AC5 upgrade/downgrade 2 passed；DOWNGRADE_DROPPED=4；REUPGRADE_OK=yes；`--require-pg` 档 SUMMARY 29/29 PASS | SKIP 0（未真跑，不计入通过），其中全量用例 35 passed。变异 M20_downgrade变空操作 被 test_downgrade_drops_every_table 抓到：FAILED tests/test_ac5_migration.py::test_downgrade_drops_every_table - AssertionError: downgrade 之后不应残留业务表，实际残留 ['audit_log','event_outbox','opportunity','opportunity_stage_log']。

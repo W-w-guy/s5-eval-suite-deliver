@@ -9,6 +9,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+# 期望的数据库方言：显式给了就用（verify.py 会传），没给就按连接串推断。
+# 不能让默认值恒为 sqlite —— 否则买家照 README 直接跑 pytest 连线到 PostgreSQL 时，
+# 「声明与实际相符」这条断言会误判成失败。那条断言要抓的是「说了跑 A 库其实跑了 B 库」，
+# 不是「没说跑哪个库」。
+if not os.environ.get("EXPECT_DB_DIALECT"):
+    _url = os.environ.get("DATABASE_URL") or os.environ.get("OPP_DATABASE_URL") or ""
+    os.environ["EXPECT_DB_DIALECT"] = (
+        "postgresql" if _url.startswith("postgres") else "sqlite")
+
 from app import db, service  # noqa: E402
 from app.api import make_app  # noqa: E402
 

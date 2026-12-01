@@ -1,6 +1,8 @@
-# 运行时依赖（工单约定：后端 Python 3.11+ / FastAPI / SQLAlchemy 2）
+# 运行时依赖（工单约定：后端 Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL 16）
 fastapi>=0.110
 SQLAlchemy>=2.0
+alembic>=1.13
+psycopg2-binary>=2.9
 # 测试依赖
 pytest>=7.4
 httpx>=0.27

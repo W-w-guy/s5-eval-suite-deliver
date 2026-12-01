@@ -1,0 +1,31 @@
+[PASS] PostgreSQL 16 已连接  server_version=16.15
+[PASS] 建表权归 Alembic  alembic_version=0001_initial
+[PASS] 列类型  opportunity.id => uuid
+[PASS] 列类型  opportunity.created_at => timestamp with time zone
+[PASS] 列类型  opportunity.updated_at => timestamp with time zone
+[PASS] 列类型  opportunity.deleted_at => timestamp with time zone
+[PASS] 列类型  opportunity.held_at => timestamp with time zone
+[PASS] 列类型  opportunity_stage_log.id => uuid
+[PASS] 列类型  opportunity_stage_log.opportunity_id => uuid
+[PASS] 列类型  opportunity_stage_log.at => timestamp with time zone
+[PASS] 原生 uuid / timestamptz 全数到位  8/8
+[PASS] downgrade 删净全部业务表  dropped=4
+[PASS] 降级后可再升级  reupgrade=yes
+[PASS] PII 检测器自测（每条模式各命中一条样例）  命中 4/4 误报 0
+[PASS] 包内无真实个人信息/客户名称  scanned=34 hits=0
+[PASS] 变异自测  CAUGHT 20 / MISSED 0 / INVALID 0
+[PASS] 全量测试  35 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC0 持久层/迁移双向  6 passed
+[PASS] AC1 权限矩阵/非法跳转 409  4 passed
+[PASS] AC2 意愿未齐 422  5 passed
+[PASS] AC3 回退 403 / 90 天重开  10 passed
+[PASS] AC4 六阶段配置同引擎  8 passed
+[PASS] AC5 upgrade/downgrade  2 passed
+[PASS] 分项之和 == 全量  6 + 4 + 5 + 10 + 8 + 2 = 35 / 全量 35
+[PASS] 配置矩阵格数可核对  CELLS=72=6×6×2
+[PASS] 撮合配置六阶段  stages=6 reopen_days=90
+[PASS] 虚构配置六阶段  stages=6 reopen_days=30
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 29/29 PASS | SKIP 0（未真跑，不计入通过）
