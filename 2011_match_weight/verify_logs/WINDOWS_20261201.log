@@ -1,0 +1,28 @@
+[PASS] PostgreSQL 16 已连接  server_version=16.2
+[PASS] 建表权归 Alembic  alembic_version=0001_initial
+[PASS] 列类型  match_weight_version.id => uuid
+[PASS] 列类型  match_weight_version.activated_at => timestamp with time zone
+[PASS] 列类型  match_weight_version.created_at => timestamp with time zone
+[PASS] 列类型  match_run.id => uuid
+[PASS] 列类型  match_run.weight_version_id => uuid
+[PASS] 列类型  match_run.created_at => timestamp with time zone
+[PASS] 列类型  audit_log.at => timestamp with time zone
+[PASS] 原生 uuid / timestamptz 全数到位  7/7
+[PASS] '只能一个 active' 是唯一索引  is_unique=yes
+[PASS] 索引是部分索引（带 WHERE）  is_partial=yes
+[PASS] downgrade 删净全部业务表  dropped=3
+[PASS] 降级后可再升级  reupgrade=yes
+[PASS] PII 检测器自测  命中 5/5 误报 0
+[PASS] 包内无真实个人信息/企业名  scanned=26 hits=0
+[PASS] 变异自测  CAUGHT 20 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] 全量测试  41 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC0 持久层/迁移双向  8 passed
+[PASS] AC1 只一个 active  10 passed
+[PASS] AC2 权重和必须为1  8 passed
+[PASS] AC3 20批次 replay 一致  11 passed
+[PASS] AC4 切换不改写历史  4 passed
+[PASS] 分项之和 == 全量  8 + 10 + 8 + 11 + 4 = 41 / 全量 41
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 26/26 PASS | SKIP 0（未真跑，不计入通过）
