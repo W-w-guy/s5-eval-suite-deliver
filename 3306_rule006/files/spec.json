@@ -1,0 +1,156 @@
+{
+ "pid": 3306,
+ "code": "S1-RULE-006",
+ "title": "公海规则说明（自动回收、保护期与领取冷却）",
+ "engine_rel": "pkg/engine.py",
+ "render_rel": "pkg/render.py",
+ "extras": "extras",
+ "csv": "pool_expected.csv",
+ "coverage_csv": "coverage.csv",
+ "md": "pool_rules.md",
+ "id_col": "example_id",
+ "cols": [
+  "example_id",
+  "scene",
+  "assign_date",
+  "viewed",
+  "stage",
+  "holidays",
+  "followup_timeline",
+  "protect_days",
+  "protect_end",
+  "last_valid",
+  "expected_base_date",
+  "expected_public_date",
+  "expected_valid_count",
+  "expected_reason"
+ ],
+ "scale": "8 个判定示例 / 8 类情形 / 参数表 14 项 / 状态流转图 5 状态 10 条边 / CSV 8 行 14 列",
+ "intro": "本包为「公海规则说明」交付物：状态流转图（Mermaid，5 状态全部标注流转条件）+ 14 项参数模板（Excel）+ 8 个判定示例（跟进时间轴 → 期望进入公海日期）+ 特殊情形处理说明。全部参数与日期为**虚构**。",
+ "coverage_title": "8 类情形覆盖对照表",
+ "nondeterministic_note": "示例为手写固定日期常量，日期运算用 datetime.date；同一脚本在任何机器重跑产出字节级一致（已在 Windows 与 Ubuntu 两侧核对 sha256）",
+ "fiction": "参数默认值、线索、企业与人员信息、节假日日期均为虚构；不含真实客户信息与个人信息。",
+ "rules": [
+  "私海上限每人 80 条；新线索保护期 15 天，期间仅负责人可跟进、不自动回收。",
+  "已带看线索保护期延长到 30 天。",
+  "保护期结束后超过 7 天无有效跟进自动回收。",
+  "有效跟进 = 电话 / 面谈 / 带看，且内容不少于 10 字；不足 10 字或其他类型不重置计时。",
+  "进入「报价中」阶段后不自动回收。",
+  "主动退回须选原因；被退回线索对原负责人有 7 天冷却期。",
+  "每人每天最多领取 10 条；领取后须在 24 小时内完成首次跟进。",
+  "离职或调岗时私海线索 24 小时内回收或由主管转移。",
+  "回收前 2 天与 1 天各提醒一次。",
+  "进公海日期 = max(分配日 + 保护期, 最后一次有效跟进日) + 无跟进回收阈值。",
+  "节假日默认计入天数；可配置为不计入（按工作日顺延，跳过周末与节假日表）。",
+  "跟进记录被删除后默认重新计算：以剩余的最后有效跟进日重新起算。",
+  "任何情况下不允许自动通过：回收只改变归属，不改变阶段与签约状态。"
+ ],
+ "deliverables": [
+  [
+   "docs/pool_rules.md",
+   "公海规则说明（Mermaid 状态流转图、参数表、特殊情形处理、8 个判定示例）"
+  ],
+  [
+   "docs/pool_params.xlsx",
+   "参数模板（参数表 14 项 / 状态与流转 / 流转条件 10 条 / 说明，共 4 页签）"
+  ],
+  [
+   "docs/pool_expected.csv",
+   "CSV 期望值（输入列 + 期望进入公海日期，8 行 14 列）"
+  ],
+  [
+   "docs/coverage.csv",
+   "8 类情形覆盖对照表"
+  ]
+ ],
+ "mutations": [
+  [
+   "M1 新线索保护期 15 改成 10",
+   "(\"new_protect_days\", \"新线索保护期\", 15,",
+   "(\"new_protect_days\", \"新线索保护期\", 10,"
+  ],
+  [
+   "M2 无跟进阈值 7 改成 10",
+   "(\"no_followup_days\", \"无有效跟进回收阈值\", 7,",
+   "(\"no_followup_days\", \"无有效跟进回收阈值\", 10,"
+  ],
+  [
+   "M3 已带看保护期 30 改成 20",
+   "(\"viewed_protect_days\", \"已带看线索保护期\", 30,",
+   "(\"viewed_protect_days\", \"已带看线索保护期\", 20,"
+  ],
+  [
+   "M4 有效跟进最少字数 10 改成 5",
+   "VALID_MIN = 10",
+   "VALID_MIN = 5"
+  ],
+  [
+   "M5 报价中阶段仍自动回收",
+   "if P[\"quoted_no_recycle\"] and c.get(\"stage\") == \"报价中\":",
+   "if False:"
+  ],
+  [
+   "M6 删除的记录仍参与计算",
+   "if drop_deleted and f.get(\"deleted\"):",
+   "if False:"
+  ],
+  [
+   "M7 起算日改成只按最后有效跟进（不看保护期）",
+   "base = p_end if last is None or last < p_end else last",
+   "base = last if last else p_end"
+  ]
+ ],
+ "acs": [
+  [
+   "AC1",
+   "参数表至少包含 9 个参数，每个都有默认值、单位与可调范围",
+   "数 PARAMS 须 ≥9；逐项断言默认值/单位/可调范围三个字段非空；读 xlsx 断言 5 列且行数=参数数+1；再断言 Markdown 参数表列出全部参数名",
+   "python tools/verify.py   # 看 V01 / V02 / V03 / V04",
+   [
+    "[PASS] V01",
+    "[PASS] V02",
+    "[PASS] V03",
+    "[PASS] V04",
+    "[FAIL] V02"
+   ]
+  ],
+  [
+   "AC2",
+   "状态流转图包含本单列出的 5 个状态，且每条流转线标注条件",
+   "从 Markdown 抽出 mermaid 代码块；断言 5 个状态名全部以带引号的 state 声明出现；正则抓所有 A --> B : 条件 边，断言不存在无条件的 A --> B 边；断言 5 个状态在两端的并集里全部出现",
+   "python tools/verify.py   # 看 V05 / V06 / V07 / V08",
+   [
+    "[PASS] V05",
+    "[PASS] V06",
+    "[PASS] V07",
+    "[PASS] V08",
+    "[FAIL] V07"
+   ]
+  ],
+  [
+   "AC3",
+   "8 个判定示例均给出时间轴与期望进入公海的日期",
+   "数 CSV 行须为 8；断言每行 followup_timeline 与 expected_public_date 均非空；正则抓每节末行结果与 CSV 逐字段比（8 行全比）",
+   "python tools/verify.py   # 看 V09 / V10 / V11",
+   [
+    "[PASS] V09",
+    "[PASS] V10",
+    "[PASS] V11",
+    "[FAIL] V11"
+   ]
+  ],
+  [
+   "AC4",
+   "文档写明节假日计入规则与跟进记录删除后的重算规则",
+   "断言文档含「节假日是否计入天数」小节与「默认**计入**」字样；断言含「跟进记录被删除后重新计算」小节。不只查字样：再用 Q06 算出「删除 vs 不删除」两个日期证明删除确实让日期提前，用 Q07 算出「计入 vs 不计入」证明配置真的改变结果",
+   "python tools/verify.py   # 看 V15 / V16 / V17 / V18",
+   [
+    "[PASS] V15",
+    "[PASS] V16",
+    "[PASS] V17",
+    "[PASS] V18",
+    "[FAIL] V17"
+   ]
+  ]
+ ]
+}
