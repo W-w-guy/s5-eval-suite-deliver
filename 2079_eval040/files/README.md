@@ -8,7 +8,7 @@
 python pkg/mockdata.py                  # 重算 data/mock.json
 cd frontend && npm ci && npm run build  # 装依赖并构建 dist
 npm test                                # Vitest（17 项）
-cd .. && python tools/verify.py         # 逐条断言 AC（32 条），非零退出可接 CI
+cd .. && python tools/verify.py         # 逐条断言 AC（33 条），非零退出可接 CI
 python tools/build_docs.py              # 由实跑结果重生成文档
 python tools/make_zip.py                # 打包 + SHA256SUMS
 ```
@@ -25,6 +25,12 @@ python tools/make_zip.py                # 打包 + SHA256SUMS
 | `/api/eval/quality/rejected?tool=<key>` | 最近被拒草稿（**不含正文**） |
 
 默认走 `data/mock.json`；把 `VITE_USE_MOCK=0` 后重新构建即改走真实接口。
+
+## 跨平台
+
+同一份源码在 Windows 11 与 Ubuntu 各跑一遍 `tools/verify.py`，两侧均 33/33 PASS，
+且 `vite build` 的产物 sha256 逐字节相同（Node 20 与 Node 18 都是）。
+详见 `verify_logs/CROSS_PLATFORM.md`。
 
 ## 四条容易写错的实现细节
 
@@ -52,9 +58,9 @@ python tools/make_zip.py                # 打包 + SHA256SUMS
 | `frontend/src/api.ts` | 4 个查询接口的客户端封装（mock / 真实可切） |
 | `frontend/src/__tests__/` | Vitest 17 项（含 AC1/AC2/AC3 与无外链扫描） |
 | `tools/shots.py` | 真 Chromium 抓图 + 记录全部请求域名 |
-| `tools/verify.py` | 32 条 AC 断言 |
-| `docs/shots/` | 日视图 / 周视图 / 下钻页三张截图 |
-| `docs/network.json` | 页面加载的完整请求清单（AC4 证据） |
+| `tools/verify.py` | 33 条 AC 断言（V01–V33） |
+| `docs/shots/` | 日视图 / 周视图 / 下钻页 / **网络面板**四张截图 |
+| `docs/network.json` | 页面加载的完整逐条请求清单（AC4 证据） |
 
 ## 设计取舍
 

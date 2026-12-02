@@ -37,9 +37,15 @@ def check(code, cond, title, detail=""):
     (ok if cond else bad)(code, title, detail)
 
 
+# Windows 上子进程若不带 CREATE_NO_WINDOW，每 spawn 一个就会弹一个控制台黑窗：
+# verify.py 要跑 npm build + vitest，一次会弹好几个，直接干扰正在用电脑的人。
+_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
+
+
 def run(cmd, cwd, timeout=900):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=timeout,
-                       env=dict(os.environ, CI="1", PYTHONIOENCODING="utf-8"))
+                       env=dict(os.environ, CI="1", PYTHONIOENCODING="utf-8"),
+                       creationflags=_NO_WINDOW)
     return r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace")
 
 
@@ -151,7 +157,8 @@ def main():
         print("    (shots.py 异常：%s)" % e)
     check("V23", info is not None, "真 Chromium 抓图成功（缺 playwright 即判失败，不跳过）", "")
     if info:
-        check("V24", len(info["shots"]) == 3, "日视图 / 周视图 / 下钻页三张截图齐全",
+        check("V24", len(info["shots"]) == 4,
+              "日视图 / 周视图 / 下钻页 / 网络面板四张截图齐全",
               "%s" % info["shots"])
         check("V25", info["week_label"] == "week", "点击「按周」后界面切到 week",
               "label=%s" % info["week_label"])
@@ -171,16 +178,31 @@ def main():
               "下钻页列键里没有正文字段", "")
 
     # 截图确实存在且非空（用常量编号，不在循环里复用同一个号）
-    names = ("01_board_day.png", "02_board_week.png", "03_drilldown.png")
+    names = ("01_board_day.png", "02_board_week.png", "03_drilldown.png",
+             "04_network_panel.png")
     sizes = {}
+    if info is None:
+        # shots.py 没跑成功时绝不能读上一次留下的截图 —— 那样「没跑」会变成「通过」。
+        # （第一版就是这样：shots 崩了，V31-V33 照样全绿，读的是历史文件。）
+        print("[NOTE] 本次 shots.py 未成功，V31-V33 判 FAIL，不读历史截图")
+        for name in names:
+            fp = os.path.join(SHOTS, name)
+            print("       历史文件 %s %d 字节（不作为本次证据）"
+                  % (name, os.path.getsize(fp) if os.path.exists(fp) else 0))
     for name in names:
         fp = os.path.join(SHOTS, name)
         sizes[name] = os.path.getsize(fp) if os.path.exists(fp) else 0
     empty = [n for n, s in sizes.items() if s <= 8000]
-    check("V31", not empty, "三张截图都非空白（>8KB）",
+    check("V31", info is not None and not empty, "四张截图都非空白（>8KB，且来自本次运行）",
           "字节数 %s" % {k: v for k, v in sizes.items()})
-    check("V32", len(set(sizes.values())) > 1,
-          "三张截图内容不同（不是同一张复制三次）", "%s" % sorted(set(sizes.values())))
+    check("V32", info is not None and len(set(sizes.values())) > 1,
+          "四张截图内容不同（不是同一张复制三次）", "%s" % sorted(set(sizes.values())))
+    # AC4 原文要求「网络面板截图」：单独断言它存在且不是占位小图
+    panel_fp = os.path.join(SHOTS, "04_network_panel.png")
+    panel_sz = os.path.getsize(panel_fp) if os.path.exists(panel_fp) else 0
+    check("V33", info is not None and panel_sz > 30000,
+          "AC4 网络面板截图存在（由真实请求清单渲染，非示意图）",
+          "04_network_panel.png %d 字节" % panel_sz)
 
     total = len(RESULTS)
     passed = sum(1 for x in RESULTS if x)

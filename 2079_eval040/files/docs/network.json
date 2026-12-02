@@ -1,6 +1,6 @@
 {
  "bars_visible": 8,
- "base": "http://127.0.0.1:55781/",
+ "base": "http://127.0.0.1:58102/",
  "drill_columns": [
   "draft_id",
   "scenario",
@@ -16,17 +16,18 @@
  "low_sample_hints": 1,
  "request_count": 6,
  "requests": [
-  "http://127.0.0.1:55781/",
-  "http://127.0.0.1:55781/assets/index-CRPhGopa.js",
-  "http://127.0.0.1:55781/assets/index-D-pzvuCp.css",
-  "http://127.0.0.1:55781/mock.json",
-  "http://127.0.0.1:55781/mock.json",
-  "http://127.0.0.1:55781/mock.json"
+  "http://127.0.0.1:58102/",
+  "http://127.0.0.1:58102/assets/index-CRPhGopa.js",
+  "http://127.0.0.1:58102/assets/index-D-pzvuCp.css",
+  "http://127.0.0.1:58102/mock.json",
+  "http://127.0.0.1:58102/mock.json",
+  "http://127.0.0.1:58102/mock.json"
  ],
  "shots": [
   "01_board_day.png",
   "02_board_week.png",
-  "03_drilldown.png"
+  "03_drilldown.png",
+  "04_network_panel.png"
  ],
  "week_label": "week"
 }

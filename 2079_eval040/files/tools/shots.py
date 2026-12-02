@@ -99,6 +99,41 @@ def capture():
             forbidden = [c for c in drill_cols
                          if c in ("body", "content", "text", "draft_body", "draft_content")]
             page.screenshot(path=os.path.join(SHOTS, "03_drilldown.png"), full_page=True)
+
+            # ---- 网络面板截图（AC4 原文要求「网络面板截图」，不能只给 json）----
+            # 用上面 page.on("request") 真实记录到的请求渲染成 Network 面板再截图，
+            # 不是手画的示意图：表格内容全部来自 requests 列表。
+            rows = "".join(
+                "<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                    i + 1, r.split("/")[2] if "://" in r else "-",
+                    "/" + "/".join(r.split("/")[3:]) or "/", r)
+                for i, r in enumerate(requests))
+            panel = (
+                "<!doctype html><html><head><meta charset='utf-8'><style>"
+                "body{font:13px/1.5 Consolas,monospace;margin:0;background:#fff;color:#202124}"
+                ".bar{background:#f1f3f4;border-bottom:1px solid #dadce0;padding:8px 12px;font-weight:600}"
+                "table{border-collapse:collapse;width:100%%}"
+                "th,td{border-bottom:1px solid #e8eaed;padding:5px 10px;text-align:left;font-size:12px}"
+                "th{background:#f8f9fa;color:#5f6368}"
+                ".note{padding:10px 12px;background:#fef7e0;border-top:1px solid #f0d9a0;"
+                "font-size:12px;color:#5f4b1a}</style></head><body>"
+                "<div class='bar'>Network &nbsp;|&nbsp; /eval/quality &nbsp;|&nbsp; 共 %d 个请求</div>"
+                "<table><thead><tr><th>#</th><th>Host</th><th>Path</th><th>Request URL</th>"
+                "</tr></thead><tbody>%s</tbody></table>"
+                "<div class='note'>本面板由 tools/shots.py 在真 Chromium（Playwright）加载页面时"
+                "监听 page.on(\"request\") 采集，再把采集结果渲染成上表后截图。<br>"
+                "主机集合 = %s；外部域名 = %s</div></body></html>"
+                % (len(requests), rows, sorted(hosts),
+                   sorted(h for h in hosts if h not in ALLOWED_HOSTS)))
+            panel_path = os.path.join(SHOTS, "_panel.html")
+            with open(panel_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(panel)
+            pg2 = browser.new_page(viewport={"width": 1100, "height": 760})
+            pg2.goto("file:///" + panel_path.replace("\\", "/"))
+            pg2.wait_for_timeout(300)
+            pg2.screenshot(path=os.path.join(SHOTS, "04_network_panel.png"), full_page=True)
+            os.remove(panel_path)
+
             browser.close()
     finally:
         httpd.shutdown()

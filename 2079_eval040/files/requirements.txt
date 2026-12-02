@@ -1,0 +1,4 @@
+# 只用于「真 Chromium 抓图 + 记录网络请求」这一步（tools/shots.py）。
+# 缺这个包时 verify.py 的 V23 会判 FAIL 而不是静默跳过 —— 所以想拿满分必须装。
+# 装完还需要浏览器本体：python -m playwright install chromium
+playwright>=1.40

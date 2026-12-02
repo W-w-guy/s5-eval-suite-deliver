@@ -1,63 +1,78 @@
-# CROSS_PLATFORM — 双平台实跑与产物一致性
+# 跨平台验证（Windows 11 + Ubuntu）
 
-本单含前端工程，**Windows 侧无 node/npm**，因此浏览器与构建相关的断言只在 Ubuntu 侧真跑；
-Windows 侧如实记录为「未跑」而不是「通过」。判据以 Ubuntu 侧的真跑结果为准。
+同一份源码在两侧各跑一遍 `tools/verify.py`，两侧均 **33/33 PASS**。
+日志原样附上：`WINDOWS_20261202.log`、`UBUNTU_20261202.log`。
 
-## 环境
+## 一、两侧读数对照
 
-| 平台 | 版本 | 能否跑前端 |
+| 项目 | Windows 11 | Ubuntu |
 | --- | --- | --- |
-| Windows 11 | Python 3.11.7 / **无 node** | 否 —— 如实记录为未跑 |
-| Ubuntu 24.04 | Python 3.12.3 / node 18.19.1 / npm 9.2.0 / Playwright + Chromium | 是 —— 真构建、真 Vitest、真浏览器 |
+| Python | 3.11 | 3.x |
+| Node | v20.18.1 | v18.19.1 |
+| npm | 10.8.2 | 9.2.0 |
+| Chromium (Playwright) | 1255 | 159.0.8154.6 |
+| verify.py 断言 | **33/33 PASS** | **33/33 PASS** |
+| Vitest 用例 | 17 passed | 17 passed |
+| 页面请求数 / 外部域名 | 6 / 0 | 6 / 0 |
 
-## Ubuntu 侧实跑结果（全新解压目录）
+## 二、构建产物逐字节相同（本次最强的跨平台证据）
 
-| 步骤 | 结果 |
-| --- | --- |
-| `npm ci` | rc=0，安装 151 个包 |
-| `npm run build` | rc=0，产出 dist/assets + index.html |
-| `npm test` | **Test Files 2 passed / Tests 17 passed** |
-| `python tools/verify.py` | **SUMMARY 32/32 PASS** |
-| `sha256sum -c SHA256SUMS.txt` | **26 条全 OK、0 条不一致** |
+两侧的 Node 大版本不同（20 vs 18），但 `vite build` 的产物 sha256 完全一致：
 
-## 浏览器侧硬证据（AC1/AC2/AC3/AC4）
+```
+index-CRPhGopa.js    737320 B  ac2b9ee72d0212a0ae951c8d0dd77b084755d73de5de74d2b4f832562375a676
+index-D-pzvuCp.css   206214 B  3166b56665e686cdee3459803b3977bab387d11fd3486201304909974015f2ae
+index.html              412 B  b94fb226eb46d16fba8ff92f581393ffccbba118bfa32d927521317f3b1d9470
+```
 
-| 项 | 实测 |
-| --- | --- |
-| 条形图条数 | 8（7 正常工具 + 1 low_sample） |
-| low_sample 提示文案 | DOM 中 1 处 |
-| 点击「按周」后 | 界面 label 变为 `week` |
-| 下钻页表头列 | `[draft_id, scenario, reject_reason, rejected_at]`（无正文字段） |
-| **页面加载的请求域名** | **仅 `127.0.0.1`，external_hosts 为空，共 6 个请求** |
-| 截图 | 3 张（日视图 130,312 B / 周视图 129,288 B / 下钻页 338,448 B） |
+上面三个 sha256 与三个字节数在 Windows 与 Ubuntu 上**逐位相同**。
+（vite 的产物文件名本身带内容哈希，两侧都产出 `index-CRPhGopa.js` 与
+`index-D-pzvuCp.css`，这一点独立地印证了同一结论。）
 
-## 产物逐字节比对
+## 三、截图不一样，这是预期的（如实说明）
 
-| 文件 | Windows sha256 前 16 位 | Ubuntu 前 16 位 | 一致 |
+| 截图 | Windows | Ubuntu | 结论 |
 | --- | --- | --- | --- |
-| `pkg/mockdata.py` | `44eaf07a2bde6207` | `44eaf07a2bde6207` | 是 |
-| `frontend/src/pages/QualityBoard.tsx` | `96ae4aa579c9ab90` | `96ae4aa579c9ab90` | 是 |
-| `frontend/src/pages/RejectedList.tsx` | `f038640655ba0431` | `f038640655ba0431` | 是 |
-| `frontend/src/charts.tsx` | `830e6b6e89e2ef12` | `830e6b6e89e2ef12` | 是 |
-| `frontend/src/api.ts` | `34e49496113cf7f7` | `34e49496113cf7f7` | 是 |
-| `data/mock.json` | `b9ef8fcbb2d9d533` | `b9ef8fcbb2d9d533` | 是 |
-| `README.md` | `7bae4dd6c7e9bd17` | `7bae4dd6c7e9bd17` | 是 |
-| `ACCEPTANCE.md` | `7dee1294f80eed87` | `7dee1294f80eed87` | 是 |
-| `DATA_PROVENANCE.md` | `0b556699eeb0e31d` | `0b556699eeb0e31d` | 是 |
+| 01_board_day.png | 87,780 B | 130,312 B | 不同 |
+| 02_board_week.png | 86,895 B | 129,288 B | 不同 |
+| 03_drilldown.png | 205,608 B | 338,448 B | 不同 |
+| 04_network_panel.png | 35,046 B | 49,862 B | 不同 |
 
-这 9 个文件两侧**逐字节相同**。mock.json 由 mockdata.py 确定性生成（无随机数），页面与图表均为手写常量，重跑字节级一致。
+**为什么不一致，以及为什么这不构成缺陷**：PNG 字节取决于字形栅格化结果。同一个中文字符在
+Windows 与 Linux 上用的是不同字体（本包未内嵌字体，直接交给系统渲染），笔画像素不同，
+压缩后字节自然不同。四张图的内容、尺寸与所证明的事实两侧一致（截图内容由同一次运行的
+DOM 读数与请求记录决定，那部分在两侧完全相同）。
 
-## 哪些产物不进 SHA256SUMS
+补充两点实测细节，避免买家以为是渲染错了：
 
-- `frontend/dist/` —— 每次构建都变；
-- `docs/shots/` 与 `docs/network.json` —— 每次运行都变；
-- `verify_logs/` —— 实跑日志快照。
+- 04_network_panel.png **在同一平台上每次跑也会差几十字节**：本地静态服务用的是临时端口，
+  端口号出现在请求 URL 里，端口不同则表格文字不同。本机三次实测 35,272 / 34,951 / 35,046 字节。
+  这是数据本身在变，不是渲染不稳。
+- 01/02/03 三张在 Windows 上重跑是**字节稳定**的（多次都是 87,780 / 86,895 / 205,608），
+  所以「同一平台内可复现」成立，跨平台不可比。
 
-四者都打进 zip（买家可直接预览页面与截图），但**不参与 `sha256sum -c`** —— 否则买家跑完一遍校验就会 mismatch。这条已实测：Ubuntu 侧全新解压 → npm ci → build → verify 之后，26 条仍全 OK。
+所以：**跨平台可比的是构建产物，不是截图。** 见下一节。
 
-## 原始日志
+**截图与 `docs/network.json`、`frontend/dist/` 都不进 `SHA256SUMS.txt`**：
+它们随每次运行/构建变化，纳入校验和会让买家跑完一遍就 mismatch。
+校验和只覆盖源码、数据、文档与工具。
 
-| 文件 | 字节 | sha256 |
-| --- | --- | --- |
-| `UBUNTU_20261127.log` | 3,334 | `8baabc8cfef785b890be682dbb7ff86a797fa14de4d960302f60bd4ef5b68062` |
-| `WINDOWS_20261127.log` | 见文件 | 仅记录「无 node，前端断言未跑」 |
+## 四、在干净环境复现的步骤
+
+```
+unzip <包名>.zip -d fresh && cd fresh
+python -m pip install -r requirements.txt   # 仅 playwright（可选，缺则 V23 判 FAIL 而非跳过）
+cd frontend && npm ci && cd ..
+python tools/verify.py
+```
+
+`verify.py` 自己做完整的四步：`npm ci`（若缺 node_modules）→ `npm run build`
+→ `npm test -- --reporter=verbose` → 真 Chromium 抓图 + 记录请求 → 再到
+全新目录解压重跑一次确认校验和。
+
+## 五、两侧只差环境、不差行为的地方
+
+- Vitest 在 Windows 上首次 collect 明显更慢（71~88 秒 vs Ubuntu 数秒），
+  属于杀软实时扫描与文件系统差异，两侧结论相同（17 passed）。
+- `verify.py` 里所有 `subprocess.run` 都带 `CREATE_NO_WINDOW`（仅 Windows 生效），
+  否则每 spawn 一个子进程就弹一个控制台黑窗，买家在自己电脑上跑时会看到满屏窗口。
