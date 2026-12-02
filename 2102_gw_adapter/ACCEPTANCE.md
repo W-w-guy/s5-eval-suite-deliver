@@ -8,7 +8,7 @@
 AC1 原文：3 套厂商 fixture 经适配器归一后输出结构一致，结构比对测试通过
 判定方式：结构一致的判据不是「字段都存在」，而是三条硬判据——三家 to_dict() 的键集合完全相同（多一个少一个都算不一致）、每个字段的 Python 类型相同、同一场景下归一后的 finish_reason 相同。「走适配器」是实打实的：用 httpx.MockTransport 把 fixture 喂进 OpenAICompatibleAdapter.chat()，走的是生产代码同一条路径，没有绕过 adapter 直接调归一函数。另配流式归一并断言分片拼接结果与结束原因。
 复核命令：python -m pytest tests/test_ac1_structure.py -v
-实际输出原文：19 passed。test_all_vendors_normalize_to_identical_key_set：三家键集合均为 {text, finish_reason, usage, model, vendor, vendor_finish_reason}，frozenset 去重后只剩 1 种；test_field_types_identical_across_vendors：text/finish_reason/usage/model/usage.estimated/usage.total_tokens 六个字段类型三家全同；test_same_case_gives_same_normalized_finish_reason：normal→stop、truncated→length、tool_calls→tool_calls，三家归一结果一致而原始取值分别为（stop/length/function_call 与 stop/max_tokens/tool_call 与 end_turn/max_length/tool_use）；test_stream_normalized_across_vendors：三家 SSE 分片拼接结果均为「你好」，末片 finish_reason 均为 stop，index 为 0..n-1。
+实际输出原文：21 passed。test_all_vendors_normalize_to_identical_key_set：三家键集合均为 {text, finish_reason, usage, model, vendor, vendor_finish_reason}，frozenset 去重后只剩 1 种；test_field_types_identical_across_vendors：text/finish_reason/usage/model/usage.estimated/usage.total_tokens 六个字段类型三家全同；test_same_case_gives_same_normalized_finish_reason：normal→stop、truncated→length、tool_calls→tool_calls，三家归一结果一致而原始取值分别为（stop/length/function_call 与 stop/max_tokens/tool_call 与 end_turn/max_length/tool_use）；test_stream_normalized_across_vendors：三家 SSE 分片拼接结果均为「你好」，末片 finish_reason 均为 stop，index 为 0..n-1。
 
 AC2 原文：finish_reason 各原始取值到 5 个归一值的映射均有单元测试
 判定方式：参数化遍历配置里出现的**每一个**原始取值（从 gw_quirks.yaml 推导，不手写样例），逐个断言映射结果；再补三条结构断言——五个归一值都必须有厂商能到达（否则该值是死代码）、每家都能产生 stop/length/content_filter/tool_calls 四个核心值、未知取值必须归 error 而不是原样透传。另测「映射大小写敏感」把宽松行为排除在外。

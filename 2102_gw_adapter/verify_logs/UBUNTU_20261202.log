@@ -1,0 +1,17 @@
+[PASS] PII 检测器自测  命中 5/5 误报 0
+[PASS] 包内无真实个人信息/企业名  scanned=41 hits=0
+[PASS] fixture 可重新生成（18 个）  WROTE 18 个 fixture（3 家 x 6 场景）
+[PASS] 变异自测  CAUGHT 22 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] 全量测试  89 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC0 配置加载与校验  8 passed
+[PASS] AC1 归一后结构一致  21 passed
+[PASS] AC2 finish_reason 映射  28 passed
+[PASS] AC3 usage 缺失估算  17 passed
+[PASS] AC4 不 import 厂商 SDK  7 passed
+[PASS] AC5 新增厂商只改配置  8 passed
+[PASS] 分项之和 == 全量  8 + 21 + 28 + 17 + 7 + 8 = 89 / 全量 89
+[PASS] finish_reason 映射条目数  MAPPINGS=15
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
