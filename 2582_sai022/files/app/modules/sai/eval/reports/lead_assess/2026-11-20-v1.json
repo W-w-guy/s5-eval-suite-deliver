@@ -1,0 +1,28 @@
+{
+ "task": "lead_assess",
+ "prompt_version": "v1",
+ "cases": 60,
+ "schema_pass_rate": 1.0,
+ "schema_failures": [],
+ "avg_latency_ms": 0.02,
+ "token_usage": 0,
+ "token_note": "基线为规则实现，未调用模型，token 用量记 0（换模型后此字段才有意义）",
+ "amount_intercepts": 0,
+ "thresholds": {
+  "schema_pass": 0.98,
+  "no_source_fill": 0.02,
+  "tier_consistency": 0.75,
+  "relation_acc": 0.8
+ },
+ "fails": [],
+ "level_mae": 0.0,
+ "tier_consistency": 1.0,
+ "per_dim_level_error": {
+  "需求清晰度": 0,
+  "预算匹配度": 0,
+  "决策链清晰度": 0,
+  "时间紧迫度": 0,
+  "竞争强度": 0,
+  "历史互动深度": 0
+ }
+}
