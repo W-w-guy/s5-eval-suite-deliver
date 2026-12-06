@@ -1,6 +1,6 @@
 # Ubuntu 24.04 / Python 3.12.3 实跑记录（全新 git clone -> 解压 dist/ -> 执行 verify.py）
 # 前置：解压后 sha256sum -c SHA256SUMS -> 38 条全 OK，0 条不一致。
-# 解压目录没有随包交付的 21MB 性能夹具，故本侧多一条「现场生成」[范围] 判据，共 16 条（Windows 侧 15 条）。
+# 解压目录不含随包的 21MB 性能夹具，故本侧多一条「现场生成」[范围] 判据：16 条（Windows 侧 15 条），AC1~AC4 判据完全一致。
 # 本文件是运行记录，不进 SHA256SUMS（每次跑都重写）。
 
 [PASS] [范围] 生成 10 万行性能夹具  data/snapshots_perf.jsonl
@@ -10,11 +10,11 @@
 [PASS] [范围] 变异自测  CAUGHT 18 / MISSED 0 / INVALID 0
 [PASS] [范围] 全量测试  38 passed
 [PASS] [范围] 无跳过用例  SKIPPED=0
-[PASS] [AC1] 重算与快照逐行一致  13 passed
-[PASS] [AC2] 权重之和非100则报错退出  9 passed
-[PASS] [AC3] missing_policy 两种口径  14 passed
-[PASS] [AC4] 10 万行 ≤60 秒  2 passed  (rows=100000 elapsed=5.84s budget=60s ratio=9.7%)
-[PASS] [AC4] 耗时未超预算  elapsed=5.84 ≤ 60
+[PASS] [AC1] 重算与快照逐行一致  13 passed  用例: test_golden_hand_computed[全部打满] / test_golden_hand_computed[全部清零] / test_golden_hand_computed[只有事件半满] / test_golden_hand_computed[resource 缺失·zero] / test_golden_hand_computed[resource 缺失·renormalize] / test_golden_hand_computed[12.5 半进位] / test_golden_hand_computed[16.5 半进位] / test_golden_hand_computed[超 cap 截顶] / test_round_half_up_differs_from_python_round / test_replay_matches_all_rows_full / test_replay_matches_all_rows_missing / test_replay_uses_production_module_not_a_copy …共 13 个
+[PASS] [AC2] 权重之和非100则报错退出  9 passed  用例: test_cli_exits_2_on_bad_sum[weights_bad_101.yaml] / test_cli_exits_2_on_bad_sum[weights_bad_99.yaml] / test_cli_error_message_shows_actual_sum_and_each_weight / test_validate_weights_rejects_float / test_validate_weights_rejects_bool_even_when_sum_is_100 / test_validate_weights_rejects_negative / test_validate_weights_rejects_missing_and_unknown_keys / test_validate_weights_accepts_zero_weight_items / test_bad_policy_and_threshold_types_are_rejected
+[PASS] [AC3] missing_policy 两种口径  14 passed  用例: test_two_policies_on_targeted_missing_samples[cp-miss-00] / test_two_policies_on_targeted_missing_samples[cp-miss-01] / test_two_policies_on_targeted_missing_samples[cp-miss-02] / test_two_policies_on_targeted_missing_samples[cp-miss-03] / test_renormalize_reallocates_weights_exactly / test_zero_policy_keeps_weight_on_missing_item / test_all_missing_under_renormalize_is_zero_not_error / test_zero_weight_items_under_renormalize_do_not_break / test_states_follow_thresholds / test_silent_wins_over_active_when_thresholds_overlap / test_missing_days_since_active_is_error / test_sqlite_source_supported …共 14 个
+[PASS] [AC4] 10 万行 ≤60 秒  2 passed  用例: test_perf_output_is_correct_not_just_fast  (rows=100000 elapsed=5.81s budget=60s ratio=9.7%)
+[PASS] [AC4] 耗时未超预算  elapsed=5.81 ≤ 60
 [PASS] [范围] 分项之和 == 全量  13 + 9 + 14 + 2 = 38 / 全量 38
 [PASS] [范围] 健康分模块版本号  VERSION=1.4.2
 [PASS] [范围] 生产默认权重和为 100  30/25/20/15/10
