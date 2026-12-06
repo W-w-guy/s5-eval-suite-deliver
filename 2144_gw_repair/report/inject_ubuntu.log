@@ -1,0 +1,28 @@
+# 在 Ubuntu 24.04 / Python 3.12.3 上从 GitHub 全新 clone 后实跑
+==============================================================================
+缺陷注入 共 8 处（按 AC 分组）
+说明：下面每条 [CAUGHT] 都是「故意埋了缺陷，测试正确地变红了」，
+      这是它应该有的样子。要看的是 [MISSED] —— 埋了还不红才是漏抓。
+==============================================================================
+[CAUGHT] I01 [AC4] 报告把成功率改漂亮：20/30 -> 30/30（与复算不符）
+         -> 测试正确地变红了：tests/test_ac4_eval_report.py::test_report_rate_matches_recomputed FAILED [100%]
+[CAUGHT] I02 [AC4] 失败样例清单里删掉一条（清单看着齐，实际漏一条）
+         -> 测试正确地变红了：tests/test_ac4_eval_report.py::test_failed_samples_listed_in_report FAILED [100%]
+[CAUGHT] I03 [AC4] 把「全部与手写期望一致」这句话删掉（抹平稽核点）
+         -> 测试正确地变红了：tests/test_ac4_eval_report.py::test_expectation_mismatch_is_surfaced_not_hidden FAILED [100%]
+[CAUGHT] I04 [AC4] CSV 少一行（29 条当成 30 条交付）
+         -> 测试正确地变红了：tests/test_ac4_eval_report.py::test_csv_has_30_rows FAILED               [100%]
+[CAUGHT] I05 [AC4] 把 D 桶某条标成「可一次修好」（成功率虚高的来源）
+         -> 测试正确地变红了：tests/test_ac4_eval_report.py::test_d_bucket_is_expected_unfixable FAILED [100%]
+[CAUGHT] I06 [AC2] 仍是 422 但错误列表返回空（表面合规、买家拿不到原因）
+         -> 测试正确地变红了：tests/test_ac2_422_fallback.py::test_two_failed_repairs_raise_422_schema_invalid FAILED [100%]
+[CAUGHT] I07 [AC1] 修好了但 repaired_at_step 记 None（结果对、过程不可核）
+         -> 测试正确地变红了：tests/test_ac1_first_fix.py::test_missing_field_repaired_with_exactly_two_calls FAILED [ 11%]
+[CAUGHT] I08 [AC3] 失败路径把用量清零（成功路径算对，失败路径漏记）
+         -> 测试正确地变红了：tests/test_ac3_usage.py::test_usage_accumulates_over_three_calls FAILED  [100%]
+
+==============================================================================
+注入测试说明：上面每条 CAUGHT 都是「故意改坏后测试变红」，这是它应该有的样子。
+==============================================================================
+INJECT SUMMARY  INJECT PASS（抓到 8/8，未抓 0，失效 0）
+交付树未改动 PASS

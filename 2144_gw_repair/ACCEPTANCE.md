@@ -12,7 +12,7 @@ AC1 原文：第一次输出缺字段、修复后合格时，最终返回合格 
 实际输出原文：9 passed。test_missing_field_repaired_with_exactly_two_calls：len(prov.calls) == 2、models_called() == ['m-primary', 'm-primary']、log.repaired_at_step == 1、结果 validate() ok=True；test_no_retry_when_first_output_valid：len(prov.calls) == 1；test_repair_prompt_shows_at_most_five_errors：构造 9 条错误时消息里只出现 5 条。
 
 AC2 原文：两步修复都失败时返回 422 且 status=schema_invalid（单元测试）
-判定方式：断言 HTTP 恰为 422（不是 400/500）、code=SCHEMA_VALIDATION_FAILED、响应体 status 字面量为 schema_invalid，且 errors 必须【是列表且非空】并能看出缺哪个字段。最后一条是本轮加固的重点：原先写 assert body["errors"] 就够，但 detail 是 dict 时「非空 dict」恒为真，错误列表为空也会通过 —— 已改为 isinstance(body["errors"], list) 并断言含「缺少必填字段」。另断言失败时 detail 里不出现 result（防把不合格 JSON 当成功传出）。
+判定方式：两步修复都失败时返回 422 且 status=schema_invalid —— 断言 HTTP 恰为 422（不是 400/500）、code=SCHEMA_VALIDATION_FAILED、响应体 status 字面量为 schema_invalid，且 errors 必须【是列表且非空】并能看出缺哪个字段。最后一条是本轮加固的重点：原先写 assert body["errors"] 就够，但 detail 是 dict 时「非空 dict」恒为真，错误列表为空也会通过 —— 已改为 isinstance(body["errors"], list) 并断言含「缺少必填字段」。另断言失败时 detail 里不出现 result（防把不合格 JSON 当成功传出）。
 复核命令：python -m pytest tests/test_ac2_422_fallback.py -v
 实际输出原文：9 passed。test_two_failed_repairs_raise_422_schema_invalid：http_status == 422、code == 'SCHEMA_VALIDATION_FAILED'、status == 'schema_invalid'、isinstance(errors, list) 为 True 且非空；test_call_log_recorded_on_failure：log['attempts'] == 3、len(log['errors']) == 3；test_no_result_leaked_when_failing：'result' not in detail。
 
@@ -22,7 +22,7 @@ AC3 原文：修复调用的 token 计入该功能用量（单元测试断言计
 实际输出原文：7 passed。test_usage_accumulates_over_two_calls：prompt_tokens == 200、total_tokens == 240；test_usage_accumulates_over_three_calls：prompt_tokens == 300、total_tokens == 360（失败路径也计入）；test_usage_single_call_when_valid_first_time：prompt_tokens == 100。
 
 AC4 原文：评测报告给出 30 条样例的一次修复成功率与失败样例清单
-判定方式：三层核对，防「报告自己说自己好」。① 报告里的成功率数字必须等于按同源代码复算的结果；② 失败样例必须逐条出现在报告清单里（漏一条就红）；③ 期望与实测不一致时必须显式列出，一致时也要有明确说明 —— 防把不一致的条目悄悄删掉或把期望改成实测。另配两条反证：成功率不能是 100%（否则说明样例缺不可修复类型、指标无信息量），也不能是 0%；以及生成脚本不得 import 被测实现（否则期望=实现，恒一致）。
+判定方式：评测报告给出的一次修复成功率与失败样例清单，做三层核对，防「报告自己说自己好」。① 报告里的成功率数字必须等于按同源代码复算的结果；② 失败样例必须逐条出现在报告清单里（漏一条就红）；③ 期望与实测不一致时必须显式列出，一致时也要有明确说明 —— 防把不一致的条目悄悄删掉或把期望改成实测。另配两条反证：成功率不能是 100%（否则说明样例缺不可修复类型、指标无信息量），也不能是 0%；以及生成脚本不得 import 被测实现（否则期望=实现，恒一致）。
 复核命令：python -m pytest tests/test_ac4_eval_report.py -v
 实际输出原文：8 passed。报告实测：一次修复成功 20 / 30 = 66.7%，分桶 A 8/8、B 8/8、C 4/4、D 0/10；失败样例清单 10 条（D01~D10）逐条在报告中；期望/实测不一致 0 条。报告重跑幂等：docs/repair_report.md sha256 两次均为 6e4269eb87a0，逐字节相同。
 
