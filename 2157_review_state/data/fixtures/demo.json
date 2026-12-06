@@ -1,0 +1,51 @@
+{
+ "_note": "全部虚构，用于演示与文档；不含任何真实个人信息或企业信息。",
+ "org_id": "org-demo-0001",
+ "site_a": {
+  "id": "site-demo-a",
+  "users": {
+   "u-emp-01": [
+    "employee"
+   ],
+   "u-sup-01": [
+    "supervisor"
+   ],
+   "u-sup-02": [
+    "supervisor"
+   ]
+  }
+ },
+ "site_b": {
+  "id": "site-demo-b",
+  "users": {
+   "u-sup-03": [
+    "supervisor"
+   ]
+  }
+ },
+ "features": {
+  "ai_summary": "L1",
+  "ai_contract_check": "L2",
+  "ai_lead_suggest": "L0"
+ },
+ "sample_drafts": [
+  {
+   "feature_key": "ai_lead_suggest",
+   "level": "L0",
+   "content": "建议跟进三条线索（演示）",
+   "state": "reference"
+  },
+  {
+   "feature_key": "ai_summary",
+   "level": "L1",
+   "content": "本周会员活跃摘要（演示）",
+   "state": "pending_review"
+  },
+  {
+   "feature_key": "ai_contract_check",
+   "level": "L2",
+   "content": "合同金额与付款节点核对（演示）",
+   "state": "pending_approval"
+  }
+ ]
+}

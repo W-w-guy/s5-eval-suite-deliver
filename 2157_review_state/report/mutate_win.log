@@ -1,0 +1,22 @@
+# tools/mutate.py @ win  (rc=0)
+基线：test_ac1_transitions.py, test_ac2_self_approval.py, test_ac3_l0.py, test_ac4_concurrency.py, test_ac5_expire.py, test_contract.py -> rc=0 336 passed in 17.69s
+  [CAUGHT] M1  转换表删掉 L2 approve 边  1 failed, 217 passed in 11.77s
+  [CAUGHT] M2  给 L0 加一条到 effective 的边  3 failed, 74 passed in 3.95s
+  [CAUGHT] M3  自审检查放过起草人  3 failed, 5 passed in 0.88s
+  [CAUGHT] M4  自审检查放过提交人  1 failed, 7 passed in 0.80s
+  [CAUGHT] M5  审批不校验主管角色  1 failed, 7 passed in 0.83s
+  [CAUGHT] M6  审批不校验同 site  1 failed, 7 passed in 0.81s
+  [CAUGHT] M7  CAS 不比较 lock_version（乐观锁失效）  1 failed, 2 passed in 0.67s
+  [CAUGHT] M8  过期边界 >= 改成 >（恰好 7 天就过期）  1 failed, 11 passed in 1.01s
+  [CAUGHT] M9  过期按 updated_at 判（编辑会续命）  8 failed, 4 passed in 0.93s
+  [CAUGHT] M10 edit 也重置过期倒计时  1 failed, 11 passed in 1.12s
+  [CAUGHT] M11 不校验意见必填  1 failed, 17 passed in 1.31s
+  [CAUGHT] M12 非法转换返回错误的码  201 failed, 17 passed in 12.67s
+  [CAUGHT] M13 撤回不校验起草人  1 failed, 17 passed in 1.32s
+  [CAUGHT] M14 允许调用方降级  1 failed, 17 passed in 1.35s
+  [CAUGHT] M15 过期改了状态但不写动作记录  8 failed, 4 passed in 1.25s
+  [CAUGHT] M16 过期只扫 pending_review  1 failed, 11 passed in 1.22s
+  [CAUGHT] M17 写库时不推进 lock_version  3 failed in 1.00s
+  [CAUGHT] M18 建草稿时不按注册级别解析  2 failed, 16 passed in 1.32s
+交付树未改动 PASS
+CAUGHT 18 / MISSED 0 / INVALID 0

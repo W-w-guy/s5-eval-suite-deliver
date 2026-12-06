@@ -1,0 +1,8 @@
+{
+ "pid": 2157,
+ "sums_skip_prefix": [
+  "docs/verify_"
+ ],
+ "sums_skip_reason": "docs/verify_win.log 与 docs/verify_ubuntu.log 是每次跑 verify 都会重写的运行日志（含耗时、计数）。纳入 SHA256SUMS 会让买家跑完测试后校验和必然 mismatch（板上『生成物不进校验和』#2757/#2582 同源）。它们完整打进 zip 供人阅读，但不作篡改判据。",
+ "zip": "dist/s5_gw_026_review_state_machine.zip"
+}

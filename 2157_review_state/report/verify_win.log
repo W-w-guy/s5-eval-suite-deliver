@@ -1,0 +1,20 @@
+# verify.py @ win  (rc=0)
+[PASS] [AC1] 15 条合法转换 + 201 个非法转换  223 passed
+[PASS] [AC2] 起草人自审禁止  8 passed
+[PASS] [AC3] L0 不能 confirm/approve  77 passed
+[PASS] [AC4] 并发审批只有一个成功  3 passed
+[PASS] [AC5] 超期置 expired 并留动作  12 passed
+[PASS] [范围] AC6 契约/审计字段/错误码顺序  18 passed
+[PASS] [范围] AC7 全量测试  341 passed
+[PASS] [范围] AC7.1 分项之和 == 全量  223 + 8 + 77 + 3 + 12 + 18 = 341 / 全量 341
+[PASS] [AC1] 覆盖报告：真跑 216 单元无偏差  units=216 legal=15 illegal=201 fail=0
+[PASS] [范围] AC8 变异自测  CAUGHT 18 / MISSED 0 / INVALID 0
+[PASS] [范围] AC8.1 变异未污染交付树  
+[PASS] [范围] AC8.2 缺陷注入（文档/报告层）  抓到 8/8，未抓 0，失效 0
+[PASS] [范围] AC8.3 注入未污染交付树  
+[PASS] [范围] AC9 包内无真实个人信息/客户名称  scanned=36 hits=0
+[PASS] [范围] AC10 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
+
+RESULT scanned=36 hits=0

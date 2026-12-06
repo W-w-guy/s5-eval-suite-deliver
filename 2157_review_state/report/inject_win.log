@@ -1,0 +1,28 @@
+# tools/inject.py @ win  (rc=0)
+==============================================================================
+缺陷注入 共 8 处（按 AC 分组）
+说明：下面每条 [CAUGHT] 都是「故意埋了缺陷，测试正确地变红了」，
+      这是它应该有的样子。要看的是 [MISSED] —— 埋了还不红才是漏抓。
+==============================================================================
+[CAUGHT] I01 [AC1] 覆盖报告 CSV 少一行（216 单元变 215，汇总仍写 216）
+         -> 测试正确地变红了：tests/test_ac1_coverage_report.py::test_csv_covers_full_matrix FAILED    [100%]
+[CAUGHT] I02 [AC1] CSV 把一个非法单元标成合法（报告与转换表矛盾）
+         -> 测试正确地变红了：tests/test_ac1_coverage_report.py::test_csv_legal_count_matches_state_table FAILED [100%]
+[CAUGHT] I03 [AC2] 自审拒绝仍生效但错误码换成 INVALID_TRANSITION（买家分不清原因）
+         -> 测试正确地变红了：tests/test_ac2_self_approval.py::test_drafter_approving_own_draft_is_forbidden FAILED [100%]
+[CAUGHT] I04 [AC3] L0 仍拒绝 confirm 但错误码换成 NOT_DRAFTER
+         -> 测试正确地变红了：tests/test_ac3_l0.py::test_l0_confirm_and_approve_fail[confirm] FAILED   [  2%]
+[CAUGHT] I05 [AC4] 并发仍只成功一次但冲突码换成 INVALID_TRANSITION
+         -> 测试正确地变红了：tests/test_ac4_concurrency.py::test_two_supervisors_concurrent_approve_only_one_wins FAILED [ 33%]
+[CAUGHT] I06 [AC5] 过期状态对但动作记录的 comment 留空
+         -> 测试正确地变红了：tests/test_ac5_expire.py::test_expire_action_record_is_audit_grade FAILED [100%]
+[CAUGHT] I07 [AC5] 过期动作的 lock_before 写错（审计链对不上）
+         -> 测试正确地变红了：tests/test_ac5_expire.py::test_expire_action_record_is_audit_grade FAILED [100%]
+[CAUGHT] I08 [范围] 覆盖报告 Markdown 的合法转换数改成 16（文档与实测矛盾）
+         -> 测试正确地变红了：tests/test_ac1_coverage_report.py::test_markdown_summary_matches_csv FAILED [100%]
+
+==============================================================================
+注入测试说明：上面每条 CAUGHT 都是「故意改坏后测试变红」，这是它应该有的样子。
+==============================================================================
+INJECT SUMMARY  INJECT PASS（抓到 8/8，未抓 0，失效 0）
+交付树未改动 PASS
