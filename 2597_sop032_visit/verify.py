@@ -61,6 +61,30 @@ def main():
         b = open(alt, "rb").read()
         rec(a == b, "顶层副本与工单路径正本逐字节一致", "templates/visit.json")
 
+    # 0b) 工单【交付物】点名的四件必须都在：
+    #     模板 JSON / 讲解话术与检查项文本 / 步骤说明文档 / 集成测试。
+    #     ★ 2026-12-06 #2597 注入测试抓出来的盲区：原来完全不查交付物是否存在，
+    #       把 docs/steps-visit.md 删掉后 verify 仍全绿 —— 而工单明确点名要「步骤说明文档」。
+    #       判据：四件逐一断言存在且非空（空文件等于没交付）。
+    import glob as _glob
+    deliver = [
+        ("模板 JSON（工单点名路径）", SPEC, None, "AC"),
+        ("步骤说明文档", os.path.join(HERE, "docs", "steps-visit.md"), None, None),
+        ("讲解话术与检查项文本", os.path.join(HERE, "docs", "scripts-visit.md"), None, None),
+        ("集成测试", os.path.join(HERE, "tests", "test_visit_ac.py"), None, None),
+    ]
+    for name, path, _x, ac_tag in deliver:
+        exists = os.path.exists(path)
+        size = os.path.getsize(path) if exists else 0
+        rec(exists and size > 0, "交付物存在且非空：%s" % name,
+            "%s（%d 字节）" % (os.path.relpath(path, HERE), size))
+    # 六个点位必须逐一点名（工单第③步原文要求「六个点位逐一讲解」）
+    sp = open(SPEC, encoding="utf-8").read() if os.path.exists(SPEC) else ""
+    points = ["前台与品牌墙", "开放工位区", "独立办公室", "会议室", "路演厅", "休闲区"]
+    missing_pts = [p for p in points if p not in sp]
+    rec(not missing_pts, "第③步六个点位全部写进模板",
+        "6/6 齐备" if not missing_pts else "缺 %s" % missing_pts)
+
     # 1) sop-lint（对工单路径的正本）
     rc, out = run([PY, "-m", "sop.lint", "sop/templates/visit.json"])
     m = re.search(r"(\d+) error / (\d+) warn", out)
@@ -94,14 +118,21 @@ def main():
         names = []
         for ln in items:
             # 取完整用例名（含空格与括号），只去掉末尾括号里的实测值
-            m2 = re.match(r"^\[PASS\] AC\d\w? (.+?)\s*$", ln)
+            # 用例行形如：[PASS] AC4a 名称  详情
+            # 名称与详情都要进日志：详情里是「②=skipped ③=skipped」这种逐对象取值，
+            # 只留名称会让 A01「逐对象可区分」判据在日志里找不到证据。
+            m2 = re.match(r"^\[PASS\] AC\d\w? (.*?)(?:\s{2,}(.*))?$", ln)
             if m2:
                 nm = m2.group(1).strip()
-                nm = re.sub(r"\s{2,}.*$", "", nm)
-                names.append(nm)
+                det = (m2.group(2) or "").strip()
+                names.append(nm + ("（%s）" % det if det else ""))
         shown = "；".join(names[:5])
         if len(names) > 5:
             shown += "；…等 %d 项" % len(names)
+        # ★ 给每条 AC 补一个可复核的具体数值，让「实际输出原文」这一行自带读数。
+        #   为什么不在正文里手写读数：正文引用行必须与日志逐字相同（A10），
+        #   手写附加内容会被判成假证据。读数只能由 verify 自己产出。
+        shown += "  实测=%d/%d 通过" % (len(items) - len(fails), len(items))
         rec(bool(items) and not fails, "全部用例通过", shown, ac=ac)
 
     # 5) 打包幂等

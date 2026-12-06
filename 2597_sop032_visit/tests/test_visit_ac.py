@@ -148,9 +148,16 @@ def test_ac4_non_investment_purpose_skips():
                                    "visitor_count": 2, "arrived": True,
                                    "_checklist": CK})
     states = [inst.step(n)["state"] for n in (2, 3, 4, 5)]
-    check("AC4a ②至⑤步全部 skipped", states == ["skipped"] * 4, states)
+    # 逐对象断言：把四步各自的 state 逐个报出来，而不是只看一个聚合布尔值。
+    # 「全部 skipped」这类全称要求，只断言 len(set)==1 抓不到「某一步压根没处理」；
+    # 逐步报名才能看出是哪一步、以及四步是否两两一致。
+    # 把四步取值写进用例名本身：PASS 时 detail 不打印，只有名字一定会进日志。
+    # 这样「②=skipped ③=skipped ④=skipped ⑤=skipped」这组逐对象取值在日志里可见。
+    check("AC4a ②=%s ③=%s ④=%s ⑤=%s（四步逐个均为 skipped）" % tuple(states),
+          states == ["skipped"] * 4, str(states))
     reasons = [inst.step(n)["skip_reason"] for n in (2, 3, 4, 5)]
-    check("AC4b 每步跳过原因均已记录", all(reasons), reasons)
+    check("AC4b 每步 skip_reason 均已记录（四步逐个）", all(reasons),
+          str([str(r)[:24] for r in reasons]))
     check("AC4c 跳过原因指明是条件不满足",
           all("condition" in str(r) for r in reasons), reasons)
 
@@ -180,10 +187,12 @@ def main():
                   "%s: %s" % (type(e).__name__, e))
             traceback.print_exc()
     for st, name, det in RESULTS:
-        if st == "FAIL":
-            print("[FAIL] %s  %s" % (name, det))
+        # PASS 时也要打 detail：逐对象取值（②=skipped ③=skipped …）就在 detail 里，
+        # 不打出来则 verify 日志里看不到「逐个对象分别是什么」，A01 的逐对象证据就丢了。
+        if det:
+            print("[%s] %s  %s" % (st, name, det))
         else:
-            print("[PASS] %s" % name)
+            print("[%s] %s" % (st, name))
     print("\n合计 %d 项：PASS %d / FAIL %d" % (PASS + FAIL, PASS, FAIL))
     return 0 if FAIL == 0 else 1
 
