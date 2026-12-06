@@ -1,0 +1,120 @@
+{
+  "by_feature": {
+    "contract_extract": {
+      "adoption_bp": 5556,
+      "denominator": 9,
+      "l0_adopt": 0,
+      "l0_adoption_bp": 0,
+      "l0_total": 0,
+      "n_effective": 5,
+      "n_expired": 1,
+      "n_rejected": 2,
+      "n_withdrawn": 1
+    },
+    "member_profile": {
+      "adoption_bp": 7143,
+      "denominator": 7,
+      "l0_adopt": 3,
+      "l0_adoption_bp": 5000,
+      "l0_total": 6,
+      "n_effective": 5,
+      "n_expired": 1,
+      "n_rejected": 1,
+      "n_withdrawn": 0
+    },
+    "opportunity_note": {
+      "adoption_bp": 6667,
+      "denominator": 3,
+      "l0_adopt": 0,
+      "l0_adoption_bp": 0,
+      "l0_total": 0,
+      "n_effective": 2,
+      "n_expired": 0,
+      "n_rejected": 0,
+      "n_withdrawn": 1
+    }
+  },
+  "by_model": {
+    "m-flash": {
+      "adoption_bp": 5333,
+      "denominator": 15,
+      "l0_adopt": 2,
+      "l0_adoption_bp": 4000,
+      "l0_total": 5,
+      "n_effective": 8,
+      "n_expired": 2,
+      "n_rejected": 3,
+      "n_withdrawn": 2
+    },
+    "m-pro": {
+      "adoption_bp": 10000,
+      "denominator": 4,
+      "l0_adopt": 1,
+      "l0_adoption_bp": 10000,
+      "l0_total": 1,
+      "n_effective": 4,
+      "n_expired": 0,
+      "n_rejected": 0,
+      "n_withdrawn": 0
+    }
+  },
+  "by_schema_version": {
+    "v1": {
+      "adoption_bp": 6000,
+      "denominator": 15,
+      "l0_adopt": 3,
+      "l0_adoption_bp": 5000,
+      "l0_total": 6,
+      "n_effective": 9,
+      "n_expired": 2,
+      "n_rejected": 3,
+      "n_withdrawn": 1
+    },
+    "v2": {
+      "adoption_bp": 7500,
+      "denominator": 4,
+      "l0_adopt": 0,
+      "l0_adoption_bp": 0,
+      "l0_total": 0,
+      "n_effective": 3,
+      "n_expired": 0,
+      "n_rejected": 0,
+      "n_withdrawn": 1
+    }
+  },
+  "mean": 3152,
+  "n_drafts": 20,
+  "overall": {
+    "adoption_bp": 6316,
+    "denominator": 19,
+    "l0_adopt": 3,
+    "l0_adoption_bp": 5000,
+    "l0_total": 6,
+    "n_effective": 12,
+    "n_expired": 2,
+    "n_rejected": 3,
+    "n_withdrawn": 2
+  },
+  "p50": 1429,
+  "p90": 10000,
+  "ratios": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1429,
+    2222,
+    2500,
+    5000,
+    6667,
+    10000,
+    10000
+  ],
+  "tiers": {
+    "identical": 5,
+    "major": 4,
+    "medium": 3,
+    "minor": 0
+  }
+}

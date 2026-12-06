@@ -1,0 +1,9 @@
+写入 ai_review_stats_daily  7 行
+date         feature            lvl  model    sv        tot    eff    p90
+2026-11-01   contract_extract   L1   m-flash  v1          5      2   1429
+2026-11-01   contract_extract   L2   m-pro    v1          2      2   6667
+2026-11-02   contract_extract   L1   m-flash  v1          2      1      0
+2026-11-02   opportunity_note   L1   m-flash  v2          3      2   5000
+2026-11-03   member_profile     L0   m-flash  v1          5      3  10000
+2026-11-03   member_profile     L0   m-pro    v1          1      1      0
+2026-11-03   member_profile     L1   m-pro    v2          2      1  10000

@@ -1,0 +1,17 @@
+[PASS] PII 检测器自测  命中 4/4 误报 0
+[PASS] 包内无真实个人信息/客户名称  scanned=31 hits=0
+[PASS] 迁移可执行且版本可回读  version=0001
+[PASS] 20 条虚构草稿与手算表  drafts=20 handcalc=20
+[PASS] 变异自测  CAUGHT 22 / MISSED 0 / INVALID 0
+[PASS] 全量测试  46 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC1 幅度上下界与分档  14 passed
+[PASS] AC2 嵌套只改一字段  7 passed
+[PASS] AC3 20 条手算表一致  9 passed
+[PASS] AC3b 日汇总口径定向用例  6 passed
+[PASS] AC4 group_by 三取值 + CSV  10 passed
+[PASS] 分项之和 == 全量  14 + 7 + 9 + 6 + 10 = 46 / 全量 46
+[PASS] 口径常量  BP_MAX=10000 small=1000 medium=3000
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
