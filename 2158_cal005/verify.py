@@ -47,6 +47,35 @@ def count_passed(out):
     return len(re.findall(r"\bPASSED\b", out))
 
 
+def case_names(out, limit=12):
+    """从 pytest -v 输出里取「通过了哪些用例」，把参数化的边界用例名带进 verify 日志。
+
+    ★ 2026-12-06 加。为什么：原先 AC 行只打 `13 passed`，买家与预检都看不出
+      「到底测了哪些边界」。而 AC1 的判别力恰恰来自参数化用例名本身
+      （全部打满 / 全部清零 / resource 缺失·zero / 12.5 半进位 / 16.5 半进位 / 超 cap 截顶）。
+      把这些名字打进日志，正文就能逐字引用（A10 要求引用行必须真在日志里），
+      也让「差值 0 的行占 100%」这条 AC 在日志层就能被核对。
+    pytest 把非 ASCII 转义成反斜杠 u 加四位十六进制，这里还原成人可读的中文。
+    """
+    names = []
+    for ln in out.splitlines():
+        m = re.search(r"::(test_\w+(?:\[[^\]]*\])?)\s+PASSED", ln)
+        if m:
+            nm = m.group(1)
+            try:
+                nm = nm.encode("latin-1", "backslashreplace").decode("unicode_escape")
+            except Exception:
+                pass
+            names.append(nm)
+    uniq, seen = [], set()
+    for n in names:
+        if n not in seen:
+            seen.add(n)
+            uniq.append(n)
+    tail = "" if len(uniq) <= limit else " …共 %d 个" % len(uniq)
+    return "用例: " + " / ".join(uniq[:limit]) + tail
+
+
 def pytest_files(files, extra=()):
     args = [PY, "-m", "pytest", "-v", "--no-header", "-p", "no:cacheprovider",
             "-o", "addopts="] + list(extra) + files
@@ -103,6 +132,9 @@ def main():
         rc2, out2, n2 = pytest_files([f], extra=(["-s"] if ac == "AC4" else ()))
         m2 = re.search(r"elapsed=([\d.]+)s budget=([\d.]+)s ratio=([\d.]+)%", out2)
         detail = "%d passed" % n2
+        cn = case_names(out2)
+        if cn:
+            detail += "  " + cn
         if m2:
             detail += "  (rows=100000 elapsed=%ss budget=%ss ratio=%s%%)" % m2.groups()
         parts[ac] = n2
