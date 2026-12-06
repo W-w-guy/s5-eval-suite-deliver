@@ -20,7 +20,11 @@ from tools.mutate import MUTATIONS  # noqa: E402
 NAME = "s6_cal_011_match_replay.zip"
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "report"}
-SKIP_FILES = {"SHA256SUMS"}
+# ★ 2026-12-06 修（真实缺陷）：原先这里写了 {"SHA256SUMS"}，把校验和清单
+#   自己也排除出包 —— 买家解压后根本没有 SHA256SUMS 可校验（Ubuntu 实测
+#   `sha256sum -c SHA256SUMS` 直接报 No such file or directory）。
+#   make_sums 那边排自身是对的（生成清单不能列自身），但打包时必须把清单放进包。
+SKIP_FILES = set()
 SKIP_EXT = {".pyc", ".db", ".zip", ".parquet", ".bak"}
 TMP_PREFIX = ("_",)
 KEEP_NAMES = {"__init__.py", "__main__.py"}
