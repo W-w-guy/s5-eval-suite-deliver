@@ -1,0 +1,15 @@
+$ python -m cal replay-health --weights configs/weights_production.yaml \
+      --snapshots data/snapshots_perf.jsonl --out data/_out_perf.parquet
+
+重算完成：100000 行 → data/_out_perf.parquet
+engine_version=1.4.2  weights=30/25/20/15/10  missing_policy=zero  thresholds=active_min=60,silent_max=40,silent_days=60
+
+exit_code=0
+wall_clock_seconds=8.02
+budget_seconds=60
+budget_used_percent=13.4
+parquet_bytes=1549139
+rows=100000
+engine_version=1.4.2
+host=Windows-11
+python=3.11.7

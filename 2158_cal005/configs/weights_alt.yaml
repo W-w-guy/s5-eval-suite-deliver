@@ -1,0 +1,11 @@
+weights:
+  event: 20
+  interaction: 20
+  resource: 20
+  opportunity: 20
+  space: 20
+thresholds:
+  active_min: 55
+  silent_max: 35
+  silent_days: 45
+missing_policy: renormalize

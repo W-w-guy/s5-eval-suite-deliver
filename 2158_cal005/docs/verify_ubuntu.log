@@ -1,0 +1,18 @@
+[PASS] 生成 10 万行性能夹具  data/snapshots_perf.jsonl
+[PASS] PII 检测器自测  命中 4/4 误报 0
+[PASS] 包内无真实个人信息/客户名称  scanned=32 hits=0
+[PASS] cal/ 未复制健康分公式（AST 扫描 + 检查器自证）  违规样例识别 2 处 / 实际命中 0 处
+[PASS] 变异自测  CAUGHT 18 / MISSED 0 / INVALID 0
+[PASS] 全量测试  38 passed
+[PASS] 无跳过用例  SKIPPED=0
+[PASS] AC1 重算与快照逐行一致  13 passed
+[PASS] AC2 权重之和非100则报错退出  9 passed
+[PASS] AC3 missing_policy 两种口径  14 passed
+[PASS] AC4 10 万行 ≤60 秒  2 passed  (rows=100000 elapsed=5.82s budget=60s ratio=9.7%)
+[PASS] AC4 耗时未超预算  elapsed=5.82 ≤ 60
+[PASS] 分项之和 == 全量  13 + 9 + 14 + 2 = 38 / 全量 38
+[PASS] 健康分模块版本号  VERSION=1.4.2
+[PASS] 生产默认权重和为 100  30/25/20/15/10
+[PASS] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 16/16 PASS | SKIP 0（未真跑，不计入通过）
