@@ -10,7 +10,12 @@ import os
 import sys
 import zipfile
 
-SKIP_DIRS = {"__pycache__", ".git", "report", ".pytest_cache"}
+# ★ 2026-12-06 改（#2809）：report/ 由「两处都排除」改为「只排除出 SUMS，仍进 zip」。
+#   原因：工单【交付物】点名要『运行报告』，若 zip 里没有，买家解压后 V47 断言必红，
+#   等于交付了一件自己验不过的东西。日志每次跑都在变，所以仍不进 SUMS（否则
+#   买家跑一遍校验和就 mismatch）——这两件事可以并存，靠的是分两套目录清单。
+SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache"}
+SUMS_SKIP_DIRS = {"report"}
 SKIP_FILES = {"SHA256SUMS.txt"}
 # 不进 SHA256SUMS **但仍在 zip 里**的文件：xlsx 是 zip、条目带本地时间与
 # create_system，openpyxl 每次写出的字节都不同（实测重跑 gen 后恰好 1 条不一致）。
@@ -27,9 +32,10 @@ def sha(path):
     return h.hexdigest()
 
 
-def walk(root):
+def walk(root, skip_dirs=None):
+    skip_dirs = SKIP_DIRS if skip_dirs is None else skip_dirs
     for dp, dns, fns in os.walk(root):
-        dns[:] = sorted(d for d in dns if d not in SKIP_DIRS)
+        dns[:] = sorted(d for d in dns if d not in skip_dirs)
         for fn in sorted(fns):
             if fn in SKIP_FILES or fn.endswith(".pyc"):
                 continue
@@ -52,7 +58,8 @@ def build(root, zip_path):
     if non_ascii:
         print("NON-ASCII FILENAME", non_ascii)
         return 2
-    sums, n = write_sums(root, [it for it in items
+    sums_items = list(walk(root, SKIP_DIRS | SUMS_SKIP_DIRS))
+    sums, n = write_sums(root, [it for it in sums_items
                                 if os.path.splitext(it[0])[1].lower() not in SUMS_SKIP_EXT])
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
         for fp, rel in items + [(sums, "SHA256SUMS.txt")]:

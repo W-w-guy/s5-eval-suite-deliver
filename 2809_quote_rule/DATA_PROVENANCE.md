@@ -11,7 +11,7 @@
 | 种子 | 不适用（无随机数生成器） |
 | 重跑命令 | `python tools/gen.py` |
 | 产出规模 | 价格规则表 v1（3 档位 × 2 空间类型 × 3 租期 × 3 付款方式 + 两个系数表）/ 6 组报价 / 6 份中文 PDF / 7 类覆盖 / 11 个场景 / 42 项 AC 断言（含 6 条真实 Chromium 断言） |
-| PII 扫描 | `python tools/pii_scan.py` → `scanned=46 hits=0`（手机号 / 邮箱 / 身份证 / 银行卡 四类正则） |
+| PII 扫描 | `python tools/pii_scan.py` → `scanned=47 hits=0`（手机号 / 邮箱 / 身份证 / 银行卡 四类正则） |
 
 ## 虚构声明
 

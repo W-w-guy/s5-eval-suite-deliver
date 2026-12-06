@@ -309,3 +309,19 @@ def main():
           "%s %d 字节 + OFL.txt %d 字节"
           % (font_rel, os.path.getsize(os.path.join(ROOT, font_rel)),
              os.path.getsize(os.path.join(ROOT, "data/fonts/OFL.txt"))))
+
+    # ---------------- 交付物完整性（工单【交付物】五项逐一点名） ----------------
+    # ★ 为什么单独一组：#2597 实测『测试全绿但交付物缺失』——注入删掉工单点名的文档，
+    #   verify 仍全绿，因为没有任何一条断言在看它。工单【交付物】那行必须拆成 checklist。
+    DELIV = [
+        ("V43 用例文件 tests/test_examples.py 存在且含 pytest 用例", "tests/test_examples.py", 200),
+        ("V44 README 存在且写了运行与测试方法", "README.md", 1500),
+        ("V45 ACCEPTANCE 存在（逐条 AC 四元组）", "ACCEPTANCE.md", 800),
+        ("V46 DATA_PROVENANCE 存在（数据来源可复核）", "DATA_PROVENANCE.md", 300),
+        ("V47 运行报告存在且非空（工单点名的『运行报告』）", "report/verify_win.log", 500),
+    ]
+    for title, rel, minb in DELIV:
+        fp = os.path.join(ROOT, rel.replace("/", os.sep))
+        size = os.path.getsize(fp) if os.path.isfile(fp) else -1
+        check(title, size >= minb, "%s %d 字节（下限 %d）" % (rel, size, minb))
+

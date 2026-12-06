@@ -10,7 +10,8 @@ import tempfile
 
 def _copy(src, dst):
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns(
-        "__pycache__", "*.zip", "report", ".pytest_cache", ".git"))
+        "__pycache__", "*.zip", ".pytest_cache", ".git"))  # ★ 保留 report/：
+        #   交付物完整性断言 V43~V47 会看 report/，副本里没有就每个变异都 FAIL → 假绿
 
 
 def _run(root, verify_rel):

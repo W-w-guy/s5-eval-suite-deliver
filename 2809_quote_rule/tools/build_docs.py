@@ -12,7 +12,9 @@ from kitlib import docs as D  # noqa: E402
 from kitlib import pii as P  # noqa: E402
 
 SPEC = json.load(open(os.path.join(ROOT, "spec.json"), encoding="utf-8"))
-ENV = dict(os.environ, PYTHONIOENCODING="utf-8")
+# ★ 2026-12-06：文档里的实测输出要与 report/verify_win.log 同口径（都是 --require-browser），
+#   否则 ACCEPTANCE.md 里浏览器断言是 SKIP，而交付正文引用的是 PASS，两处自相矛盾。
+ENV = dict(os.environ, PYTHONIOENCODING="utf-8", CLAWHUNT_REQUIRE_BROWSER="1")
 
 
 def py(*args):
@@ -22,7 +24,7 @@ def py(*args):
 
 
 def main():
-    rc_v, ver_out = py("tools/verify.py")
+    rc_v, ver_out = py("tools/verify.py", "--require-browser")
     n = len([l for l in ver_out.splitlines() if l.startswith(("[PASS]", "[FAIL]"))])
     W = lambda p, s: open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="\n").write(s)
     W("README.md", D.readme(SPEC, n))

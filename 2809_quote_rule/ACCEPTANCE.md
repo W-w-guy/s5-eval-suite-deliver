@@ -89,5 +89,5 @@
 ## 汇总
 
 ```
-SUMMARY 42/42 PASS
+SUMMARY 47/47 PASS
 ```

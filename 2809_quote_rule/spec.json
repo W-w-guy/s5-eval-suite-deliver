@@ -239,5 +239,8 @@
    "1.5x（Chromium 159.0.8154.6）",
    "Apache-2.0"
   ]
+ ],
+ "sums_skip_prefix": [
+  "report/"
  ]
 }

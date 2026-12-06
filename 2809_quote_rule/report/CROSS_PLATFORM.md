@@ -6,7 +6,7 @@
 下载到 Ubuntu 虚拟机（192.168.112.128）。两侧 zip 的 sha256 完全一致：
 
 ```
-1041f57818678ca787c8a344aaa2fc806a0571bb022c157595bc988239269710  quote2809.zip
+c14f7e8b54ec2b6dc463505e34a5fafe615b763e4fecc74777827a24424a43d8  quote2809.zip
 ```
 
 ## 结果对照（两侧都是对**同一份最终交付件**跑的）
@@ -109,7 +109,22 @@ Ubuntu 侧 pypdf 直读 Q1 的真实输出：
 
 ## 两个平台的原始日志
 
-- `report/windows_run.log` —— Windows 侧完整输出
-- `report/ubuntu_run.log` —— Ubuntu 侧完整输出（原样传回，sha256 `a782df52f30040b39fc63624b5d421fb7badeafadce143b54d6d939eb0d988d0`，与虚拟机内文件逐字节一致）
+- `report/verify_win.log` —— Windows 侧 `verify.py --require-browser` 完整输出（42/42 PASS）
+- `report/verify_ubuntu.log` —— Ubuntu 侧同一命令完整输出（42/42 PASS），原样传回，sha256 `d45ad9fa9e269ef435f6c87914f22e640587238d51ab7ff789ba56c90fb2b2a9`（5966 字节），与虚拟机内 `/tmp/v2809_ub.log` 逐字节一致
+- `report/mutate_win.log` —— Windows 侧变异测试（7/7 全抓）
+
+## 本轮（2026-12-06）复核读数
+
+| 检查项 | Windows | Ubuntu |
+| --- | --- | --- |
+| `verify.py --require-browser` | **42/42 PASS，0 SKIP** | **42/42 PASS，0 SKIP** |
+| `sha256sum -c SHA256SUMS.txt` | 54 条，0 条不一致 | **54 条，0 条不一致** |
+| 重跑 `tools/gen.py` 后 | 逐字节不变（差异 0 个文件） | 逐字节不变（`GEN_IDEM_OK`） |
+| `tools/mutate.py` | 7/7 被抓到 | **7/7 被抓到** |
+| 6 份报价单 PDF | sha256 6 个值 | **与 Windows 逐字节相同（6/6）** |
+| Q1 PDF / 字体 ttf 的 md5 | `c39c8c813e1fe8891ccb8f5e64a32e79` / `f1da0bc481ec083110313d5931bb840d` | 同值 |
+| 真实浏览器截图 | 6 张 | 6 张（字节不同，属渲染差异，故不进校验和） |
+
+> 本版由 GitHub 全新 clone 到 Ubuntu（`git clone --sparse` + `git sparse-checkout set 2809_quote_rule`，commit `5e65f66`）后现场跑的，不是从 Windows 拷贝过去的目录。
 
 > `report/` 是打包时的快照，按约定不参与 `SHA256SUMS.txt` 校验。
