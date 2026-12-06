@@ -1,0 +1,3 @@
+pytest>=7.0
+# 可选：写 parquet 输出时才需要
+# pyarrow>=14.0

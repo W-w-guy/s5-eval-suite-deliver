@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cal-replay-match"
+version = "1.0.0"
+description = "匹配分离线重放器：按权重版本重算候选排序"
+requires-python = ">=3.11"
+
+[project.scripts]
+cal = "cal.cli:main"
+
+[tool.setuptools]
+packages = ["cal", "matchscore"]

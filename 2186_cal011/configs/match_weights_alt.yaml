@@ -1,0 +1,8 @@
+# 备选权重：把 intent 权重调高、region 调低，用于对比不同配置下的排序差异
+weights:
+  industry: 25
+  region: 10
+  scale: 15
+  intent: 40
+  history: 10
+min_display_bp: 4000

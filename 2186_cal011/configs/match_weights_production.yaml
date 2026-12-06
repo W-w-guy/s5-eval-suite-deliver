@@ -1,0 +1,10 @@
+# 生产当前权重（与 matchscore.DEFAULT_WEIGHTS 一致）
+# 每项为整数百分比：0–50 表示 0–0.5，步长 5 表示 0.05，五项合计必须为 100。
+weights:
+  industry: 30
+  region: 20
+  scale: 15
+  intent: 25
+  history: 10
+# 匹配模块的过滤阈值（最低展示分，整数基点 0–10000）
+min_display_bp: 4000

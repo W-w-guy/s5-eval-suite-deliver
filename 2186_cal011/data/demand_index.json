@@ -1,0 +1,802 @@
+[
+ {
+  "demand_pid": "d-0001",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100006",
+  "top_score_bp": 8835
+ },
+ {
+  "demand_pid": "d-0002",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100052",
+  "top_score_bp": 8420
+ },
+ {
+  "demand_pid": "d-0003",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100081",
+  "top_score_bp": 8250
+ },
+ {
+  "demand_pid": "d-0004",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-100140",
+  "top_score_bp": 7270
+ },
+ {
+  "demand_pid": "d-0005",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100192",
+  "top_score_bp": 7880
+ },
+ {
+  "demand_pid": "d-0006",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100224",
+  "top_score_bp": 8090
+ },
+ {
+  "demand_pid": "d-0007",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100279",
+  "top_score_bp": 7440
+ },
+ {
+  "demand_pid": "d-0008",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100308",
+  "top_score_bp": 8165
+ },
+ {
+  "demand_pid": "d-0009",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100324",
+  "top_score_bp": 6900
+ },
+ {
+  "demand_pid": "d-0010",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100388",
+  "top_score_bp": 7755
+ },
+ {
+  "demand_pid": "d-0011",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-100415",
+  "top_score_bp": 8350
+ },
+ {
+  "demand_pid": "d-0012",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100472",
+  "top_score_bp": 7620
+ },
+ {
+  "demand_pid": "d-0013",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100481",
+  "top_score_bp": 8390
+ },
+ {
+  "demand_pid": "d-0014",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100523",
+  "top_score_bp": 8450
+ },
+ {
+  "demand_pid": "d-0015",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100595",
+  "top_score_bp": 6870
+ },
+ {
+  "demand_pid": "d-0016",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100619",
+  "top_score_bp": 8745
+ },
+ {
+  "demand_pid": "d-0017",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100680",
+  "top_score_bp": 7870
+ },
+ {
+  "demand_pid": "d-0018",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100685",
+  "top_score_bp": 8520
+ },
+ {
+  "demand_pid": "d-0019",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-100751",
+  "top_score_bp": 7475
+ },
+ {
+  "demand_pid": "d-0020",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100784",
+  "top_score_bp": 7700
+ },
+ {
+  "demand_pid": "d-0021",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100838",
+  "top_score_bp": 7125
+ },
+ {
+  "demand_pid": "d-0022",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100879",
+  "top_score_bp": 7870
+ },
+ {
+  "demand_pid": "d-0023",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-100914",
+  "top_score_bp": 7805
+ },
+ {
+  "demand_pid": "d-0024",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-100925",
+  "top_score_bp": 8225
+ },
+ {
+  "demand_pid": "d-0025",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-100997",
+  "top_score_bp": 7910
+ },
+ {
+  "demand_pid": "d-0026",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101029",
+  "top_score_bp": 7725
+ },
+ {
+  "demand_pid": "d-0027",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101061",
+  "top_score_bp": 8260
+ },
+ {
+  "demand_pid": "d-0028",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 37,
+  "top_candidate": "c-101100",
+  "top_score_bp": 6480
+ },
+ {
+  "demand_pid": "d-0029",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101139",
+  "top_score_bp": 7725
+ },
+ {
+  "demand_pid": "d-0030",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101182",
+  "top_score_bp": 7500
+ },
+ {
+  "demand_pid": "d-0031",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101223",
+  "top_score_bp": 7810
+ },
+ {
+  "demand_pid": "d-0032",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 37,
+  "top_candidate": "c-101276",
+  "top_score_bp": 7730
+ },
+ {
+  "demand_pid": "d-0033",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101302",
+  "top_score_bp": 7930
+ },
+ {
+  "demand_pid": "d-0034",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101345",
+  "top_score_bp": 7610
+ },
+ {
+  "demand_pid": "d-0035",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101386",
+  "top_score_bp": 7145
+ },
+ {
+  "demand_pid": "d-0036",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101416",
+  "top_score_bp": 7565
+ },
+ {
+  "demand_pid": "d-0037",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101467",
+  "top_score_bp": 7675
+ },
+ {
+  "demand_pid": "d-0038",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101510",
+  "top_score_bp": 7325
+ },
+ {
+  "demand_pid": "d-0039",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101543",
+  "top_score_bp": 7275
+ },
+ {
+  "demand_pid": "d-0040",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-101584",
+  "top_score_bp": 8740
+ },
+ {
+  "demand_pid": "d-0041",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101627",
+  "top_score_bp": 8520
+ },
+ {
+  "demand_pid": "d-0042",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101666",
+  "top_score_bp": 7740
+ },
+ {
+  "demand_pid": "d-0043",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101708",
+  "top_score_bp": 8350
+ },
+ {
+  "demand_pid": "d-0044",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-101736",
+  "top_score_bp": 7915
+ },
+ {
+  "demand_pid": "d-0045",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101797",
+  "top_score_bp": 6950
+ },
+ {
+  "demand_pid": "d-0046",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101807",
+  "top_score_bp": 8180
+ },
+ {
+  "demand_pid": "d-0047",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101865",
+  "top_score_bp": 8270
+ },
+ {
+  "demand_pid": "d-0048",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-101901",
+  "top_score_bp": 8990
+ },
+ {
+  "demand_pid": "d-0049",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-101943",
+  "top_score_bp": 7345
+ },
+ {
+  "demand_pid": "d-0050",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-101965",
+  "top_score_bp": 7725
+ },
+ {
+  "demand_pid": "d-0051",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102037",
+  "top_score_bp": 7695
+ },
+ {
+  "demand_pid": "d-0052",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102077",
+  "top_score_bp": 7505
+ },
+ {
+  "demand_pid": "d-0053",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-102107",
+  "top_score_bp": 6905
+ },
+ {
+  "demand_pid": "d-0054",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102146",
+  "top_score_bp": 8485
+ },
+ {
+  "demand_pid": "d-0055",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102172",
+  "top_score_bp": 7955
+ },
+ {
+  "demand_pid": "d-0056",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102201",
+  "top_score_bp": 7645
+ },
+ {
+  "demand_pid": "d-0057",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102272",
+  "top_score_bp": 6900
+ },
+ {
+  "demand_pid": "d-0058",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102313",
+  "top_score_bp": 8440
+ },
+ {
+  "demand_pid": "d-0059",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102359",
+  "top_score_bp": 7510
+ },
+ {
+  "demand_pid": "d-0060",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102393",
+  "top_score_bp": 8700
+ },
+ {
+  "demand_pid": "d-0061",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 37,
+  "top_candidate": "c-102436",
+  "top_score_bp": 7400
+ },
+ {
+  "demand_pid": "d-0062",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102474",
+  "top_score_bp": 7810
+ },
+ {
+  "demand_pid": "d-0063",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102482",
+  "top_score_bp": 8575
+ },
+ {
+  "demand_pid": "d-0064",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102523",
+  "top_score_bp": 8925
+ },
+ {
+  "demand_pid": "d-0065",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102589",
+  "top_score_bp": 7695
+ },
+ {
+  "demand_pid": "d-0066",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102628",
+  "top_score_bp": 7490
+ },
+ {
+  "demand_pid": "d-0067",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-102656",
+  "top_score_bp": 8085
+ },
+ {
+  "demand_pid": "d-0068",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 37,
+  "top_candidate": "c-102700",
+  "top_score_bp": 8325
+ },
+ {
+  "demand_pid": "d-0069",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102735",
+  "top_score_bp": 9220
+ },
+ {
+  "demand_pid": "d-0070",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 37,
+  "top_candidate": "c-102765",
+  "top_score_bp": 8340
+ },
+ {
+  "demand_pid": "d-0071",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102827",
+  "top_score_bp": 7900
+ },
+ {
+  "demand_pid": "d-0072",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102843",
+  "top_score_bp": 7880
+ },
+ {
+  "demand_pid": "d-0073",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-102914",
+  "top_score_bp": 7980
+ },
+ {
+  "demand_pid": "d-0074",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-102937",
+  "top_score_bp": 8090
+ },
+ {
+  "demand_pid": "d-0075",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-102994",
+  "top_score_bp": 8025
+ },
+ {
+  "demand_pid": "d-0076",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103019",
+  "top_score_bp": 7570
+ },
+ {
+  "demand_pid": "d-0077",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103045",
+  "top_score_bp": 7770
+ },
+ {
+  "demand_pid": "d-0078",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103086",
+  "top_score_bp": 8175
+ },
+ {
+  "demand_pid": "d-0079",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103146",
+  "top_score_bp": 8125
+ },
+ {
+  "demand_pid": "d-0080",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103200",
+  "top_score_bp": 7940
+ },
+ {
+  "demand_pid": "d-0081",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103227",
+  "top_score_bp": 7015
+ },
+ {
+  "demand_pid": "d-0082",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103261",
+  "top_score_bp": 7850
+ },
+ {
+  "demand_pid": "d-0083",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103299",
+  "top_score_bp": 8200
+ },
+ {
+  "demand_pid": "d-0084",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103332",
+  "top_score_bp": 7595
+ },
+ {
+  "demand_pid": "d-0085",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103366",
+  "top_score_bp": 7880
+ },
+ {
+  "demand_pid": "d-0086",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103426",
+  "top_score_bp": 8675
+ },
+ {
+  "demand_pid": "d-0087",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103477",
+  "top_score_bp": 8445
+ },
+ {
+  "demand_pid": "d-0088",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103490",
+  "top_score_bp": 7570
+ },
+ {
+  "demand_pid": "d-0089",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 39,
+  "top_candidate": "c-103559",
+  "top_score_bp": 8700
+ },
+ {
+  "demand_pid": "d-0090",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103582",
+  "top_score_bp": 7600
+ },
+ {
+  "demand_pid": "d-0091",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103627",
+  "top_score_bp": 7620
+ },
+ {
+  "demand_pid": "d-0092",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103675",
+  "top_score_bp": 7975
+ },
+ {
+  "demand_pid": "d-0093",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103688",
+  "top_score_bp": 7430
+ },
+ {
+  "demand_pid": "d-0094",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103748",
+  "top_score_bp": 7365
+ },
+ {
+  "demand_pid": "d-0095",
+  "n_candidates": 40,
+  "has_tie": true,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103776",
+  "top_score_bp": 7720
+ },
+ {
+  "demand_pid": "d-0096",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 38,
+  "top_candidate": "c-103839",
+  "top_score_bp": 7925
+ },
+ {
+  "demand_pid": "d-0097",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103879",
+  "top_score_bp": 7230
+ },
+ {
+  "demand_pid": "d-0098",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103919",
+  "top_score_bp": 7280
+ },
+ {
+  "demand_pid": "d-0099",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103954",
+  "top_score_bp": 8335
+ },
+ {
+  "demand_pid": "d-0100",
+  "n_candidates": 40,
+  "has_tie": false,
+  "n_distinct_scores": 40,
+  "top_candidate": "c-103975",
+  "top_score_bp": 7575
+ }
+]

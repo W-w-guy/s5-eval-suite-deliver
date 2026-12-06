@@ -1,0 +1,8 @@
+# 非法样例：industry 单项 55 > 50（即 0.55 > 0.5），合计虽为 100 仍应报错退出
+weights:
+  industry: 55
+  region: 15
+  scale: 10
+  intent: 10
+  history: 10
+min_display_bp: 4000

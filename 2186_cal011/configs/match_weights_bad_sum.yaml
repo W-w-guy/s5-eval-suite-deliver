@@ -1,0 +1,8 @@
+# 非法样例：合计 105（应为 100）→ 工具以退出码 2 报错退出，不产出结果文件
+weights:
+  industry: 35
+  region: 20
+  scale: 15
+  intent: 25
+  history: 10
+min_display_bp: 4000
