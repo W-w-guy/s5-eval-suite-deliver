@@ -1,0 +1,182 @@
+{
+  "template_id": "S3-SOP-032-visit",
+  "name": "招商接待与参观",
+  "version": "1.0.0",
+  "stage": "Stage iii 业务框架与小程序",
+  "module": "SOP 引擎与工作台",
+  "owner_role": "前台",
+  "target_object": "visit",
+  "example_data_virtual": true,
+  "metric": {
+    "name": "到访转线索率",
+    "formula": "转为线索的到访数 / 有效到访数",
+    "window_days": 30
+  },
+  "trigger": {
+    "type": "event",
+    "event": "visit.scheduled",
+    "cancel_on": "visit.cancelled"
+  },
+  "escalate_policy": {
+    "default": "remind_only",
+    "note": "本模板只做提醒，升级由对应 SLA 统一负责，避免重复通知"
+  },
+  "dictionaries": {
+    "industry": [
+      "数字文创",
+      "人工智能",
+      "生物医药",
+      "新能源",
+      "现代服务",
+      "其他"
+    ],
+    "budget_band": [
+      "10 万以下",
+      "10-30 万",
+      "30-60 万",
+      "60 万以上"
+    ],
+    "intent_level": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "purpose": [
+      "招商",
+      "会员活动",
+      "参观交流",
+      "面试",
+      "其他"
+    ]
+  },
+  "scripts": {
+    "step2": "{联系人}您好，感谢到访{企业名称}。想先了解一下贵司的产业方向和空间需求。",
+    "step3": "这边是开放工位区，适合{企业名称}的团队快速扩缩；前面是独立办公室与会议室。",
+    "step5": "{联系人}您好，上次参观后整理了一份方案思路，方便的话我发给您看看。"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "name": "到访登记",
+      "role": "前台",
+      "due": {
+        "anchor": "trigger",
+        "offset": 0,
+        "unit": "work_hour"
+      },
+      "escalate": "remind_only",
+      "guidance": "预约时间当场核验预约、发放访客码，登记实际到访时间与来访人数。选择「未到访」时实例取消并通知招商顾问。",
+      "outputs": [
+        "arrived_at",
+        "visitor_count",
+        "arrived"
+      ],
+      "required_outputs": [
+        "arrived_at",
+        "visitor_count",
+        "arrived"
+      ],
+      "checklist": [
+        "已核验预约",
+        "已发放访客码"
+      ],
+      "cancel_if": {
+        "when": "object.arrived == False",
+        "reason": "未到访（第①步选择未到访）",
+        "notify": [
+          "招商顾问"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "需求初判",
+      "role": "招商顾问",
+      "due": {
+        "anchor": "trigger",
+        "offset": 0,
+        "unit": "work_day"
+      },
+      "escalate": "remind_only",
+      "guidance": "到访当天判断产业方向、空间需求、预算区间与决策人角色。来访目的不是招商时，本步骤及后续②至⑤步全部自动跳过并记录原因。",
+      "outputs": [
+        "industry",
+        "seats_need",
+        "budget_band",
+        "decision_role"
+      ],
+      "required_outputs": [
+        "industry",
+        "seats_need",
+        "budget_band",
+        "decision_role"
+      ],
+      "conditional": true,
+      "condition": "object.purpose == '招商'"
+    },
+    {
+      "id": 3,
+      "name": "标准动线参观讲解",
+      "role": "招商顾问",
+      "due": {
+        "anchor": "trigger",
+        "offset": 0,
+        "unit": "work_day"
+      },
+      "escalate": "remind_only",
+      "guidance": "按标准动线逐一讲解六个点位：前台与品牌墙、开放工位区、独立办公室、会议室、路演厅、休闲区。",
+      "checklist": [
+        "六个点位已逐一讲解"
+      ],
+      "conditional": true,
+      "condition": "object.purpose == '招商'"
+    },
+    {
+      "id": 4,
+      "name": "记录意向",
+      "role": "招商顾问",
+      "due": {
+        "anchor": "step_start",
+        "offset": 4,
+        "unit": "work_hour"
+      },
+      "escalate": "remind_only",
+      "guidance": "到访后 4 个工作小时内记录意向等级与下一步，写入参观记录。",
+      "outputs": [
+        "intent_level",
+        "next_action"
+      ],
+      "required_outputs": [
+        "intent_level",
+        "next_action"
+      ],
+      "conditional": true,
+      "condition": "object.purpose == '招商'"
+    },
+    {
+      "id": 5,
+      "name": "跟进",
+      "role": "招商顾问",
+      "due": {
+        "anchor": "step_start",
+        "offset": 1,
+        "unit": "work_day"
+      },
+      "escalate": "remind_only",
+      "guidance": "到访后 1 个工作日内按「24 小时内跟进」口径跟进，记录方式与结果。",
+      "outputs": [
+        "follow_channel",
+        "follow_result",
+        "need_quote"
+      ],
+      "required_outputs": [
+        "follow_channel",
+        "follow_result",
+        "need_quote"
+      ],
+      "conditional": true,
+      "condition": "object.purpose == '招商'"
+    }
+  ]
+}
