@@ -1,0 +1,19 @@
+{
+  "installment_count": 2,
+  "installments_cents": [
+    2339377,
+    2339378
+  ],
+  "installments_sum_cents": 4678755,
+  "note": "旗舰档工位 24 个月年付：2 期，验证大额尾差落最后一期",
+  "pay_method": "年付",
+  "quote_id": "Q4",
+  "quote_no": "QT-2026-0004",
+  "room_no": "R-SZ-C-0301",
+  "rule_version": "v1",
+  "space_type": "开放工位",
+  "term_months": 24,
+  "tier": "旗舰",
+  "total_cents": 4678755,
+  "valid_days": 15
+}

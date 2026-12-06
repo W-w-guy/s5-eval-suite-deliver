@@ -1,0 +1,133 @@
+{
+  "records": [
+    {
+      "installment_count": 12,
+      "installments_cents": [
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108435,
+        108440
+      ],
+      "installments_sum_cents": 1301225,
+      "note": "基础档开放工位 12 个月月付：系数 0.95×1.00×0.95，总额整除不产生尾差",
+      "pay_method": "月付",
+      "quote_id": "Q1",
+      "quote_no": "QT-2026-0001",
+      "room_no": "R-HZ-A-0101",
+      "rule_version": "v1",
+      "space_type": "开放工位",
+      "term_months": 12,
+      "tier": "基础",
+      "total_cents": 1301225,
+      "valid_days": 15
+    },
+    {
+      "installment_count": 8,
+      "installments_cents": [
+        1307149,
+        1307149,
+        1307149,
+        1307149,
+        1307149,
+        1307149,
+        1307149,
+        1307150
+      ],
+      "installments_sum_cents": 10457193,
+      "note": "进阶档独办 24 个月季付：8 期，验证季付分期数与尾差",
+      "pay_method": "季付",
+      "quote_id": "Q2",
+      "quote_no": "QT-2026-0002",
+      "room_no": "R-HZ-B-0201",
+      "rule_version": "v1",
+      "space_type": "独立办公室",
+      "term_months": 24,
+      "tier": "进阶",
+      "total_cents": 10457193,
+      "valid_days": 15
+    },
+    {
+      "installment_count": 1,
+      "installments_cents": [
+        4115454
+      ],
+      "installments_sum_cents": 4115454,
+      "note": "旗舰档独办 6 个月年付：分期数 6/12=0，口径按 ceil 取 1 期（见 NOTE_6M_YEARLY）",
+      "pay_method": "年付",
+      "quote_id": "Q3",
+      "quote_no": "QT-2026-0003",
+      "room_no": "R-SZ-D-0401",
+      "rule_version": "v1",
+      "space_type": "独立办公室",
+      "term_months": 6,
+      "tier": "旗舰",
+      "total_cents": 4115454,
+      "valid_days": 15
+    },
+    {
+      "installment_count": 2,
+      "installments_cents": [
+        2339377,
+        2339378
+      ],
+      "installments_sum_cents": 4678755,
+      "note": "旗舰档工位 24 个月年付：2 期，验证大额尾差落最后一期",
+      "pay_method": "年付",
+      "quote_id": "Q4",
+      "quote_no": "QT-2026-0004",
+      "room_no": "R-SZ-C-0301",
+      "rule_version": "v1",
+      "space_type": "开放工位",
+      "term_months": 24,
+      "tier": "旗舰",
+      "total_cents": 4678755,
+      "valid_days": 15
+    },
+    {
+      "installment_count": 2,
+      "installments_cents": [
+        1061451,
+        1061452
+      ],
+      "installments_sum_cents": 2122903,
+      "note": "基础档独办 6 个月季付：2 期，验证 6 个月租期系数 1.00",
+      "pay_method": "季付",
+      "quote_id": "Q5",
+      "quote_no": "QT-2026-0005",
+      "room_no": "R-HZ-B-0201",
+      "rule_version": "v1",
+      "space_type": "独立办公室",
+      "term_months": 6,
+      "tier": "基础",
+      "total_cents": 2122903,
+      "valid_days": 15
+    },
+    {
+      "installment_count": 1,
+      "installments_cents": [
+        1728571
+      ],
+      "installments_sum_cents": 1728571,
+      "note": "进阶档工位 12 个月年付：1 期，验证四舍五入产生小数进位",
+      "pay_method": "年付",
+      "quote_id": "Q6",
+      "quote_no": "QT-2026-0006",
+      "room_no": "R-HZ-A-0101",
+      "rule_version": "v1",
+      "space_type": "开放工位",
+      "term_months": 12,
+      "tier": "进阶",
+      "total_cents": 1728571,
+      "valid_days": 15
+    }
+  ],
+  "rule_version": "v1"
+}

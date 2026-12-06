@@ -1,0 +1,19 @@
+{
+  "installment_count": 2,
+  "installments_cents": [
+    1061451,
+    1061452
+  ],
+  "installments_sum_cents": 2122903,
+  "note": "基础档独办 6 个月季付：2 期，验证 6 个月租期系数 1.00",
+  "pay_method": "季付",
+  "quote_id": "Q5",
+  "quote_no": "QT-2026-0005",
+  "room_no": "R-HZ-B-0201",
+  "rule_version": "v1",
+  "space_type": "独立办公室",
+  "term_months": 6,
+  "tier": "基础",
+  "total_cents": 2122903,
+  "valid_days": 15
+}

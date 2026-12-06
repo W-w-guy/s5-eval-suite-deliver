@@ -1,0 +1,29 @@
+{
+  "installment_count": 12,
+  "installments_cents": [
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108435,
+    108440
+  ],
+  "installments_sum_cents": 1301225,
+  "note": "基础档开放工位 12 个月月付：系数 0.95×1.00×0.95，总额整除不产生尾差",
+  "pay_method": "月付",
+  "quote_id": "Q1",
+  "quote_no": "QT-2026-0001",
+  "room_no": "R-HZ-A-0101",
+  "rule_version": "v1",
+  "space_type": "开放工位",
+  "term_months": 12,
+  "tier": "基础",
+  "total_cents": 1301225,
+  "valid_days": 15
+}

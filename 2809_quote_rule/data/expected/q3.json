@@ -1,0 +1,18 @@
+{
+  "installment_count": 1,
+  "installments_cents": [
+    4115454
+  ],
+  "installments_sum_cents": 4115454,
+  "note": "旗舰档独办 6 个月年付：分期数 6/12=0，口径按 ceil 取 1 期（见 NOTE_6M_YEARLY）",
+  "pay_method": "年付",
+  "quote_id": "Q3",
+  "quote_no": "QT-2026-0003",
+  "room_no": "R-SZ-D-0401",
+  "rule_version": "v1",
+  "space_type": "独立办公室",
+  "term_months": 6,
+  "tier": "旗舰",
+  "total_cents": 4115454,
+  "valid_days": 15
+}

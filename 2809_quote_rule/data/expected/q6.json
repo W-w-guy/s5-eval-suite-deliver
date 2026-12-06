@@ -1,0 +1,18 @@
+{
+  "installment_count": 1,
+  "installments_cents": [
+    1728571
+  ],
+  "installments_sum_cents": 1728571,
+  "note": "进阶档工位 12 个月年付：1 期，验证四舍五入产生小数进位",
+  "pay_method": "年付",
+  "quote_id": "Q6",
+  "quote_no": "QT-2026-0006",
+  "room_no": "R-HZ-A-0101",
+  "rule_version": "v1",
+  "space_type": "开放工位",
+  "term_months": 12,
+  "tier": "进阶",
+  "total_cents": 1728571,
+  "valid_days": 15
+}

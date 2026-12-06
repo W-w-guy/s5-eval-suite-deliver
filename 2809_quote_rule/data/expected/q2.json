@@ -1,0 +1,25 @@
+{
+  "installment_count": 8,
+  "installments_cents": [
+    1307149,
+    1307149,
+    1307149,
+    1307149,
+    1307149,
+    1307149,
+    1307149,
+    1307150
+  ],
+  "installments_sum_cents": 10457193,
+  "note": "进阶档独办 24 个月季付：8 期，验证季付分期数与尾差",
+  "pay_method": "季付",
+  "quote_id": "Q2",
+  "quote_no": "QT-2026-0002",
+  "room_no": "R-HZ-B-0201",
+  "rule_version": "v1",
+  "space_type": "独立办公室",
+  "term_months": 24,
+  "tier": "进阶",
+  "total_cents": 10457193,
+  "valid_days": 15
+}
