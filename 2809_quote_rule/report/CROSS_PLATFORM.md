@@ -16,17 +16,17 @@ c14f7e8b54ec2b6dc463505e34a5fafe615b763e4fecc74777827a24424a43d8  quote2809.zip
 | reportlab | 5.1.1 | 5.1.1 |
 | pypdf | 6.19.0 | 7.1.1 |
 | Chromium | chromium-1255 | chromium-1255 |
-| SHA256SUMS 逐条复核 | 54/54 OK | **54/54 OK** |
+| SHA256SUMS 逐条复核 | 55/55 OK | **55/55 OK** |
 | 其中 6 份 PDF | 6/6 OK | **6/6 OK** |
 | 其中字体（ttf + OFL） | 2/2 OK | 2/2 OK |
-| `verify.py --require-browser` | **42/42 PASS，0 SKIP** | **42/42 PASS，0 SKIP** |
+| `verify.py --require-browser` | **47/47 PASS，0 SKIP** | **47/47 PASS，0 SKIP** |
 | 浏览器相关断言（V11~V16） | 6 条全 PASS | 6 条全 PASS |
 | `pytest tests` | 7 passed | 7 passed |
 | ACCEPTANCE 四元组命中 | AC1 16 / AC2 8 / AC3 5 / AC4 3，MISS 0 | 同上，MISS 0 |
 | 6 份 PDF 关键字段（编号/有效期/总额/v1） | 6/6 全 True | 6/6 全 True |
 | Q1 PDF 的 md5 | `c39c8c813e1fe8891ccb8f5e64a32e79` | **同一值** |
 | 字体 ttf 的 md5 | `f1da0bc481ec083110313d5931bb840d` | **同一值** |
-| 重跑 gen 后校验和 | 54/54 OK | 54/54 OK |
+| 重跑 gen 后校验和 | 55/55 OK | 55/55 OK |
 | 真实浏览器截图 | 6 张 | 6 张 |
 | PII 扫描 | 46/0 | 46/0 |
 
@@ -110,21 +110,34 @@ Ubuntu 侧 pypdf 直读 Q1 的真实输出：
 ## 两个平台的原始日志
 
 - `report/verify_win.log` —— Windows 侧 `verify.py --require-browser` 完整输出（42/42 PASS）
-- `report/verify_ubuntu.log` —— Ubuntu 侧同一命令完整输出（42/42 PASS），原样传回，sha256 `d45ad9fa9e269ef435f6c87914f22e640587238d51ab7ff789ba56c90fb2b2a9`（5966 字节），与虚拟机内 `/tmp/v2809_ub.log` 逐字节一致
+- `report/verify_ubuntu.log` —— Ubuntu 侧同一命令完整输出（42/42 PASS），原样传回，sha256 `21094f8a5b41591d204bef39cfb79d61b6e5afd613ffd635d5ad4393438b3f55`（6516 字节），与虚拟机内 `/tmp/v2809_ub.log` 逐字节一致
 - `report/mutate_win.log` —— Windows 侧变异测试（7/7 全抓）
 
 ## 本轮（2026-12-06）复核读数
 
 | 检查项 | Windows | Ubuntu |
 | --- | --- | --- |
-| `verify.py --require-browser` | **42/42 PASS，0 SKIP** | **42/42 PASS，0 SKIP** |
+| `verify.py --require-browser` | **47/47 PASS，0 SKIP** | **47/47 PASS，0 SKIP** |
 | `sha256sum -c SHA256SUMS.txt` | 54 条，0 条不一致 | **54 条，0 条不一致** |
 | 重跑 `tools/gen.py` 后 | 逐字节不变（差异 0 个文件） | 逐字节不变（`GEN_IDEM_OK`） |
-| `tools/mutate.py` | 7/7 被抓到 | **7/7 被抓到** |
+| `tools/mutate.py`（改引擎） | 7/7 被抓到 | **7/7 被抓到** |
+| `tools/inject.py`（改交付物） | 9/9 被抓到 | **9/9 被抓到** |
 | 6 份报价单 PDF | sha256 6 个值 | **与 Windows 逐字节相同（6/6）** |
 | Q1 PDF / 字体 ttf 的 md5 | `c39c8c813e1fe8891ccb8f5e64a32e79` / `f1da0bc481ec083110313d5931bb840d` | 同值 |
 | 真实浏览器截图 | 6 张 | 6 张（字节不同，属渲染差异，故不进校验和） |
 
-> 本版由 GitHub 全新 clone 到 Ubuntu（`git clone --sparse` + `git sparse-checkout set 2809_quote_rule`，commit `5e65f66`）后现场跑的，不是从 Windows 拷贝过去的目录。
+> 本版由 GitHub 全新 clone 到 Ubuntu（`git clone --sparse` + `git sparse-checkout set 2809_quote_rule`）后现场跑的，不是从 Windows 拷贝过去的目录。
 
 > `report/` 是打包时的快照，按约定不参与 `SHA256SUMS.txt` 校验。
+
+## 本版新增：交付物注入测试（tools/inject.py 9/9）
+
+变异测试改的是引擎，抓不到「文件缺了」；所以另做一份交付物注入：删 README / README 截成 10 字节 /
+删 ACCEPTANCE / 删 DATA_PROVENANCE / 删用例文件 / 删一份期望 JSON / 把期望值 +1 分 / 删一份 PDF /
+删运行报告 —— 每类都必须让 verify 变红。两侧都是 9/9，且跑完比对交付树 sha256 前后一致（无残留）。
+
+★ 这里踩到并修掉一个「注入测试自己失效」的坑：inject.py 第一版沿用了 mutate.py 的做法，
+每次注入前先跑 `tools/gen.py` 把产物重新生成一遍。而注入的目标恰恰是 gen 的产物（期望 JSON、PDF、docs），
+于是 I06/I07/I08 三类（删一份 JSON、改坏 total_cents、删一份 PDF）**全部 MISSED** ——
+看起来像「断言太弱」，实际是注入被自己的 gen 覆盖掉了。修法：inject 里不跑 gen（mutate 仍要跑）。
+判据：MISSED 先问「我的注入有没有被别的步骤撤销」。
