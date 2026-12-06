@@ -1,17 +1,26 @@
-[PASS] PII 检测器自测  命中 4/4 误报 0
-[PASS] 包内无真实个人信息/客户名称  scanned=31 hits=0
-[PASS] 迁移可执行且版本可回读  version=0001
-[PASS] 20 条虚构草稿与手算表  drafts=20 handcalc=20
-[PASS] 变异自测  CAUGHT 22 / MISSED 0 / INVALID 0
-[PASS] 全量测试  46 passed
-[PASS] 无跳过用例  SKIPPED=0
-[PASS] AC1 幅度上下界与分档  14 passed
-[PASS] AC2 嵌套只改一字段  7 passed
-[PASS] AC3 20 条手算表一致  9 passed
-[PASS] AC3b 日汇总口径定向用例  6 passed
-[PASS] AC4 group_by 三取值 + CSV  10 passed
-[PASS] 分项之和 == 全量  14 + 7 + 9 + 6 + 10 = 46 / 全量 46
-[PASS] 口径常量  BP_MAX=10000 small=1000 medium=3000
-[PASS] 打包幂等（连打两次同 sha256）  两次一致
+# Windows 11 / Python 3.11.7 实跑记录（verify.py：pytest 全量 + 变异 23 处 + PII + 打包幂等）
+# 本文件是运行记录，不进 SHA256SUMS（每次跑都重写，纳入会让买家跑完测试必然 mismatch）。
+# 交付包自身字节数与 sha256 写在交付说明里，包内文档一律不自指。
+
+[PASS] [范围] PII 检测器自测  命中 4/4 误报 0
+[PASS] [范围] 包内无真实个人信息/客户名称  scanned=39 hits=0
+[PASS] [范围] 迁移可执行且版本可回读  version=0001
+[PASS] [范围] 20 条虚构草稿与手算表  drafts=20 handcalc=20
+[PASS] [范围] 变异自测  CAUGHT 23 / MISSED 0 / INVALID 0
+[PASS] [范围] 全量测试  47 passed
+[PASS] [范围] 无跳过用例  SKIPPED=0
+[PASS] [AC1] 幅度上下界与分档  14 passed  用例: test_identical_is_zero / test_complete_replacement_is_10000 / test_capped_at_10000 / test_empty_ai_with_content_is_full_replacement / test_tier_boundaries[0-identical] / test_tier_boundaries[1-minor] / test_tier_boundaries[1000-minor] / test_tier_boundaries[1001-medium] …等 14 个
+[PASS] [AC2] 嵌套只改一字段  7 passed  用例: test_flatten_paths / test_only_one_nested_field_changed / test_only_one_array_element_changed / test_no_cross_field_matching / test_added_and_removed_fields_counted / test_ai_chars_is_sum_of_leaf_lengths / test_nested_identical_returns_zero
+[PASS] [AC3] 20 条手算表一致  9 passed  用例: test_handcalc_file_is_the_20_drafts / test_overall_counts_match_handcalc / test_each_group_matches_handcalc[feature-by_feature] / test_each_group_matches_handcalc[model-by_model] / test_each_group_matches_handcalc[schema_version-by_schema_version] / test_overall_adoption_equals_handcalc / test_l0_adoption_is_separate_from_overall / test_tiers_and_percentiles_match_handcalc …等 9 个
+[PASS] [范围] 日汇总口径定向用例  6 passed  用例: test_p90_is_not_p95_needle / test_percentile_rank_uses_ceil_not_floor / test_non_effective_with_ratio_not_counted_in_tiers / test_rebuild_is_idempotent / test_withdrawn_counted_in_denominator_not_effective / test_l0_adoption_uses_l0_total_not_overall
+[PASS] [AC4] group_by 三取值 + CSV  11 passed  用例: test_group_by_three_values / test_group_by_invalid_is_422 / test_csv_columns_match_json_fields / test_csv_values_equal_json_values / test_csv_has_header_and_ends_with_newline / test_date_range_filter / test_feature_code_filter / test_invalid_date_and_range …等 11 个
+[PASS] [范围] 分项之和 == 全量  14 + 7 + 9 + 6 + 11 = 47 / 全量 47
+[PASS] [范围] 口径常量  BP_MAX=10000 small=1000 medium=3000
+[PASS] [范围] 打包幂等（连打两次同 sha256）  两次一致
 
 SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
+
+SKIP SHA256SUMS  (校验和清单，纯十六进制哈希，随机命中手机号/卡号正则属假阳性)
+SKIP pii_scan.py  (扫描器自身)
+SKIP selftest_pii.py  (检测器自测脚本，其违规样例正是为了验证检测能力)
+PII SCAN  scanned=39  hits=0
