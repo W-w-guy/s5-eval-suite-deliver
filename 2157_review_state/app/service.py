@@ -28,6 +28,16 @@ from .errors import (COMMENT_REQUIRED, DRAFT_NOT_FOUND, INVALID_TRANSITION,
                      NOT_DRAFTER, SELF_APPROVAL_FORBIDDEN, VERSION_CONFLICT,
                      ReviewError)
 from .iam_stub import ROLE_SUPERVISOR
+
+# 仅测试用：在乐观锁 CAS 之前调用一次。
+# 为什么需要它：AC4 要求「并发 approve 只有一个成功」，而 CAS 的判别力只存在于
+# 「读到 lock_version 之后、写入之前被别人改了」这个窗口。仅用 Barrier 同时发车
+# 并不能保证两个线程都读到旧版本 —— 若线程 B 在 A 写完才读，它会先被
+# expect_version 前置检查拦住，于是 CAS 这条防线根本没被触发，
+# 「把 CAS 去掉」的变异也就抓不到（2026-12-06 Ubuntu 实测：M7 偶发 MISSED）。
+# 用这个钩子把「都读到旧版本」做成确定性的前置条件，M7 才稳定可判别。
+# 默认 None，生产路径完全不受影响（有断言锁住这一点）。
+_BEFORE_CAS_HOOK = None
 from .models import ReviewAction, ReviewDraft, new_uuid, utcnow
 from .registry import min_level, resolve_level
 from .states import (COMMENT_REQUIRED as COMMENT_REQUIRED_SET, PENDING_STATES,
@@ -158,6 +168,8 @@ class ReviewStateMachine:
                                   action=action)
 
             # 6) 乐观锁 CAS：状态与 lock_version 一起前进，影响 0 行即冲突
+            if _BEFORE_CAS_HOOK is not None:   # 仅测试注入，见文件头注释
+                _BEFORE_CAS_HOOK()
             new_lv = lv + 1
             # pending_since 只在「真的迁移进入某个 pending 状态」时重置。
             # 不能只看 to_state in PENDING_STATES：edit 的 from/to 都是 pending_review，

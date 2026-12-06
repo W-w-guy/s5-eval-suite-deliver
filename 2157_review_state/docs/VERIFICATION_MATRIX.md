@@ -51,7 +51,7 @@
 ## 5. 一键复跑
 
 ```bash
-python -m pytest -v              # 341 passed
+python -m pytest -v              # 342 passed
 python verify.py --require-all   # 15 项：AC 分项 + 覆盖报告 + 变异 + 注入 + PII + 打包幂等
 python tools/make_coverage.py    # 覆盖报告 RESULT units=216 legal=15 illegal=201 fail=0
 python tools/inject.py           # 抓到 8/8

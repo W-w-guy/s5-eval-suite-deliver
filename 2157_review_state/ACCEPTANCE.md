@@ -23,7 +23,7 @@ AC3 原文：L0 草稿尝试 confirm 或 approve 均失败（单元测试）
 AC4 原文：两个主管并发 approve 同一草稿只有 1 次成功、另 1 次返回版本冲突（并发测试）
 判定方式：真起两个线程同时 approve（不是模拟串行），断言结果排序后为 ["err","ok"]——恰好一次成功一次失败。失败侧的码必须是 VERSION_CONFLICT（不是 INVALID_TRANSITION，后者语义是「这个动作不允许」，与工单要求的「版本冲突」不符）。再断言最终 state=effective、lock_version 只推进 1、动作记录恰好 1 条 expire 之外的单条 approve。为区分两种码，实现里带 expect_version 时优先报版本冲突，不带时仍按 AC1 报 INVALID_TRANSITION，两条路径都有用例。
 复核命令：python -m pytest tests/test_ac4_concurrency.py -v
-实际输出原文：[PASS] [AC4] 并发审批只有一个成功  3 passed
+实际输出原文：[PASS] [AC4] 并发审批只有一个成功  4 passed
 
 AC5 原文：超过 7 天的 pending 草稿在过期任务后为 expired 并有一条 expire 动作记录
 判定方式：边界口径写死并逐档测：(0天/6天/恰好7天 → 不过期)、(7天1小时/37天 → 过期)，用 pending_since 判而非 updated_at——若按 updated_at 判，一个反复编辑的草稿永远不会过期，这条专门有用例。除状态外还断言动作记录的四个审计字段：action=expire、from_state/to_state 正确、actor_id=system:expire-job、comment 写明阈值天数、lock_before 等于过期前版本且 lock_after = lock_before + 1。最后那三个字段是本轮补的：原来只断言 action/from/to，于是「comment 留空」与「lock_before 写错」两种缺陷都能全绿——对买家来说前者让超期原因不可读，后者让版本链断掉。
@@ -47,7 +47,7 @@ AC5 原文：超过 7 天的 pending 草稿在过期任务后为 expired 并有�
 python verify.py --require-all 一键复跑（AC 分项 + 覆盖报告 + 变异 + 注入 + PII + 打包幂等）：
 SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
 
-分项与全量对齐：223 + 8 + 77 + 3 + 12 + 18 = 341 / 全量 341（分项之和不等于全量即判红，防漏跑文件；本轮新增的覆盖报告测试一开始漏在分项之外，正是这条断言抓出来的）。
+分项与全量对齐：223 + 8 + 77 + 4 + 12 + 18 = 342 / 全量 342（分项之和不等于全量即判红，防漏跑文件；本轮新增的覆盖报告测试一开始漏在分项之外，正是这条断言抓出来的）。
 
 变异测试：MUTATION SUMMARY CAUGHT 18 / MISSED 0 / INVALID 0。
 注入测试：抓到 8/8，未抓 0，失效 0。

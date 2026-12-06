@@ -32,7 +32,7 @@ EXCLUDE_FILES = {"SHA256SUMS", ".verify.lock", "_mut.log", "_smoke.py"}
 # 下划线开头是临时脚本/日志，不是交付物。
 # ★ 但 __init__.py 以下划线开头却是必需文件，必须例外（这个坑踩过两次）。
 EXCLUDE_PREFIX = ("_",)
-KEEP_ALWAYS = {"__init__.py"}
+KEEP_ALWAYS = {"__init__.py", "__main__.py"}   # 本包暂无 __main__.py，加它是防复用后踩坑
 EXCLUDE_SUFFIX = (".pyc", ".db", ".sqlite", ".sqlite3", ".zip", ".log")
 
 FIXED_MTIME = (2026, 3, 2, 0, 0, 0)
