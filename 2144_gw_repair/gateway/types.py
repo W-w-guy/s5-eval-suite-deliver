@@ -67,5 +67,14 @@ class GwError(Exception):
 
     def to_response(self) -> dict:
         """转成 HTTP 响应体。工单要求 422 且 status=schema_invalid。"""
+        # ★ 2026-12-06 注入 I06 抓到的真缺陷：原先写 `"errors": self.detail or []`，
+        # 而 detail 是个 dict —— 于是响应体的 errors 拿到的是整个 detail 字典，
+        # `assert body["errors"]` 恒为真（非空 dict 恒 truthy），
+        # 把「错误列表为空」这种情况整个遮掉了。工单要求的是【附错误列表】。
+        errs = []
+        if isinstance(self.detail, dict):
+            errs = self.detail.get("errors") or []
+        elif isinstance(self.detail, list):
+            errs = self.detail
         return {"status": "schema_invalid", "code": self.code,
-                "message": self.message, "errors": self.detail or []}
+                "message": self.message, "errors": errs}

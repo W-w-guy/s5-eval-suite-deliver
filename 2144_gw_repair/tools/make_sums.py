@@ -9,7 +9,12 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "reports", "verify_logs"}
 SKIP_EXT = {".pyc", ".db", ".zip", ".xlsx", ".png", ".log"}
 SKIP_PREFIX = ("_mut", "_probe", "_tmp", "_verify", "_pull", "_bak")
-SKIP_REL = {"SHA256SUMS", "docs/repair_report.md", "docs/repair_results.csv"}
+# ★ 2026-12-06 审核器 B02 抓到的真缺陷：原先这里排除了 repair_report.md 与
+# repair_results.csv，而 make_zip 会把它们打进包 —— 于是 zip 29 条、SUMS 26 条，
+# 「zip 与 SUMS 互为子集」不成立。这两份是工单【交付物】点名的东西，
+# 又由 tools/eval_repair.py 一次性写成（内容只依赖 30 条样例，不含时间戳），
+# 重跑幂等，所以应该被校验和覆盖，而不是排除。
+SKIP_REL = {"SHA256SUMS", "SHA256SUMS.txt"}
 
 
 def walk():

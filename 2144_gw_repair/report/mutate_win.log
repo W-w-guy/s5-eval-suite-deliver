@@ -1,0 +1,28 @@
+# tools/mutate.py @ win  (rc=0)
+[CAUGHT] M01_首次不合格也直接返回  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_missing_field_repaired_with_exactly
+[CAUGHT] M02_同模型修复轮不重调  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_missing_field_repaired_with_exactly
+[CAUGHT] M03_第二次修复用备用模型  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_missing_field_repaired_with_exactly
+[CAUGHT] M04_备用模型也用修复消息  -> 测试正确地变红了：FAILED tests/test_ac2_422_fallback.py::test_fallback_uses_different_model_an
+[CAUGHT] M05_关掉降级仍然调备用模型  -> 测试正确地变红了：FAILED tests/test_ac2_422_fallback.py::test_no_fallback_when_feature_disallo
+[CAUGHT] M06_额外调用次数上限放大到3  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_attempt_limits_are_consistent - ass
+[CAUGHT] M07_不合格也当成功返回  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_missing_field_repaired_with_exactly
+[CAUGHT] M08_失败时也不抛异常  -> 测试正确地变红了：FAILED tests/test_ac2_422_fallback.py::test_two_failed_repairs_raise_422_sch
+[CAUGHT] M09_422改成400  -> 测试正确地变红了：FAILED tests/test_ac2_422_fallback.py::test_two_failed_repairs_raise_422_sch
+[CAUGHT] M10_失败日志记成valid  -> 测试正确地变红了：FAILED tests/test_ac2_422_fallback.py::test_call_log_recorded_on_failure - A
+[CAUGHT] M11_用量不累加  -> 测试正确地变红了：FAILED tests/test_ac3_usage.py::test_usage_accumulates_over_two_calls - Asse
+[CAUGHT] M12_估算标记不传播  -> 测试正确地变红了：FAILED tests/test_ac3_usage.py::test_estimated_flag_propagates - assert Fals
+[CAUGHT] M13_修复消息不附不合格输出  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_repair_message_contains_required_pa
+[CAUGHT] M14_错误条数不截断  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_repair_prompt_shows_at_most_five_er
+[CAUGHT] M15_删掉固定指令  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_repair_instruction_present_verbatim
+[CAUGHT] M16_修复消息污染原消息  -> 测试正确地变红了：FAILED tests/test_ac1_first_fix.py::test_repair_prompt_is_deterministic - As
+[CAUGHT] M17_校验恒通过  -> 测试正确地变红了：FAILED tests/test_ac0_schema_dual.py::test_two_tracks_agree_on_all_30_sample
+[CAUGHT] M18_数组输入时不报类型错  -> 测试正确地变红了：FAILED tests/test_ac0_schema_dual.py::test_non_object_input_reports_type_err
+[CAUGHT] M19_错误文案漏掉字段名  -> 测试正确地变红了：FAILED tests/test_ac0_schema_dual.py::test_first_five_errors_are_determinist
+[CAUGHT] M20_提示词版本号改错  -> 测试正确地变红了：FAILED tests/test_ac5_deliverables.py::test_prompt_has_version_string - Asse
+
+================================================================
+变异测试说明：上面每一条 CAUGHT 都是「故意改坏后测试变红」，
+这是它应该有的样子。要看的是 MISSED —— 改坏了还全绿才是漏抓。
+================================================================
+MUTATION SUMMARY  CAUGHT 20 / MISSED 0 / INVALID 0 / WEAK 0
+交付树未改动 PASS

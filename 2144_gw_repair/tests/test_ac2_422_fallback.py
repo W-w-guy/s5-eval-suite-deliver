@@ -36,7 +36,13 @@ def test_two_failed_repairs_raise_422_schema_invalid(base_messages):
     assert e.http_status == 422, "HTTP 状态应为 422，实际 %r" % (e.http_status,)
     body = e.to_response()
     assert body["status"] == "schema_invalid", body
+    # ★ 必须断言「类型是 list」而不只是「非空」：detail 若是 dict，
+    # 旧断言在错误列表为空时也会通过（dict 恒 truthy）。这是 I06 注入抓出来的。
+    assert isinstance(body["errors"], list), (
+        "响应体 errors 必须是列表，实际 %r" % type(body["errors"]))
     assert body["errors"], "响应体里必须附错误列表"
+    assert any("缺少必填字段" in x for x in body["errors"]), (
+        "错误列表要能看出缺哪个字段：%r" % body["errors"][:3])
 
 
 def test_call_log_recorded_on_failure(base_messages):

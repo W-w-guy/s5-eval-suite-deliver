@@ -1,0 +1,42 @@
+# verify.py @ win  (rc=0)
+----- AC 实测明细（tools/ac_probe.py）-----
+[AC1] 首次缺字段->修复合格: len(prov.calls)=2 models=['m-primary', 'm-primary'] repaired_at_step=1 validate_ok=True
+[AC1] 首次即合格（反向对照）: len(prov.calls)=1 repaired_at_step=None
+[AC1] 修复消息: 含不合格输出原文=True 含固定指令=True 出现错误条数=5
+[AC2] 两步全失败: http_status=422 code=SCHEMA_VALIDATION_FAILED status=schema_invalid errors_is_list=True errors_len=6
+[AC2] 首条错误原文="$: 缺少必填字段 'category'"
+[AC2] 日志: attempts=3 len(errors)=3 result_in_detail=False
+[AC3] 2 次调用: prompt=200 completion=40 total=240
+[AC3] 3 次全失败（失败路径也计入）: prompt=300 completion=60 total=360
+[AC3] 首次合格（反向对照）: prompt=100 total=120
+[AC4] 一次修复成功: 20 / 30 = 66.7%
+[AC4] 分桶: A=8/8 B=8/8 C=4/4 D=0/10
+[AC4] 失败样例 10 条: ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']
+[AC4] 全部列在报告清单里=True
+[AC4] 期望/实测不一致 0 条
+[AC4] 报告里印的数字: **一次修复成功** | **20 / 30 = 66.7%**
+[AC4] 报告 sha256=6e4269eb87a0
+----- AC 实测明细结束 -----
+[PASS] [范围] AC 明细探针可运行  打印 16 行 [ACx]
+[PASS] [范围] PII 检测器自测  命中 5/5 误报 0
+[PASS] [范围] 包内无真实个人信息/企业名  scanned=30 hits=0
+[PASS] [AC4] 样例可重新生成（30 条）  期望一次修复可修好：20/30 = 66.7%
+[PASS] [AC4] 一次修复成功率（非 0 非 100%）  20/30 = 66.7%
+[PASS] [AC4] 手写期望与实测一致（不一致必须显式列出）  不一致 0 条
+[PASS] [范围] 变异自测  CAUGHT 20 / MISSED 0 / INVALID 0 / WEAK 0
+[PASS] [范围] 全量测试  51 passed
+[PASS] [范围] 无跳过用例  SKIPPED=0
+[PASS] [范围] schema 双轨一致  8 passed
+[PASS] [AC1] 首次修复调用次数为2  9 passed
+[PASS] [AC2] 两步失败返回422  9 passed
+[PASS] [AC3] 修复用量计入  7 passed
+[PASS] [AC4] 评测报告  8 passed
+[PASS] [范围] 交付物完整性  10 passed
+[PASS] [范围] 分项之和 == 全量  8 + 9 + 9 + 7 + 8 + 10 = 51 / 全量 51
+[PASS] [AC4] 报告可由数据重新生成  rc=0
+[PASS] [AC4] 报告生成幂等（重跑逐字节相同）  6e4269eb87a0
+[PASS] [范围] 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 19/19 PASS | SKIP 0（未真跑，不计入通过）
+
+PII SCAN scanned=31 hits=0
