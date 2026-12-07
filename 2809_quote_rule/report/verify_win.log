@@ -44,8 +44,8 @@
 [PASS] V42 内嵌中文字体与许可文件随包交付（OFL 可再分发） data/fonts/NotoSansSC-Subset.ttf 54788 字节 + OFL.txt 4388 字节
 [PASS] V43 用例文件 tests/test_examples.py 存在且含 pytest 用例 tests/test_examples.py 946 字节（下限 200）
 [PASS] V44 README 存在且写了运行与测试方法 README.md 6451 字节（下限 1500）
-[PASS] V45 ACCEPTANCE 存在（逐条 AC 四元组） ACCEPTANCE.md 8288 字节（下限 800）
+[PASS] V45 ACCEPTANCE 存在（逐条 AC 四元组） ACCEPTANCE.md 9168 字节（下限 800）
 [PASS] V46 DATA_PROVENANCE 存在（数据来源可复核） DATA_PROVENANCE.md 1465 字节（下限 300）
-[PASS] V47 运行报告存在且非空（工单点名的『运行报告』） report/verify_win.log 7127 字节（下限 500）
+[PASS] V47 运行报告存在且非空（工单点名的『运行报告』） report/verify_win.log 6976 字节（下限 500）
 
 SUMMARY 49/49 PASS
