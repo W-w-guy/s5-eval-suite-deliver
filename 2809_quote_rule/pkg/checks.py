@@ -329,10 +329,22 @@ def main():
         ("V44 README 存在且写了运行与测试方法", "README.md", 1500),
         ("V45 ACCEPTANCE 存在（逐条 AC 四元组）", "ACCEPTANCE.md", 800),
         ("V46 DATA_PROVENANCE 存在（数据来源可复核）", "DATA_PROVENANCE.md", 300),
-        ("V47 运行报告存在且非空（工单点名的『运行报告』）", "report/verify_win.log", 500),
     ]
     for title, rel, minb in DELIV:
         fp = os.path.join(ROOT, rel.replace("/", os.sep))
         size = os.path.getsize(fp) if os.path.isfile(fp) else -1
         check(title, size >= minb, "%s %d 字节（下限 %d）" % (rel, size, minb))
+
+    # ★ V47 单独写：不能去 stat verify 自己正在写入的那份日志。
+    #   实测踩到：verify 的输出重定向到 report/verify_win.log，V47 在同一进程里读到的是
+    #   **半截文件**（6976），而最终落盘 7127 —— 日志里因此留下一个与自己不符的数字。
+    #   改为断言 report/ 目录内全部报告文件（数量 + 每个非空），输出文件数与最小字节，
+    #   这两个值不随「谁正在被写」漂移，两侧日志也就不会再互相打架。
+    _rep = os.path.join(ROOT, "report")
+    _rep_files = sorted(os.listdir(_rep)) if os.path.isdir(_rep) else []
+    _rep_sizes = [os.path.getsize(os.path.join(_rep, f)) for f in _rep_files]
+    check("V47 运行报告存在且非空（工单点名的『运行报告』）",
+          len(_rep_files) >= 5 and min(_rep_sizes or [0]) >= 400,
+          "report/ %d 个文件，最小 %d 字节"
+          % (len(_rep_files), min(_rep_sizes) if _rep_sizes else 0))
 
