@@ -1,3 +1,4 @@
+# tools/mutate.py @ win  (rc=0)
 [OK] 原件必须全绿 rc=0
 [ OK ] M1 四舍五入改成向下取整 -> 被抓到 ['SUMMARY 34/42 PASS  |  SKIP 2（未真跑，不计入通过）']
 [ OK ] M2 尾差不落最后一期 -> 被抓到 ['SUMMARY 40/42 PASS  |  SKIP 2（未真跑，不计入通过）']
