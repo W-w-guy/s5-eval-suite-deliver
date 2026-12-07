@@ -46,6 +46,6 @@
 [PASS] V44 README 存在且写了运行与测试方法 README.md 6451 字节（下限 1500）
 [PASS] V45 ACCEPTANCE 存在（逐条 AC 四元组） ACCEPTANCE.md 9168 字节（下限 800）
 [PASS] V46 DATA_PROVENANCE 存在（数据来源可复核） DATA_PROVENANCE.md 1465 字节（下限 300）
-[PASS] V47 运行报告存在且非空（工单点名的『运行报告』） report/ 7 个文件，最小 1095 字节，含 ['verify_win.log', 'verify_ubuntu.log']
+[PASS] V47 运行报告存在且非空（工单点名的『运行报告』） report/ 7 个文件，含 ['verify_win.log', 'verify_ubuntu.log']
 
 SUMMARY 49/49 PASS

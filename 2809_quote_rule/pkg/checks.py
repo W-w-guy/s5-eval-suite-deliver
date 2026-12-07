@@ -349,7 +349,8 @@ def main():
     check("V47 运行报告存在且非空（工单点名的『运行报告』）",
           len(_rep_files) >= 5 and min(_rep_sizes or [0]) >= 400
           and all(n in _rep_files for n in _need),
-          "report/ %d 个文件，最小 %d 字节，含 %s"
-          % (len(_rep_files), min(_rep_sizes) if _rep_sizes else 0,
-             [n for n in _need if n in _rep_files]))
+          # 只报文件数与点名，不报字节数：日志每次重跑都会变，把会变的数印在日志里
+          # 就制造了「日志说的和包里的不符」这类自相矛盾（本轮为此返工两次）。
+          "report/ %d 个文件，含 %s"
+          % (len(_rep_files), [n for n in _need if n in _rep_files]))
 
