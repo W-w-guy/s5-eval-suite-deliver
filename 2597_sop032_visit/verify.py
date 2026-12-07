@@ -78,12 +78,20 @@ def main():
         size = os.path.getsize(path) if exists else 0
         rec(exists and size > 0, "交付物存在且非空：%s" % name,
             "%s（%d 字节）" % (os.path.relpath(path, HERE), size))
-    # 六个点位必须逐一点名（工单第③步原文要求「六个点位逐一讲解」）
-    sp = open(SPEC, encoding="utf-8").read() if os.path.exists(SPEC) else ""
+    # 六个点位必须逐一点名，**并且逐个落在 checklist 的独立条目上**。
+    # ★ 只搜整份模板文本是不够的：guidance 里本来就写着六个点位名，
+    #   把 checklist 合并成一条后照样「6/6 齐备」——这条第一版就是这么假绿的
+    #   （客户退回的原始缺陷形态恰好能过）。所以必须只看 checklist 数组。
+    tpl_obj = json.load(open(SPEC, encoding="utf-8")) if os.path.exists(SPEC) else {}
+    step3 = next((x for x in tpl_obj.get("steps", []) if x.get("id") == 3), {})
+    ck3 = step3.get("checklist") or []
     points = ["前台与品牌墙", "开放工位区", "独立办公室", "会议室", "路演厅", "休闲区"]
-    missing_pts = [p for p in points if p not in sp]
-    rec(not missing_pts, "第③步六个点位全部写进模板",
-        "6/6 齐备" if not missing_pts else "缺 %s" % missing_pts)
+    per_point = {p: sum(1 for it in ck3 if p in it) for p in points}
+    bad_pt = [p for p, n in per_point.items() if n != 1]
+    rec(len(ck3) == 6 and not bad_pt,
+        "第③步 checklist 恰 6 条、六个点位各占一条",
+        "6 条 / 点位 %s" % ("各 1 条" if not bad_pt else "异常 %s" % bad_pt)
+        if len(ck3) == 6 else "实得 %d 条：%s" % (len(ck3), ck3))
 
     # 1) sop-lint（对工单路径的正本）
     rc, out = run([PY, "-m", "sop.lint", "sop/templates/visit.json"])

@@ -18,7 +18,10 @@ NAME = "s3_sop_032_visit.zip"
 SPEC = os.path.join(HERE, "sop", "templates", "visit.json")
 ALT = os.path.join(HERE, "templates", "visit.json")
 
-SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "report"}
+# ★ report/ 只从**校验和**里排除，不从 zip 里排除：它是双平台实跑日志，
+#   买家要能打开看（B08 要两侧日志）；但每次跑测试内容都变，进 SUMS 会让
+#   买家跑一遍就 mismatch。#2654 已按这个口径落地，此处对齐。
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist"}
 SKIP_FILES = set()          # 见文件头：清单必须进包
 SKIP_EXT = {".pyc", ".db", ".zip", ".bak"}
 TMP_PREFIX = ("_",)
@@ -36,6 +39,16 @@ def gate():
             print("[闸门] 顶层副本与工单路径正本不一致（两份漂移）")
             return False
     print("[闸门] 工单路径存在且与副本一致  PASS")
+    # 交付证据类文件必须在包内：ACCEPTANCE（逐条 AC 四元组）、双平台日志。
+    # 少任何一件都不许打包——这几件正是买家验收与复核时要看的东西。
+    need = [("ACCEPTANCE.md", os.path.join(HERE, "ACCEPTANCE.md")),
+            ("report/verify_win.log", os.path.join(HERE, "report", "verify_win.log")),
+            ("report/verify_ubuntu.log", os.path.join(HERE, "report", "verify_ubuntu.log"))]
+    miss = [n for n, fp in need if not os.path.exists(fp) or os.path.getsize(fp) == 0]
+    if miss:
+        print("[闸门] 交付证据缺失或为空：%s" % miss)
+        return False
+    print("[闸门] ACCEPTANCE 与双平台日志齐备  PASS")
     return True
 
 

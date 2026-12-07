@@ -4,6 +4,7 @@
 每条用例对应工单 AC 原文；每条都配反例，证明判据有判别力（不是恒真）。
 运行：python tests/test_visit_ac.py
 """
+import copy
 import json
 import os
 import sys
@@ -176,9 +177,76 @@ def test_ac4_non_investment_purpose_skips():
           [inst3.step(n)["state"] for n in (2, 3, 4, 5)])
 
 
+# ---------- 范围：第③步「六个点位逐一」必须落成六条检查项 ----------
+POINTS6 = ["前台与品牌墙", "开放工位区", "独立办公室", "会议室", "路演厅", "休闲区"]
+
+
+def step3_violations(tpl):
+    """第③步检查项的三条判据（供用例与变异测试共用，避免两处各写一份）。
+
+    返回 dict：ck=检查项列表 / count_bad=条数不为 6 / missing=未一一对应的点位 /
+               dup=一条里塞了多个点位的下标说明。
+    """
+    step3 = [s for s in tpl["steps"] if s["id"] == 3][0]
+    ck = step3.get("checklist") or []
+    hit = {p: [i for i, x in enumerate(ck) if p in x] for p in POINTS6}
+    return {
+        "ck": ck,
+        "count_bad": len(ck) != 6,
+        "missing": [p for p, v in hit.items() if len(v) != 1],
+        "dup": ["第%d条含多个点位" % (i + 1) for i, x in enumerate(ck)
+                if sum(1 for p in POINTS6 if p in x) > 1],
+    }
+
+
+def test_scope_step3_checklist():
+    """工单原文：第③步「检查项：前台与品牌墙、开放工位区、独立办公室、
+    会议室、路演厅、休闲区六个点位逐一讲解」。
+
+    「逐一」落在数据上就是六条检查项——执行页要能逐点勾选、记下实际讲了哪几处。
+    合并成一条「六个点位已逐一讲解」只能勾一个总框，记不下讲了哪几个，
+    与第①步把「核验预约、发放访客码」拆成两条的写法也不一致（客户退回原文）。
+    """
+    tpl = load()
+    v = step3_violations(tpl)
+    ck = v["ck"]
+    # ① 条数恰为 6（不是 ≥6，也不是 1）
+    check("范围a 第③步检查项恰 6 条（实测 %d 条）" % len(ck), not v["count_bad"], ck)
+    # ② 六条与原文点名的六个点位一一对应、且逐字包含点位全名。
+    #    只断言「有 6 条」抓不到「换成了别的 6 条」，必须逐个点位点名比对。
+    check("范围b 六个点位各命中且仅命中一条检查项（%s）" % POINTS6,
+          not v["missing"], v["missing"])
+    # ③ 每条检查项只对应一个点位（防止「已讲解：A、B、C…」这种变相合并）
+    check("范围c 没有一条检查项塞进多个点位（合并即失败）", not v["dup"],
+          v["dup"])
+    # ④ 反向对照：把六条合并回一条时，上面三条必须同时变红。
+    #    这条是「判据有判别力」的自证——否则断言可能只是碰巧成立。
+    #    判据逻辑抽成 step3_violations()，变异测试直接复用它（tests/mutate.py C1），
+    #    这样「断言能抓住合并」这件事本身也被反向验证过。
+    merged = copy.deepcopy(tpl)
+    [s for s in merged["steps"] if s["id"] == 3][0]["checklist"] = ["六个点位已逐一讲解"]
+    mv = step3_violations(merged)
+    check("范围d 反向对照：合并成一条时 ①②③ 全部不成立",
+          mv["count_bad"] and mv["missing"] and mv["ck"] != ck,
+          "合并后 %d 条 / 缺点位 %s" % (len(mv["ck"]), mv["missing"]))
+    # ⑤ 说明文档必须与模板同步（客户退回原文要求「同步 docs/steps-visit.md」）。
+    #    ★ 必须只看**「检查项：」那一行**，不能搜整节：指引里本来就写着六个点位名，
+    #      搜整节会让「检查项被删光」照样通过——注入 I10 第一版就是这样 MISSED 的。
+    md = open(os.path.join(ROOT, "docs", "steps-visit.md"), encoding="utf-8").read()
+    seg = md.split("### 步骤 3")[1].split("### 步骤 4")[0] if "### 步骤 3" in md else ""
+    lines = [x.strip() for x in seg.splitlines() if x.strip().startswith("- 检查项：")]
+    ck_line = lines[0][len("- 检查项："):] if lines else ""
+    md_items = [x.strip() for x in ck_line.split("、") if x.strip()]
+    md_missing = [p for p in POINTS6 if not any(p in it for it in md_items)]
+    check("范围e 步骤说明文档第③节「检查项」一行同样列出 6 条、六个点位各占一条",
+          len(md_items) == 6 and not md_missing,
+          "文档检查项 %d 条 / 缺点位 %s" % (len(md_items), md_missing or "无"))
+
+
 def main():
     for fn in (test_ac1_lint_and_publish, test_ac2_trigger_and_first_step,
-               test_ac3_not_arrived_cancels, test_ac4_non_investment_purpose_skips):
+               test_ac3_not_arrived_cancels, test_ac4_non_investment_purpose_skips,
+               test_scope_step3_checklist):
         try:
             fn()
         except Exception as e:

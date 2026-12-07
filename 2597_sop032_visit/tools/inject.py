@@ -36,7 +36,11 @@ def sha(p):
 
 
 def copy_tree(dst):
-    for item in ("sop", "templates", "tests", "tools", "docs", "verify.py"):
+    # ★ 必须带上 ACCEPTANCE.md 与 report/：打包闸门现在会断言这两件在包内
+    #   （ACCEPTANCE 四元组 + 双平台日志），副本里缺了它们 make_zip 会失败，
+    #   于是「原件必须全绿」这一步先红，整轮注入结果无法归因。
+    for item in ("sop", "templates", "tests", "tools", "docs", "report",
+                 "verify.py", "ACCEPTANCE.md", "README.md", "DATA_PROVENANCE.md"):
         s = os.path.join(HERE, item)
         if os.path.isdir(s):
             shutil.copytree(s, os.path.join(dst, item),
@@ -127,6 +131,50 @@ def inj_07(d):
     return True
 
 
+def inj_08(d):
+    """把第③步六条检查项合并回一条 -> 客户退回意见点名的缺陷必须被拦住。
+
+    这是本次返工的原始缺陷形态：合并成「六个点位已逐一讲解」，
+    执行页只能勾一个总框，记不下实际讲了哪几处。客户据此退回。
+    """
+    p = os.path.join(d, SPEC_REL)
+    t = json.load(open(p, encoding="utf-8"))
+    for s in t["steps"]:
+        if s["id"] == 3:
+            s["checklist"] = ["六个点位已逐一讲解"]
+    json.dump(t, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    p2 = os.path.join(d, ALT_REL)
+    json.dump(t, open(p2, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return True
+
+
+def inj_09(d):
+    """第③步只保留五条（漏掉「休闲区」）-> 点位逐一判据必须变红。
+
+    与 I08 的区别：I08 是「合并」，本条是「漏项」。条数看起来接近 6 也不许放过。
+    """
+    p = os.path.join(d, SPEC_REL)
+    t = json.load(open(p, encoding="utf-8"))
+    for s in t["steps"]:
+        if s["id"] == 3:
+            s["checklist"] = [x for x in s["checklist"] if "休闲区" not in x]
+    json.dump(t, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    p2 = os.path.join(d, ALT_REL)
+    json.dump(t, open(p2, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return True
+
+
+def inj_10(d):
+    """步骤文档的第③节把六点位删掉 -> 「文档与模板同步」判据必须变红"""
+    p = os.path.join(d, STEPS_REL)
+    t = open(p, encoding="utf-8").read()
+    old = "、已讲解：开放工位区、已讲解：独立办公室、已讲解：会议室、已讲解：路演厅、已讲解：休闲区"
+    if old not in t:
+        return False
+    open(p, "w", encoding="utf-8", newline="\n").write(t.replace(old, "", 1))
+    return True
+
+
 INJECTIONS = [
     ("I01", "模板触发事件改错", inj_01),
     ("I02", "正本与副本不一致", inj_02),
@@ -135,6 +183,9 @@ INJECTIONS = [
     ("I05", "第①步 role 改掉（AC2 依赖）", inj_05),
     ("I06", "正文写入真实格式手机号（E030）", inj_06),
     ("I07", "步骤文档缺失", inj_07),
+    ("I08", "第③步六条检查项合并回一条（客户退回的原始缺陷）", inj_08),
+    ("I09", "第③步漏掉「休闲区」一条", inj_09),
+    ("I10", "步骤文档第③节删掉六点位", inj_10),
 ]
 
 

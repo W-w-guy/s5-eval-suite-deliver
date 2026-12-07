@@ -158,6 +158,39 @@ def engine_mutations():
         miss("B5 通知对象改掉后仍通知招商顾问 → 通知方没从配置读")
 
 
+def scope_mutations():
+    """C. 范围类变异：客户退回意见点名的「六点位逐一」被合并时，判据必须抓住。
+
+    为什么放这里而不是只写在用例里：用例只证明「当前配置合规」，
+    不证明「配置改成合并时会被抓」。判据逻辑直接复用 tests/test_visit_ac.py
+    的 step3_violations()，两处共用一个实现，避免各写一份后漂移。
+    """
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location(
+        "t_visit", os.path.join(ROOT, "tests", "test_visit_ac.py"))
+    _m = _iu.module_from_spec(_sp)
+    _sp.loader.exec_module(_m)
+    print("\nC. 范围类变异（第③步六点位逐一）")
+
+    t = copy.deepcopy(BASE)
+    [x for x in t["steps"] if x["id"] == 3][0]["checklist"] = ["六个点位已逐一讲解"]
+    v = _m.step3_violations(t)
+    if v["count_bad"] and v["missing"]:
+        ok("C1 合并成一条检查项后 条数/点位 两条判据同时报错（说明「逐一」真的落在数据上）")
+    else:
+        miss("C1 合并成一条后判据仍通过 → 「六点位逐一」没有被真正校验")
+
+    t = copy.deepcopy(BASE)
+    [x for x in t["steps"] if x["id"] == 3][0]["checklist"] = [
+        "已讲解：前台与品牌墙", "已讲解：开放工位区", "已讲解：独立办公室",
+        "已讲解：会议室", "已讲解：路演厅", "已讲解：前台接待台"]
+    v = _m.step3_violations(t)
+    if v["missing"]:
+        ok("C2 把第六个点位换成别的地点后 点位判据报错（说明逐字比对点位名，不是只数条数）")
+    else:
+        miss("C2 换掉点位名后仍然通过 → 判据只数条数、不比对点位")
+
+
 def main():
     print("=" * 66)
     print("A. 静态校验变异（visit 模板 × 结构性缺陷，期望 lint 报对应 ERROR）")
@@ -196,6 +229,7 @@ def main():
                                    "邮箱 zhang" + "san@" + "realcorp.cn"), "E030")
 
     engine_mutations()
+    scope_mutations()
 
     print("\n" + "=" * 66)
     print("变异测试汇总：检出 %d / 漏检 %d" % (PASS, FAIL))
