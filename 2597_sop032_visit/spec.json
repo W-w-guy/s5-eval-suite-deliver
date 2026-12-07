@@ -1,0 +1,9 @@
+{
+ "pid": 2597,
+ "code": "S3-SOP-032",
+ "template": "sop/templates/visit.json",
+ "sums_skip_prefix": [
+  "report/"
+ ],
+ "note": "sums_skip_prefix：只进 zip、不进 SHA256SUMS 的路径前缀。report/ 是双平台实跑日志，买家要能打开（B08 要两侧日志），但每跑一次内容就变，进了校验和买家跑一遍就 mismatch。make_zip.py 与 make_sums.py 都从这里读，不许各写一份。"
+}

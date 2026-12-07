@@ -63,7 +63,7 @@ templates/visit.json          ← 逐字节副本（便于对照，打包闸门�
 | 验收用例 | 30 项：PASS 30 / FAIL 0（4 条 AC 的用例；另有范围类用例 5 项，见下） |
 | 变异测试 | 检出 24 / 漏检 0 |
 | 缺陷注入 | 10 处，每处都必须让 verify 变红（见 report/inject_win.log） |
-| PII 扫描 | scanned=23 hits=0 |
+| PII 扫描 | scanned=24 hits=0 |
 | 打包幂等 | 连打两次 zip sha256 相同 |
 
 ## 7. 数据与保密

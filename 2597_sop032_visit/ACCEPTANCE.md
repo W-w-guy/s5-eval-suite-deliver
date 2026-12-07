@@ -61,7 +61,7 @@
 [PASS] [范围] 交付物存在且非空：集成测试  tests\test_visit_ac.py（14276 字节）
 [PASS] [范围] 第③步 checklist 恰 6 条、六个点位各占一条  6 条 / 点位 各 1 条
 [PASS] [范围] sop-lint 对正本 0 error / 0 warn  0 error / 0 warn
-[PASS] [范围] 包内无真实个人信息/客户名称  scanned=23 hits=0
+[PASS] [范围] 包内无真实个人信息/客户名称  scanned=24 hits=0
 [PASS] [范围] 变异自测（校验器与引擎无盲区）  检出 24 / 漏检 0
 [PASS] [范围] 全量验收用例  35 项：PASS 35 / FAIL 0
 [PASS] [范围] 打包幂等（连打两次同 sha256）  两次一致

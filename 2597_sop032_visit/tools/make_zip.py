@@ -14,6 +14,10 @@ from __future__ import annotations
 import hashlib, os, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import json as _json
+# 与 make_sums.py 共用同一份声明：只进 zip、不进校验和的路径前缀。
+_SPEC = _json.load(open(os.path.join(HERE, "spec.json"), encoding="utf-8"))
+SUMS_SKIP_PREFIX = tuple(_SPEC.get("sums_skip_prefix", ("report/",)))
 NAME = "s3_sop_032_visit.zip"
 SPEC = os.path.join(HERE, "sop", "templates", "visit.json")
 ALT = os.path.join(HERE, "templates", "visit.json")

@@ -4,7 +4,13 @@ from __future__ import annotations
 import hashlib, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "report"}
+import json as _json
+# ★ 只进 zip、不进校验和的路径（目前是 report/）。声明在 spec.json 里，
+#   make_sums.py 与 make_zip.py 都读同一份，避免两处各写一份规则后必然漂移
+#   （#2055 实测：zip 34 条目 vs SUMS 30 条就是这么来的）。
+_SPEC = _json.load(open(os.path.join(ROOT, "spec.json"), encoding="utf-8"))
+SUMS_SKIP_PREFIX = tuple(_SPEC.get("sums_skip_prefix", ("report/",)))
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist"}
 SKIP_FILES = {"SHA256SUMS"}
 SKIP_EXT = {".pyc", ".db", ".zip", ".bak"}
 # 下划线开头一律排除（列举式前缀必然漏掉 _proposal/_message 这类投标私有件），
@@ -28,6 +34,9 @@ def walk():
             if f in SKIP_FILES or os.path.splitext(f)[1].lower() in SKIP_EXT:
                 continue
             if f.startswith(TMP_PREFIX) and f not in KEEP_NAMES:
+                continue
+            rel = os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, "/")
+            if rel.startswith(SUMS_SKIP_PREFIX):
                 continue
             yield os.path.join(base, f)
 

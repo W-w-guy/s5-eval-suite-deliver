@@ -39,8 +39,11 @@ def copy_tree(dst):
     # ★ 必须带上 ACCEPTANCE.md 与 report/：打包闸门现在会断言这两件在包内
     #   （ACCEPTANCE 四元组 + 双平台日志），副本里缺了它们 make_zip 会失败，
     #   于是「原件必须全绿」这一步先红，整轮注入结果无法归因。
+    # ★ spec.json 必须带：make_zip / make_sums 从它读 sums_skip_prefix，
+    #   副本里缺了会 FileNotFoundError，于是「原件必须全绿」先红、整轮注入无法归因。
     for item in ("sop", "templates", "tests", "tools", "docs", "report",
-                 "verify.py", "ACCEPTANCE.md", "README.md", "DATA_PROVENANCE.md"):
+                 "verify.py", "ACCEPTANCE.md", "README.md", "DATA_PROVENANCE.md",
+                 "spec.json"):
         s = os.path.join(HERE, item)
         if os.path.isdir(s):
             shutil.copytree(s, os.path.join(dst, item),
