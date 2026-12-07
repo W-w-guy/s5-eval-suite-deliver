@@ -6,9 +6,9 @@
 
 ```
 python tools/gen.py             # 重新生成 docs/ 下全部交付物
-python tools/verify.py          # 逐条断言 AC（47 条），任何一条失败即非零退出
+python tools/verify.py          # 逐条断言 AC（49 条），任何一条失败即非零退出
 python -m pytest tests -q       # 用例逐条比对 CSV 期望值
-python tools/mutate.py          # 变异测试：改坏引擎 7 处，每处都必须让 verify 变红
+python tools/mutate.py          # 变异测试：改坏引擎 8 处，每处都必须让 verify 变红
 python tools/build_docs.py      # 由实跑结果重生成 README / DATA_PROVENANCE / ACCEPTANCE
 python tools/make_zip.py        # 打包 + SHA256SUMS
 ```
@@ -41,8 +41,8 @@ python tools/make_zip.py        # 打包 + SHA256SUMS
 | `data/fonts/NotoSansSC-Subset.ttf + OFL.txt` | 内嵌中文字体子集与 SIL OFL 许可文本 |
 | `report/screenshots/*.png` | 6 张真实 Chromium 渲染截图 |
 | `docs/quotes.md` | 6 组报价的逐组说明与分期明细 |
-| `tools/verify.py` | AC 断言器（47 条，非零退出可接 CI） |
-| `tools/mutate.py` | 变异测试（7 处） |
+| `tools/verify.py` | AC 断言器（49 条，非零退出可接 CI） |
+| `tools/mutate.py` | 变异测试（8 处） |
 | `tools/pii_scan.py` | PII 扫描（手机 / 邮箱 / 身份证 / 银行卡） |
 | `report/` | 本次双平台实跑日志（打包时快照，不参与校验和） |
 
@@ -75,5 +75,5 @@ python tools/make_zip.py        # 打包 + SHA256SUMS
 ## 复跑的两种模式
 
 - `python tools/verify.py` —— 默认模式：浏览器相关断言在缺 playwright 时记 SKIP，SUMMARY 会单独报 `SKIP n（未真跑，不计入通过）`，不会混进 PASS。
-- `python tools/verify.py --require-browser` —— 严格模式：缺 playwright 时浏览器断言直接判 FAIL。交付方自验用这个（本包双平台日志即是此模式的 42/42 PASS、0 SKIP）。
-- `CLAWHUNT_SKIP_BROWSER=1` —— 变异测试内部使用：连跑 7 轮 verify 时跳过浏览器以省时间；被变异影响的规则仍由零依赖断言抓到。
+- `python tools/verify.py --require-browser` —— 严格模式：缺 playwright 时浏览器断言直接判 FAIL。交付方自验用这个（本包双平台日志即是此模式的 49/49 PASS、0 SKIP）。
+- `CLAWHUNT_SKIP_BROWSER=1` —— 变异测试内部使用：连跑 8 轮 verify 时跳过浏览器以省时间；被变异影响的规则仍由零依赖断言抓到。

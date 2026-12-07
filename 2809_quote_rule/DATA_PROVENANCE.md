@@ -5,7 +5,7 @@
 | 项 | 值 |
 | --- | --- |
 | 生成脚本 | `pkg/engine.py`（示例定义与业务规则）+ `tools/gen.py`（写出 docs/） |
-| 生成脚本 sha256 | `d285439d0888e6ec1f0e3a184ee15076ec4fb4fc1beebdd77995f598033420ab` |
+| 生成脚本 sha256 | `f8d2a4fb8d0ee37b4c93c15b726611bbb6b7554edd89c28eeae4d29e054c0763` |
 | 渲染脚本 sha256 | `581437724f024c9c0f1899237eb3303dfbdf8152b8072e63182c302a3c25ed5e` |
 | 随机性 | **无随机**。规则表、房间台账与 6 组报价均为手写固定常量；PDF 用 reportlab 的 invariant=1（CreationDate 与文件 ID 固定为常量），且内嵌字体是随包的固定子集，因此同一份输入两次生成的 PDF 字节完全相同。无随机数，重跑产出字节级一致（Windows 与 Ubuntu 两侧核对 sha256，含 6 份 PDF）。 |
 | 种子 | 不适用（无随机数生成器） |

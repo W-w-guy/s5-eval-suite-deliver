@@ -207,3 +207,4 @@ def acode(x):
 # 把开关写在 quote_service.py 里会「锚点没命中」，改坏了也测不到。
 REJECT_CUSTOM_PRICE = True      # True=422 拒绝；False=静默忽略（变异用）
 ENFORCE_VALID_DAYS = 15         # PDF 里写的有效期天数（工单原文：15 天）
+FOOTER_VALID_DAYS = ENFORCE_VALID_DAYS   # 页脚与正文同源：一份报价单只许出现一种有效期

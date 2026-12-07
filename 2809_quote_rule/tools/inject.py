@@ -91,6 +91,41 @@ def _edit_json(rel, key):
     return f
 
 
+_PDF_PATCH = r"""
+import sys
+sys.path.insert(0, "pkg")
+import engine as E, quote_service as QS, pdfwriter as PW
+q = E.QUOTES[0]
+req = {"tier": q["tier"], "space_type": q["space_type"], "room_no": q["room_no"],
+       "term_months": q["term_months"], "pay_method": q["pay_method"],
+       "discount": str(E.QUOTE_DISCOUNT)}
+rec, _ = QS.create(req, seq=1)
+lines = QS.build_pdf_lines(None, req, E.calc(q), rec["quote_no"])
+lines = [ln.replace("15 天内有效", "30 天内有效") for ln in lines]
+assert any("30 天内有效" in ln for ln in lines), "页脚替换没命中"
+data = PW.build_pdf(lines, title="\u62a5\u4ef7\u5355 %s" % rec["quote_no"])
+open("data/quotes/q1_%s.pdf" % rec["quote_no"], "wb").write(data)
+print(len(data))
+"""
+
+
+def _pdf_footer_other_days(rel):
+    """把落盘那份 PDF 样例的页脚天数改成另一种取值（本次退回的缺陷形态）。
+
+    为什么走子进程：PDF 是压缩流，不能按字节替换；只能在副本里用 pkg 自己的
+    pdfwriter 重建一份覆盖落盘文件。子进程隔离可避免主进程已 import 的模块串味。
+    """
+    def f(root):
+        p = os.path.join(root, rel.replace("/", os.sep))
+        before = open(p, "rb").read() if os.path.exists(p) else b""
+        r = subprocess.run([sys.executable, "-c", _PDF_PATCH], cwd=root, env=_env(),
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", creationflags=NO_WINDOW)
+        after = open(p, "rb").read() if os.path.exists(p) else b""
+        return bool(before) and before != after
+    return f
+
+
 CASES = [
     ("I01 删掉 README.md（工单点名的运行说明）", "README.md", _del("README.md")),
     ("I02 README 被截成 10 字节（空壳交付）", "README.md", _truncate("README.md")),
@@ -105,6 +140,9 @@ CASES = [
      _del("data/quotes/q1_QT-2026-0001.pdf")),
     ("I09 删掉运行报告 report/verify_win.log", "report/verify_win.log",
      _del("report/verify_win.log")),
+    ("I10 落盘 PDF 的页脚被改成另一种有效期天数（正文 15 天 / 页脚 30 天）",
+     "data/quotes/q1_QT-2026-0001.pdf",
+     _pdf_footer_other_days("data/quotes/q1_QT-2026-0001.pdf")),
 ]
 
 

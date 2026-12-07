@@ -104,7 +104,9 @@ def build_pdf_lines(qid, req, r, quote_no):
         L.append("    第 %02d 期     %d 分" % (i, amt))
     L.append("    合计         %d 分" % r["installments_sum_cents"])
     L.append("")
-    L.append("金额单位：分。本报价单 30 天内有效，最终以双方签署的合同为准。")
+    # 页脚天数与正文同源（都取 ENFORCE_VALID_DAYS），一份报价单上只出现一种有效期。
+    L.append("金额单位：分。本报价单 %d 天内有效，最终以双方签署的合同为准。"
+             % E.FOOTER_VALID_DAYS)
     L.append("本单据所载数据为虚构示例，不含任何真实个人信息或企业信息。")
     return L
 

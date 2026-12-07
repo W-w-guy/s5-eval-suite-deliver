@@ -68,7 +68,7 @@ def s01_three_way():
 
 
 def _browser_skipped():
-    """变异测试会连跑 7 轮 verify，每轮起 3 次浏览器太慢；此时设 CLAWHUNT_SKIP_BROWSER=1。
+    """变异测试会连跑 8 轮 verify，每轮起 3 次浏览器太慢；此时设 CLAWHUNT_SKIP_BROWSER=1。
     注意：这会**真实跳过**浏览器断言（SUMMARY 里记 SKIP），不是假装通过。"""
     return os.environ.get("CLAWHUNT_SKIP_BROWSER") == "1"
 
@@ -164,6 +164,8 @@ def s02_pdf():
             "quote_id": q["id"], "quote_no": rec["quote_no"], "pdf_bytes": len(data),
             "has_quote_no": any(rec["quote_no"] in ln for ln in o),
             "has_valid_days": any("有效期：%d 天" % EXPECT_VALID_DAYS in ln for ln in o),
+            # 全文所有「N 天」形态的取值 —— 用来抓「正文写 15 天、页脚写 30 天」这种自相矛盾
+            "days_all": [int(x) for x in re.findall(r"(\d+)\s*天", "\n".join(o))],
             "has_total": any(("报价总额：%d 分" % exp["total_cents"]) in ln for ln in o),
             "has_all_installments": all(
                 any(("第 %02d 期" % k) in ln and ("%d 分" % a) in ln for ln in o)
@@ -180,7 +182,40 @@ def s02_pdf():
                                     and x["has_total"] and x["has_all_installments"]
                                     for x in out),
                       "all_extract_equal": all(x["extract_equal"] is not False for x in out),
-                      "all_cn": all(len(x["cn_labels_found"]) == len(CN_KEYS) for x in out)}}
+                      "all_cn": all(len(x["cn_labels_found"]) == len(CN_KEYS) for x in out),
+                      # 每份 PDF 里出现的天数只能有一种取值、且等于 15，并且正文与页脚各有一处（>=2 次）
+                      "all_days_uniform": all(
+                          sorted(set(x["days_all"])) == [EXPECT_VALID_DAYS]
+                          and len(x["days_all"]) >= 2 for x in out),
+                      "days_sets": {x["quote_id"]: x["days_all"] for x in out}}}
+
+
+def s02c_pdf_on_disk():
+    """**落盘**的 6 份 PDF 样例：天数只能有一种取值（=15），且正文与页脚不冲突。
+
+    为什么要单独看落盘文件而不是只看现场生成：data/quotes/*.pdf 是买家直接拿走的
+    「报价单样例」，它才可能被别的流程改坏（tools/inject.py 的 I10 就是这么注入的）。
+    只断言内存里那 6 份，等于只验了「我现在生成得对」，没验「交付给你的那份对」。
+    """
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "data", "quotes")
+    files = sorted(f for f in os.listdir(d) if f.endswith(".pdf")) if os.path.isdir(d) else []
+    rows = []
+    for f in files:
+        raw = open(os.path.join(d, f), "rb").read()
+        txt, err = _safe(PR.extract_text, raw)
+        o = PR.normalize(txt or "")
+        days = [int(x) for x in re.findall(r"(\d+)\s*天", "\n".join(o))]
+        rows.append({"file": f, "days_all": days,
+                     "days_set": sorted(set(days)), "err": err,
+                     "has_quote_no": any("QT-2026-" in ln for ln in o)})
+    return {"id": "S02c", "desc": "落盘 6 份 PDF 的有效期天数只有一种取值",
+            "final": {"files": rows,
+                      "n": len(rows),
+                      "all_uniform": bool(rows) and all(
+                          r["days_set"] == [EXPECT_VALID_DAYS] and len(r["days_all"]) >= 2
+                          for r in rows),
+                      "bad": [r["file"] for r in rows if r["days_set"] != [EXPECT_VALID_DAYS]]}}
 
 
 def s02b_glyph_coverage():

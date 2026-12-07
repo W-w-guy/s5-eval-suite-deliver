@@ -14,8 +14,10 @@ import zipfile
 #   原因：工单【交付物】点名要『运行报告』，若 zip 里没有，买家解压后 V47 断言必红，
 #   等于交付了一件自己验不过的东西。日志每次跑都在变，所以仍不进 SUMS（否则
 #   买家跑一遍校验和就 mismatch）——这两件事可以并存，靠的是分两套目录清单。
-SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache"}
-SUMS_SKIP_DIRS = {"report"}
+SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", "dist", "logs"}
+# ↑ dist/ 是随仓附的交付 zip 自身；不排除会让重打包把上一版 zip 套进新 zip（#2584 踩过）。
+#   但 report/ 要**进 zip**（工单点名运行报告），所以只把它排除出校验和，不排除出 zip。
+SUMS_SKIP_DIRS = {"report", "dist", "logs"}
 SKIP_FILES = {"SHA256SUMS.txt"}
 # 不进 SHA256SUMS **但仍在 zip 里**的文件：xlsx 是 zip、条目带本地时间与
 # create_system，openpyxl 每次写出的字节都不同（实测重跑 gen 后恰好 1 条不一致）。

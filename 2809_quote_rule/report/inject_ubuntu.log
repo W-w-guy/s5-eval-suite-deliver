@@ -1,0 +1,12 @@
+[CAUGHT ] I01 删掉 README.md（工单点名的运行说明） -> verify 正确地变红了：[FAIL] V44 README 存在且写了运行与测试方法 README.md -1 字节（下限 1500）
+[CAUGHT ] I02 README 被截成 10 字节（空壳交付） -> verify 正确地变红了：[FAIL] V44 README 存在且写了运行与测试方法 README.md 10 字节（下限 1500）
+[CAUGHT ] I03 删掉 ACCEPTANCE.md（逐条 AC 四元组） -> verify 正确地变红了：[FAIL] V45 ACCEPTANCE 存在（逐条 AC 四元组） ACCEPTANCE.md -1 字节（下限 800）
+[CAUGHT ] I04 删掉 DATA_PROVENANCE.md（数据来源） -> verify 正确地变红了：[FAIL] V46 DATA_PROVENANCE 存在（数据来源可复核） DATA_PROVENANCE.md -1 字节（下限 300）
+[CAUGHT ] I05 删掉用例文件 tests/test_examples.py -> verify 正确地变红了：[FAIL] V43 用例文件 tests/test_examples.py 存在且含 pytest 用例 tests/test_examples.py -1 字节（下限 200）
+[CAUGHT ] I06 删掉一份期望金额 JSON -> verify 正确地变红了：[FAIL] V40 6 份期望金额 JSON 落盘，逐份 total_cents 等于硬编码期望 5 份：['q1.json', 'q2.json']
+[CAUGHT ] I07 改坏期望 JSON 的 total_cents（+1 分） -> verify 正确地变红了：[FAIL] V40 6 份期望金额 JSON 落盘，逐份 total_cents 等于硬编码期望 6 份：['q1.json', 'q2.json']
+[CAUGHT ] I08 删掉一份报价单 PDF 样例 -> verify 正确地变红了：[FAIL] V41 6 份报价单 PDF 已落盘，文件名含报价编号 5 份：['q2_QT-2026-0002.pdf', 'q3_QT-2026-0003.pdf']
+[CAUGHT ] I09 删掉运行报告 report/verify_win.log -> verify 正确地变红了：[FAIL] V47 运行报告存在且非空（工单点名的『运行报告』） report/verify_win.log -1 字节（下限 500）
+[CAUGHT ] I10 落盘 PDF 的页脚被改成另一种有效期天数（正文 15 天 / 页脚 30 天） -> verify 正确地变红了：[FAIL] V41b 落盘的 6 份 PDF 样例同样只出现一种有效期天数（=15 天），页脚不写死别的天数 6 份 / 异常 ['q1_QT-2026-0001.pdf'] / 逐份天数 {'q1_QT-2026-0
+交付树未被改动：是
+INJECT SUMMARY  抓到 10/10，未抓 0，失效 0

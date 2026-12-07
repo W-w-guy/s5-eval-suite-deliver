@@ -138,6 +138,11 @@
    "M7 自定义单价字段只忽略不报错",
    "REJECT_CUSTOM_PRICE = True",
    "REJECT_CUSTOM_PRICE = False"
+  ],
+  [
+   "M8 页脚天数脱离正文、改回硬编码 30 天（正是本次退回的缺陷形态）",
+   "FOOTER_VALID_DAYS = ENFORCE_VALID_DAYS",
+   "FOOTER_VALID_DAYS = 30"
   ]
  ],
  "acs": [
@@ -168,7 +173,7 @@
   [
    "AC2",
    "PDF 文本提取后能找到报价编号、有效期与总价",
-   "PDF 文本提取后能找到报价编号、有效期与总价 —— 6 份 PDF 提取到 QT-2026-0001..QT-2026-0006、『有效期：15 天』、报价总额与 AC1 期望逐分相等，逐期『第 NN 期 … 分』齐全。原判定：真生成 6 份**中文**报价单 PDF（reportlab + 内嵌 Noto Sans SC 子集），然后用两条独立路径提取文本：自写零依赖提取器（解 Flate/ASCII85、解析 ToUnicode 后按 Tj 取串）与第三方 pypdf；断言每份都能提取到报价编号 QT-2026-NNNN、有效期 15 天、报价总额（等于 AC1 期望值）以及逐期「第 NN 期 … 分」；断言两个提取器的非空行完全相同；另断言 7 个中文标签全部命中、字体子集覆盖所有会被写入的字符（缺字形会静默变空白）",
+   "PDF 文本提取后能找到报价编号、有效期与总价 —— 6 份 PDF 提取到 QT-2026-0001..QT-2026-0006、『有效期：15 天』、报价总额与 AC1 期望逐分相等，逐期『第 NN 期 … 分』齐全。原判定：真生成 6 份**中文**报价单 PDF（reportlab + 内嵌 Noto Sans SC 子集），然后用两条独立路径提取文本：自写零依赖提取器（解 Flate/ASCII85、解析 ToUnicode 后按 Tj 取串）与第三方 pypdf；断言每份都能提取到报价编号 QT-2026-NNNN、有效期 15 天、报价总额（等于 AC1 期望值）以及逐期「第 NN 期 … 分」；断言两个提取器的非空行完全相同；另断言 7 个中文标签全部命中、字体子集覆盖所有会被写入的字符（缺字形会静默变空白）。另断言每份 PDF 全文只出现一种有效期天数（15），正文『有效期：15 天』与页脚『本报价单 15 天内有效』同源，不存在『正文 15 天 / 页脚 30 天』的自相矛盾；同一判据对 data/quotes 下落盘的 6 份样例再验一遍（那是客户直接拿走的文件）。",
    "python tools/verify.py",
    [
     "[PASS] V17",
@@ -178,7 +183,9 @@
     "[PASS] V21",
     "[PASS] V22",
     "[PASS] V23",
-    "[PASS] V24"
+    "[PASS] V24",
+    "[PASS] V19b",
+    "[PASS] V41b"
    ]
   ],
   [
@@ -215,8 +222,8 @@
  ],
  "gates": [
   "`python tools/verify.py` —— 默认模式：浏览器相关断言在缺 playwright 时记 SKIP，SUMMARY 会单独报 `SKIP n（未真跑，不计入通过）`，不会混进 PASS。",
-  "`python tools/verify.py --require-browser` —— 严格模式：缺 playwright 时浏览器断言直接判 FAIL。交付方自验用这个（本包双平台日志即是此模式的 42/42 PASS、0 SKIP）。",
-  "`CLAWHUNT_SKIP_BROWSER=1` —— 变异测试内部使用：连跑 7 轮 verify 时跳过浏览器以省时间；被变异影响的规则仍由零依赖断言抓到。"
+  "`python tools/verify.py --require-browser` —— 严格模式：缺 playwright 时浏览器断言直接判 FAIL。交付方自验用这个（本包双平台日志即是此模式的 49/49 PASS、0 SKIP）。",
+  "`CLAWHUNT_SKIP_BROWSER=1` —— 变异测试内部使用：连跑 8 轮 verify 时跳过浏览器以省时间；被变异影响的规则仍由零依赖断言抓到。"
  ],
  "third_party": [
   [

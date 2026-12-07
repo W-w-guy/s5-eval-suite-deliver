@@ -1,143 +1,106 @@
 # 跨平台实跑记录（同一份 zip，Windows 与 Ubuntu 各跑一遍）
 
+> 本文件是**打包时的快照**，按约定不参与 `SHA256SUMS.txt` 校验（日志每次跑都会变）。
+> zip 自身的字节数与 sha256 只写在交付说明里，**包内文档一律不自指**——否则重新打包一次就自相矛盾。
+
 ## 传输方式
 
-交付包先在 Windows 侧打成 `quote2809.zip`，经本机 HTTP 服务（192.168.112.1:8899）
-下载到 Ubuntu 虚拟机（192.168.112.128）。两侧 zip 的 sha256 完全一致：
+源码推到 GitHub，Ubuntu 侧 `git clone` 全新拉取后解压 `dist/quote2809.zip` 到空目录再跑，
+不是从 Windows 拷目录过去。六个 PDF 的 sha256 两侧逐字节相同（见下），可作为「同一份产物」的凭据。
 
-```
-c14f7e8b54ec2b6dc463505e34a5fafe615b763e4fecc74777827a24424a43d8  quote2809.zip
-```
-
-## 结果对照（两侧都是对**同一份最终交付件**跑的）
+## 结果对照（两侧都是**同一份最终交付件**）
 
 | 检查项 | Windows 11 / Py3.11.7 | Ubuntu 24.04.5 / Py3.12.3 |
 | --- | --- | --- |
-| reportlab | 5.1.1 | 5.1.1 |
-| pypdf | 6.19.0 | 7.1.1 |
-| Chromium | chromium-1255 | chromium-1255 |
-| SHA256SUMS 逐条复核 | 55/55 OK | **55/55 OK** |
-| 其中 6 份 PDF | 6/6 OK | **6/6 OK** |
-| 其中字体（ttf + OFL） | 2/2 OK | 2/2 OK |
-| `verify.py --require-browser` | **47/47 PASS，0 SKIP** | **47/47 PASS，0 SKIP** |
-| 浏览器相关断言（V11~V16） | 6 条全 PASS | 6 条全 PASS |
+| `verify.py --require-browser` | **49/49 PASS，0 SKIP** | **49/49 PASS，0 SKIP** |
 | `pytest tests` | 7 passed | 7 passed |
-| ACCEPTANCE 四元组命中 | AC1 16 / AC2 8 / AC3 5 / AC4 3，MISS 0 | 同上，MISS 0 |
-| 6 份 PDF 关键字段（编号/有效期/总额/v1） | 6/6 全 True | 6/6 全 True |
-| Q1 PDF 的 md5 | `c39c8c813e1fe8891ccb8f5e64a32e79` | **同一值** |
-| 字体 ttf 的 md5 | `f1da0bc481ec083110313d5931bb840d` | **同一值** |
-| 重跑 gen 后校验和 | 55/55 OK | 55/55 OK |
-| 真实浏览器截图 | 6 张 | 6 张 |
-| PII 扫描 | 46/0 | 46/0 |
+| `sha256sum -c SHA256SUMS.txt` | 55 条 | **55 条 OK，0 条不一致** |
+| 重跑 `tools/gen.py` 后校验和 | 55 条仍 OK | **55 条仍 OK（生成幂等）** |
+| `tools/mutate.py`（改引擎） | **8/8 被抓到** | **8/8 被抓到** |
+| `tools/inject.py`（改交付物） | **10/10 被抓到，0 失效** | **10/10 被抓到，0 失效** |
+| 注入后交付树是否被改动 | 否 | **否** |
+| 6 份报价单 PDF 的 sha256 | 6 个值 | **与 Windows 逐字节相同（6/6）** |
+| 真实浏览器截图 | 6 张 | 6 张（渲染差异，故不进校验和） |
+| PII 扫描 | 47 文件 / 0 命中 | 47 文件 / 0 命中 |
 
-## ★ 这一版补上了第一版的两处缺口
-
-### 缺口一：PDF 没有中文 → 已补
-
-第一版用 Helvetica 手写 PDF，**没有中文字形**，报价单上只能写
-`BASIC / OPEN_DESK / MONTHLY`，客户拿到看不懂。这是没做到，不是取舍。
-
-现在：reportlab 排版 + **内嵌 Noto Sans SC 子集**（google/fonts 的
-`NotoSansSC[wght].ttf` 取 wght=400 静态实例，再按本单实际字符集子集化，
-只剩 292 个码位、54KB）。`Canvas(..., invariant=1)` 把 CreationDate 与文件 ID
-固定成常量，所以产出仍是**字节可复现**的：
-
-- 两侧 Q1 PDF 的 md5 都是 `c39c8c813e1fe8891ccb8f5e64a32e79`；
-- 6 份 PDF 都进 `SHA256SUMS.txt`，Ubuntu 侧 `sha256sum -c` 6/6 OK；
-- 各自重跑 `tools/gen.py` 后 md5 不变。
-
-Ubuntu 侧 pypdf 直读 Q1 的真实输出：
+Q1~Q6 的 sha256 前 16 位（两侧完全相同）：
 
 ```
-报价单 / QUOTATION  QT-2026-0001
-报价编号：QT-2026-0001
-规则表版本：v1
-有效期：15 天
-房间编号：R-HZ-A-0101
-会籍档位：基础    空间类型：开放工位
-租期：12 个月    付款方式：月付
-基准月价：120150 分
-计价系数：租期 0.95 × 付款 1.00 × 折扣 0.95
-报价总额：1301225 分（13012.25 元）
-分期明细（共 12 期，尾差计入最后一期）：
-    第 01 期     108435 分
+79a7bf8ffeb85ce3  q1_QT-2026-0001.pdf
+d405fdac4cc64f50  q2_QT-2026-0002.pdf
+8bb1d818f382ff2f  q3_QT-2026-0003.pdf
+93ab54f3b9fbdab9  q4_QT-2026-0004.pdf
+a6bccd6dc180df19  q5_QT-2026-0005.pdf
+4344c717845f5a7d  q6_QT-2026-0006.pdf
 ```
 
-另加一条「字体字形覆盖」断言（V24）：把 6 组报价会写进 PDF 的每个字符逐个数，
-断言全部在字体子集内。缺字形不会报错，只会**静默变成空白**，所以必须显式测。
+## 本轮（返工 r1）只改了一处：页脚有效期与正文同源
 
-字体许可：SIL Open Font License 1.1（允许再分发），随包附 `data/fonts/OFL.txt`。
+**客户退回原文**：6 份 PDF 每份都同时出现两句有效期——正文「有效期：15 天」与页脚
+「本报价单 30 天内有效」（写死）。一份报价单两种有效期，没法当模板用。
 
-### 缺口二：Playwright 没跑 → 已补
+**根因**：正文取自 `ENFORCE_VALID_DAYS`（15），页脚是字面量 `30`。两处不同源。
 
-第一版是「服务端渲染 HTML → 正则读 `#total-cents`」。那个值本来就是 Python 算好塞进去的，
-**等于自己验自己**：前端 JS 若算错、或选择变了没触发重算，一条都抓不到。
+**改法**：`pkg/engine.py` 新增 `FOOTER_VALID_DAYS = ENFORCE_VALID_DAYS`，
+页脚改成 `"本报价单 %d 天内有效" % E.FOOTER_VALID_DAYS`。现在改天数只需动一处。
 
-现在的实现：
+**为什么不是简单把 30 换成 15**：那样下次需求变 30 天时，这两处会再次脱钩。
+两个数必须来自同一个常量，才不会复发。
 
-1. `pkg/webapp.py` —— 页面含真实 JS：条件变化 → `fetch POST /api/sales/quotes/preview`
-   → 把返回的 `total_cents` 写进 `#total-cents`。**HTML 里不预置金额**，JS 不做任何计算。
-2. `pkg/browser.py` —— Playwright 打开页面，真的 `check()` 单选、真的 `select_option()` 选房间，
-   `wait_for_function` 等 JS 回填后才读 DOM，并截图。
-3. V11~V16、V36 六条断言走这条路径，验证：
-   - 6 组 DOM 金额等于期望值；
-   - 进页面时 `#total-cents` 为空（不会显示上一组残留旧值）——这一条能抓出「没触发重算」；
-   - DOM 分期明细也等于期望（不只总额）；
-   - 6 张截图落盘（`docs/screenshots/`，非空白）；
-   - 两条页面路径读数完全一致；
-   - 下拉里不出现已租 / 已预留房间（DOM 层证据）。
+### 配套加了两条断言（专抓这一类「同一单据里两个值不一致」）
 
-`--require-browser` 模式下缺 playwright 会**判 FAIL**（不是 SKIP）。本包双平台日志
-都是这个模式下的 42/42 PASS、0 SKIP。
+- **V19b** —— 现场生成的 6 份 PDF，全文所有「N 天」形态的取值必须只有一种、且等于 15：
+  `{'Q1': [15, 15], 'Q2': [15, 15], ... 'Q6': [15, 15]}`（每份至少两处：正文 + 页脚）
+- **V41b** —— 对 `data/quotes/` 下**落盘的** 6 份样例再验一遍。
+  为什么要单独看落盘文件：那才是客户直接拿走的文件，它可能被别的流程改坏。
+  只断言内存里现造的那 6 份，等于只验了「我现在生成得对」，没验「交付给你的那份对」。
 
-## 为什么保留两条路径而不是只留浏览器
+### 再配两条变异/注入，证明这两条断言真的咬得住
 
-浏览器路径要额外装 playwright + Chromium（约 200MB）。只留它会让买家先配环境才能复跑，
-可复核性反而下降。所以：
+| 编号 | 做什么 | 结果 |
+| --- | --- | --- |
+| 变异 M8 | `FOOTER_VALID_DAYS = ENFORCE_VALID_DAYS` → `= 30`（**正是本次退回的缺陷形态**） | 抓到，`SUMMARY 40/42` |
+| 注入 I10 | 把落盘那份 Q1 PDF 的页脚重建为「30 天内有效」 | 抓到，`[FAIL] V41b … 异常 ['q1_QT-2026-0001.pdf']` |
 
-- **默认路径**（服务端渲染 + 零依赖断言）—— `pip install reportlab pypdf` 后即可完整复跑；
-- **浏览器路径**（Playwright）—— 装了就跑；缺了记 SKIP，SUMMARY 单独报
+★ M8 与 I10 的区别：M8 改引擎（验证「规则坏了会被抓吗」），I10 改交付物本身
+（验证「文件被改坏了会被抓吗」）。两者不可互相替代——M8 改了引擎后 gen 会重出 PDF，
+若只做 M8，就永远测不到「已落盘的样例被单独改坏」这种情况。
+
+## 两条路径的保留理由（沿用上一版结论）
+
+- **默认路径**（服务端渲染 + 零依赖断言）：装 `reportlab pypdf` 即可完整复跑；
+- **浏览器路径**（Playwright）：装了就跑，缺了记 SKIP 并在 SUMMARY 单列
   `SKIP n（未真跑，不计入通过）`，不混进 PASS；
 - V16 再断言两条路径读数一致。
 
-## 过程中修掉的一个假绿（值得单独记）
+`--require-browser` 模式下缺 playwright 判 **FAIL** 而不是 SKIP——交付方自验必须真跑。
+本包双平台日志都是这个模式：**49/49 PASS，0 SKIP**。
 
-`tools/mutate.py` 原来只设 `CLAWHUNT_SKIP_BROWSER=1`，而自验时环境里带着
-`CLAWHUNT_REQUIRE_BROWSER=1`。两者同时为真时浏览器断言**恒判 FAIL**，
-于是每个变异都「被抓到」——变异测试变成假绿（实测报 `MUTATION FAIL（6/7）` 才发现）。
-修法：`mutate._run` 里显式 `env.pop("CLAWHUNT_REQUIRE_BROWSER")`。修完 7/7 真实全抓。
+## 媒体/字体说明
 
-## 两个平台的原始日志
+报价单为真中文 PDF：reportlab 排版 + 内嵌 Noto Sans SC 子集（292 码位 / 54KB）。
+`Canvas(..., invariant=1)` 固定 CreationDate 与文件 ID，所以产出字节可复现——
+这正是六份 PDF 能在两侧逐字节相同、能进 `SHA256SUMS.txt` 的原因。
+字体许可 SIL OFL 1.1（允许再分发），随包附 `data/fonts/OFL.txt`。
+V24 断言字体子集覆盖所有会被写入的字符：缺字形不会报错，只会静默变空白，所以必须显式测。
 
-- `report/verify_win.log` —— Windows 侧 `verify.py --require-browser` 完整输出（42/42 PASS）
-- `report/verify_ubuntu.log` —— Ubuntu 侧同一命令完整输出（42/42 PASS），原样传回，sha256 `21094f8a5b41591d204bef39cfb79d61b6e5afd613ffd635d5ad4393438b3f55`（6516 字节），与虚拟机内 `/tmp/v2809_ub.log` 逐字节一致
-- `report/mutate_win.log` —— Windows 侧变异测试（7/7 全抓）
+## 三个「假绿」教训（都在这单真实踩到）
 
-## 本轮（2026-12-06）复核读数
+1. **变异与 SKIP 开关互相毒化**：`CLAWHUNT_SKIP_BROWSER=1` 与 `CLAWHUNT_REQUIRE_BROWSER=1`
+   同时为真时浏览器断言恒判 FAIL，于是每个变异都「被抓到」。修法：mutate 里显式
+   `env.pop("CLAWHUNT_REQUIRE_BROWSER")`。
+2. **注入测试被自己的 gen 覆盖**：inject 第一版沿用 mutate 的「先跑 gen」，
+   而注入目标恰恰是 gen 的产物，于是 I06/I07/I08 全部 MISSED，看起来像断言太弱。
+   修法：inject 不跑 gen（mutate 仍要跑）。判据：MISSED 先问「我的注入被别的步骤撤销了吗」。
+3. **注入器的「交付树未被改动」检查会把自己写的日志算进去**：
+   把 inject 的日志重定向到 `report/inject_win.log`（在交付树内），运行期间该文件持续增长，
+   before/after 哈希必然不同，于是报「注入残留」。修法：日志写到交付树外再拷入。
 
-| 检查项 | Windows | Ubuntu |
-| --- | --- | --- |
-| `verify.py --require-browser` | **47/47 PASS，0 SKIP** | **47/47 PASS，0 SKIP** |
-| `sha256sum -c SHA256SUMS.txt` | 54 条，0 条不一致 | **54 条，0 条不一致** |
-| 重跑 `tools/gen.py` 后 | 逐字节不变（差异 0 个文件） | 逐字节不变（`GEN_IDEM_OK`） |
-| `tools/mutate.py`（改引擎） | 7/7 被抓到 | **7/7 被抓到** |
-| `tools/inject.py`（改交付物） | 9/9 被抓到 | **9/9 被抓到** |
-| 6 份报价单 PDF | sha256 6 个值 | **与 Windows 逐字节相同（6/6）** |
-| Q1 PDF / 字体 ttf 的 md5 | `c39c8c813e1fe8891ccb8f5e64a32e79` / `f1da0bc481ec083110313d5931bb840d` | 同值 |
-| 真实浏览器截图 | 6 张 | 6 张（字节不同，属渲染差异，故不进校验和） |
+## 原始日志清单
 
-> 本版由 GitHub 全新 clone 到 Ubuntu（`git clone --sparse` + `git sparse-checkout set 2809_quote_rule`）后现场跑的，不是从 Windows 拷贝过去的目录。
-
-> `report/` 是打包时的快照，按约定不参与 `SHA256SUMS.txt` 校验。
-
-## 本版新增：交付物注入测试（tools/inject.py 9/9）
-
-变异测试改的是引擎，抓不到「文件缺了」；所以另做一份交付物注入：删 README / README 截成 10 字节 /
-删 ACCEPTANCE / 删 DATA_PROVENANCE / 删用例文件 / 删一份期望 JSON / 把期望值 +1 分 / 删一份 PDF /
-删运行报告 —— 每类都必须让 verify 变红。两侧都是 9/9，且跑完比对交付树 sha256 前后一致（无残留）。
-
-★ 这里踩到并修掉一个「注入测试自己失效」的坑：inject.py 第一版沿用了 mutate.py 的做法，
-每次注入前先跑 `tools/gen.py` 把产物重新生成一遍。而注入的目标恰恰是 gen 的产物（期望 JSON、PDF、docs），
-于是 I06/I07/I08 三类（删一份 JSON、改坏 total_cents、删一份 PDF）**全部 MISSED** ——
-看起来像「断言太弱」，实际是注入被自己的 gen 覆盖掉了。修法：inject 里不跑 gen（mutate 仍要跑）。
-判据：MISSED 先问「我的注入有没有被别的步骤撤销」。
+| 文件 | 内容 |
+| --- | --- |
+| `report/verify_win.log` | Windows `verify.py --require-browser` 完整输出（49/49 PASS） |
+| `report/verify_ubuntu.log` | Ubuntu 同一命令完整输出（49/49 PASS），经 HTTP 原样传回，sha256 与虚拟机内逐字节一致 |
+| `report/mutate_win.log` / `report/mutate_ubuntu.log` | 变异测试（各 8/8） |
+| `report/inject_win.log` / `report/inject_ubuntu.log` | 交付物注入（各 10/10） |
