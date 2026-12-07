@@ -343,8 +343,13 @@ def main():
     _rep = os.path.join(ROOT, "report")
     _rep_files = sorted(os.listdir(_rep)) if os.path.isdir(_rep) else []
     _rep_sizes = [os.path.getsize(os.path.join(_rep, f)) for f in _rep_files]
+    #   必须**点名**两份运行日志都在：只判「文件数 >= 5」抓不到「删掉其中一份」——
+    #   tools/inject.py 的 I09 就是删 verify_win.log，第一版改成计数后它立刻漏抓（实测）。
+    _need = ["verify_win.log", "verify_ubuntu.log"]
     check("V47 运行报告存在且非空（工单点名的『运行报告』）",
-          len(_rep_files) >= 5 and min(_rep_sizes or [0]) >= 400,
-          "report/ %d 个文件，最小 %d 字节"
-          % (len(_rep_files), min(_rep_sizes) if _rep_sizes else 0))
+          len(_rep_files) >= 5 and min(_rep_sizes or [0]) >= 400
+          and all(n in _rep_files for n in _need),
+          "report/ %d 个文件，最小 %d 字节，含 %s"
+          % (len(_rep_files), min(_rep_sizes) if _rep_sizes else 0,
+             [n for n in _need if n in _rep_files]))
 
